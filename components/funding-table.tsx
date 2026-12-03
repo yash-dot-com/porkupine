@@ -134,8 +134,8 @@ export function FundingTable({ periods, rounds }: { periods: FundingPeriod[]; ro
               options={[{ value: all, label: "All stages" }, ...stages.map((value) => ({ value, label: value }))]} />
             <FilterSelect label="Niche" className="funding-filter" allValue={all} value={niche || all} onValueChange={(value) => setNiche(value === all ? "" : value)}
               options={[{ value: all, label: "All niches" }, ...niches.map((value) => ({ value, label: value }))]} />
-            <Button type="button" variant="ghost" disabled={!hasFilters} onClick={resetFilters}>Reset filters</Button>
-            <SearchField label="Search funding rounds" hideLabel placeholder="Startup or keyword" value={search} onValueChange={setSearch} />
+            <SearchField label="Search funding rounds" hideLabel placeholder="Search startups" value={search} onValueChange={setSearch} />
+            <Button type="button" variant="ghost" disabled={!hasFilters} onClick={resetFilters}>Reset</Button>
           </>
         )}
       </fieldset>

@@ -41,20 +41,20 @@ type JobResult = {
 }
 
 const columns: TableColumn<JobResult>[] = [
-  { key: "role", label: "Role", width: "36%", sortValue: (row) => row.title, render: (row) => <div className="job-cell">{row.role}{row.roleMatches}</div> },
-  { key: "company", label: "Company", width: "16%", sortValue: (row) => row.company, render: (row) => (
+  { key: "role", label: "Role", width: "37%", sortValue: (row) => row.title, render: (row) => <div className="job-cell">{row.role}{row.roleMatches}</div> },
+  { key: "company", label: "Company", width: "15%", sortValue: (row) => row.company, render: (row) => (
     <span className="wrap-anywhere text-muted-foreground">{row.company ?? "—"}</span>
   ) },
-  { key: "location", label: "Location", width: "21%", sortValue: (row) => row.location, render: (row) => (
+  { key: "location", label: "Location", width: "auto", sortValue: (row) => row.location, render: (row) => (
     <div className="job-cell wrap-anywhere text-muted-foreground">
       {row.location ?? (row.locationBadge ? null : "—")}
       {row.locationBadge && <div>{row.locationBadge}</div>}
     </div>
   ) },
-  { key: "source", label: "Source", width: "13%", sortValue: (row) => row.sources, render: (row) => (
+  { key: "source", label: "Source", width: "8rem", sortValue: (row) => row.sources, render: (row) => (
     <span className="text-muted-foreground">{row.sources}</span>
   ) },
-  { key: "posted", label: "Posted", width: "14%", numeric: true, sortValue: (row) => row.postedAt, render: (row) => row.posted ?? "—" },
+  { key: "posted", label: "Posted", width: "7rem", numeric: true, sortValue: (row) => row.postedAt, render: (row) => row.posted ?? "—" },
 ]
 
 export function YcJobList(props: JobListProps) {
@@ -166,9 +166,12 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
         )}
       </div>
       {!scoring && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Showing {rows.length} of {jobs.length} {jobs.length === 1 ? "job" : "jobs"}
-        </p>
+        <div className="job-filter-summary">
+          <p role="status" className="text-sm text-muted-foreground">
+            Showing {rows.length} of {jobs.length} {jobs.length === 1 ? "job" : "jobs"}
+          </p>
+          {profileNotice}
+        </div>
       )}
     </fieldset>
   )
@@ -185,7 +188,7 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
           {unavailable.map((item) => jobSources[item]).join(", ")}. Clear the source filter to see other listings or refresh the page to retry.
         </Alert>
       )}
-      {profileNotice}
+      {scoring && profileNotice}
     </>
   )
 

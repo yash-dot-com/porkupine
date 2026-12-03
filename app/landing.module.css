@@ -1,6 +1,6 @@
 .landing {
   --landing-preview-width: 920px;
-  --landing-gutter: var(--space-page);
+  --landing-section-spacing: var(--space-screen);
   --landing-display-size: var(--text-3xl);
   --landing-title-size: var(--text-lg);
   --landing-body-size: var(--text-base);
@@ -21,7 +21,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-inline: var(--landing-gutter);
+  padding-inline: var(--page-inset);
   background: #191919;
   color: var(--foreground);
 }
@@ -86,7 +86,7 @@
 .signIn:hover { color: var(--foreground); }
 
 .heroCopy {
-  padding-block: 64px 60px;
+  padding-block: var(--space-stage);
   text-align: center;
 }
 
@@ -108,7 +108,7 @@
 
 .heroCopy p {
   max-inline-size: 380px;
-  margin-block-start: 18px;
+  margin-block-start: var(--space-inset);
   margin-inline: auto;
   color: var(--text-secondary);
   line-height: 1.5;
@@ -116,7 +116,7 @@
 }
 
 .heroCopy .heroAction {
-  margin-block-start: 28px;
+  margin-block-start: var(--space-block);
 }
 
 .preview,
@@ -143,25 +143,18 @@
 
 .intro,
 .section {
-  inline-size: min(var(--landing-preview-width), calc(100% - 2 * var(--landing-gutter)));
+  inline-size: min(var(--landing-preview-width), calc(100% - 2 * var(--page-inset)));
   margin-inline: auto;
+  padding-block-start: var(--landing-section-spacing);
 }
-
-.intro { padding-block: 74px var(--space-block); }
 
 .intro p {
   max-inline-size: 500px;
-  margin-block-start: 20px;
+  margin-block-start: var(--space-inset);
   color: var(--text-secondary);
 }
 
-.section { padding-block-start: 72px; }
-
-.section:not(:last-child) { margin-block-end: var(--space-block); }
-
-.faq { max-inline-size: 800px; }
-
-.section:last-child { padding-block-end: var(--space-screen); }
+.section:last-child { padding-block-end: var(--landing-section-spacing); }
 
 .sectionHead {
   display: grid;
@@ -445,16 +438,14 @@
 .planBody > a { margin-block-start: auto; }
 
 @container (max-width: 720px) {
-  .scene, .intro, .section { --landing-gutter: 20px; }
+  .intro, .section { --landing-section-spacing: 48px; }
   .scene, .section { --landing-display-size: var(--text-2xl); }
   .scene::after { block-size: 160px; }
   .nav { grid-template-columns: 1fr auto; gap: var(--space-related); }
   .navLinks,
   .signIn { display: none; }
-  .heroCopy { padding-block: 44px; }
+  .heroCopy { padding-block: 40px; }
   .heroCopy .heroAction { min-block-size: 44px; }
-  .intro { padding-block: 50px 0; }
-  .section { padding-block-start: 48px; }
   .pricingGrid { grid-template-columns: 1fr; }
   .featureAction,
   .planBody > a { min-block-size: 44px; }

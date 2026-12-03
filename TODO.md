@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Aligned the workspace and landing layouts on shared 16, 24, and 32 px page gutters. Removed the wide-screen sidebar gap, aligned table toolbars and cells, and narrowed the compact Jobs columns to give Location more room. Verified the desktop shell corner and flush bottom, 320–1728 px layouts, Jobs filters and keyboard scrolling, Funding search and reset, and all 31 Hackathons title links.
+
 - [x] Restored the desktop workspace panel’s top-left curve and verified the bottom still meets the window edge in My matches.
 
 - [x] Squared the desktop workspace panel corners and made the panel flush with the bottom of the window. Verified the geometry and scroll container in My matches and Job tracker.
