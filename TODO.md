@@ -1,0 +1,110 @@
+# Project task list
+
+## To do
+
+- [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
+- [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
+- [ ] Choose a new product name and apply the rebrand.
+- [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
+- [ ] Add BYOK for paid AI workflows and use Dodo Payments to gate premium features while keeping the directory public.
+- [ ] Add a one-time paid seven-day pass alongside monthly billing.
+- [ ] Confirm the proposed ₹3,990 annual Core price before opening checkout.
+- [ ] Build the application and outreach tracker with email replies, interview rounds, and follow-up reminders.
+- [ ] Let users export their application tracker as JSON.
+- [ ] Add an opt-in Gmail connection and a LinkedIn export import for positions and applications.
+- [ ] Build personalized outreach, ATS keyword guidance, and a natural-language assistant for follow-ups.
+- [ ] Build LaTeX résumé tailoring that preserves the user's layout.
+- [ ] Build a shareable proof-of-work page with selected projects and demos.
+- [ ] Index selected official company career pages and add more job sources, with refresh schedules suited to each source.
+- [ ] Evaluate commercial access to ChatGPT plan sharing alongside BYOK.
+- [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
+
+## Done
+
+- [x] Matched all six bento boxes to the first row’s wide and narrow sizes, reduced their illustrations, and verified equal card heights and visible buttons from 320px to 1368px.
+
+- [x] Arranged the six feature cards in alternating wide/narrow pairs, enlarged the skills profile, and paired matches with hackathons. Verified the three rows and mobile stacking in the browser.
+
+- [x] Added all 35 supplied hiring programs to the public Hackathons dashboard table, with program search, study-year and category filters, and credit to Swarup Narkhede alongside the original tracker and X links. Added a linked landing-page feature card and verified navigation, filtering, sorting, and mobile layout.
+
+- [x] Balanced the funding chart and text, added a gliding location selection, and clarified the combined funding, jobs, and matching offer.
+
+- [x] Cycled all four location options and clarified the profile card with an example comparing required skills against saved profile skills.
+
+- [x] Removed the Role badge and updated the profile example to AI intern with Python and PyTorch.
+- [x] Replaced the résumé label in the profile illustration with a Role badge above Product designer.
+- [x] Illustrated the Location selector choosing Based in India and revised the résumé to show two suggested skills.
+
+- [x] Rebuilt all five bento illustrations as flat animated SVGs. Search highlights whole phrases with rounded rectangles before turning them into filters.
+
+- [x] Removed the search illustration’s platform and beveled edges. Reviewed the motion reference and proposed three flat search-card storyboards.
+- [x] Built the five storyboard illustrations as static SVGs and reused the pricing card patterns and fade across the bento grid.
+- [x] Removed the feature animation control and made the existing SVGs static while the replacement visuals are in planning.
+- [x] Added five black-and-blue animated isometric SVGs to the landing feature cards, with pause and reduced-motion support. Rewrote the feature and pricing copy around how job seekers discover, narrow, and act on a shortlist.
+- [x] Updated the Campus pilot price to ₹99 per month on the landing page and in the FAQ.
+- [x] Inset the FAQ questions, chevrons, and answers by 16 px on both sides and added matching navigation icons to the five feature buttons.
+- [x] Added bottom spacing after Features and Pricing so the landing sections are easier to distinguish.
+- [x] Unified the landing page typography into three sizes, switched bento links to secondary buttons, removed the two marked pricing notes, and applied the bento shadow to all pricing cards.
+- [x] Made the bento cards’ raised shadow visible at rest and on touch screens.
+- [x] Narrowed the landing FAQ to a centered 800 px column while preserving the mobile gutters.
+- [x] Added translucent hero-style frames to the text-only feature cards.
+- [x] Simplified the feature bento grid to text-only cards with feature descriptions and links.
+- [x] Aligned the landing navigation, intro, features, pricing, and FAQ to the hero preview width, including shared mobile gutters.
+- [x] Restored the landing page intro beneath the hero, matched the feature grid to the hero preview width, and replaced the feature mockups with five original blue-hour illustrations.
+- [x] Replaced the landing hero preview with a lossless 3× capture. Added the feature bento grid, free Directory and planned paid pricing, and FAQ.
+- [x] Built the public landing page from the supplied hero layout using the app’s brand, components, and Funding feed preview. Moved the search workspace to `/discover` and kept prompt recovery through sign-in.
+- [x] Extended the desktop workspace panel to the right viewport edge with rounded left corners. Removed the visible headers from Funding, Jobs, Matches, and Profile.
+- [x] Aligned the brand, navigation rows, and theme switch to shared icon and label columns in the sidebar.
+- [x] Replaced the Home split board with a centered search column. The heading, composer, examples, and results share the same edges on desktop and mobile.
+- [x] Extended the workspace background to the viewport edges while keeping the existing centered layout.
+- [x] Rebuilt the app around the Socratica design system with Inter, neutral surface layers, rounded controls, and a persistent light and dark theme switch.
+- [x] Checked Home prompt recovery and draft restoration against the local app. Verified search results, filters, and retry with mocked responses.
+- [x] Fixed mobile navigation so the menu closes after selecting a destination.
+- [x] Built the public funding feed and cached job listings from YC, a16z, and a16z Frontier.
+- [x] Improved the Funding feed table spacing and shadcn stage badges. Added search, stage and niche filters, and date, amount, and name sorting.
+- [x] Switched the Funding feed dropdowns to themed, scrollable shadcn Select menus.
+- [x] Applied muted 4 px scrollbars throughout the app with a native thin fallback.
+- [x] Contained dropdown, dialog, and résumé preview scrolling. Made the Funding and Matches tables stack on narrow screens and adjusted wrapping for navigation and job listings.
+- [x] Restored the visible thin scrollbar inside the rounded dropdown frame.
+- [x] Standardized page, card, field, and row spacing and default control heights across Funding, Jobs, Matches, Profile, sign-in, and résumé comparison.
+- [x] Explored three Jobs layouts in Doop and applied compact rows to Jobs and My matches.
+- [x] Switched job filters to shadcn controls, added title-based categories on Jobs, and applied the aligned-column Jobs layout.
+- [x] Added multi-role profiles, private PDF storage, and résumé suggestions using local text extraction.
+- [x] Added keyword-aware shortlisting and cached OpenAI Decisions scores for startup and job matches.
+- [x] Installed the official shadcn/ui skill for Codex in the project.
+- [x] Registered and connected to the Wisty UI MCP server. Mapped its components to the current app before starting the redesign.
+- [x] Applied Wisty Cosmos Dark across the app. Migrated navigation, headers, filters, tables, match tabs, outreach dialogs, profile and sign-in forms, and résumé comparison to native Wisty components.
+- [x] Installed Silicon UI and mapped its published React components against the app after reading its foundations.
+- [x] Migrated the app to Silicon UI with dark surfaces, blue accent, and squircle corners. Kept the existing filtering, matching, account, upload, and parser flows wired to their existing APIs.
+- [x] Explored a shared table toolbar and column-level filters. Recommended one toolbar inside each results panel so filters that span multiple columns or months have a clear home.
+- [x] Joined the filters, result count, and rows inside one border on Funding and Jobs. Funding still applies one toolbar to both months. Jobs has a reset action and keeps its toolbar visible when filters return zero rows.
+- [x] Made the Startup, Raised, and Funding date headers cycle ascending, descending, and default across both Funding months. Restoring default order preserves the active filters.
+- [x] Restored animated row sorting, the direction arrow flip, and a tint on the active Funding column. The tint clears when the header returns to default.
+- [x] Made animated ascending, descending, and default sorting with an active-column tint the shared table behavior on Funding, Jobs, and startup matches. The Jobs sort preserves filters when returning to default order.
+- [x] Kept sort header buttons transparent on hover and press. The active column tint, arrow, and keyboard focus indicator remain available.
+- [x] Gave each Funding month its own bordered panel. The toolbar above This month still filters both months.
+- [x] Gave each Funding month independent sorting with the ascending, descending, and default cycle, row animation, and active-column highlight. The shared toolbar resets filters only.
+- [x] Added This month, Previous month, and All time tabs that show one funding table at a time. Filters carry across tabs and each tab remembers its own sort.
+- [x] Retained funding rounds as they age out of the two-month import window so All time builds on existing imports. Earlier discarded rounds have not been backfilled.
+- [x] Removed the result count and date range above the Funding table.
+- [x] Removed the repeated Funding period heading and put the period tabs, filters, and search in one toolbar above the table.
+- [x] Removed the Funding date column, rebalanced the four remaining columns, and moved the funding source link to the Raised amount.
+- [x] Moved Raised next to Startup in the Funding table on desktop and mobile.
+- [x] Centered the Raised and Stage columns in the Funding table.
+- [x] Tightened the Funding table with consistent 8, 12, and 16 px spacing, compact Raised and Stage columns, and a clearer hierarchy for startup and funding information.
+- [x] Moved Stage before Niche while keeping the Stage badges centered.
+- [x] Applied balanced Funding column widths, capped the toolbar and table at a shared width, and added desktop column dividers.
+- [x] Added alternating Funding row colors while preserving the active sort column highlight.
+- [x] Added a desktop sidebar button that toggles the full navigation and icon rail using Silicon UI's saved sidebar state.
+- [x] Centered the app's main panel beside the sidebar and moved the Funding width limit to the shared layout. Centered the narrower profile form within that panel.
+- [x] Moved the desktop width limit to the outer app frame so the sidebar and page are centered together.
+- [x] Removed the desktop sidebar toggle and kept the full navigation visible.
+- [x] Added a centered Home composer with a two-step loading trace for Decisions and listing lookup. Search applies editable filters to cached Jobs and Funding listings, and reuses the prompt interpretation during the same Home session.
+- [x] Moved the Funding feed to /funding and preserved the search draft when signing in from Home.
+- [x] Confirmed the Home search model price on 2 Dec 2026. GPT-6 Luna Decisions costs $0.10 per million uncached input tokens, with no output-token charge. [OpenAI Decisions pricing](https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability)
+- [x] Fixed invalid paragraph nesting in the Home search error state by moving recovery actions below the alert.
+- [x] Removed the design prototype and sample tracker. The standalone résumé parser comparison remains available.
+- [x] Added the standing error recovery guidelines and this task list to the repo.
+- [x] Kept routine résumé parsing on UnPDF and shipped a separate comparison page with saved UnPDF and Firecrawl results for a synthetic text PDF and a scan.
+- [x] Verified LinkedIn and Gmail import options. LinkedIn sign-in exposes basic identity, the account export includes positions and applications, and ongoing Gmail import requires separate OAuth permissions.
+- [x] Recorded the private business strategy in a Git-ignored local file.

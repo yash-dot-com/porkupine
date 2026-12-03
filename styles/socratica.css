@@ -1,0 +1,84 @@
+html:root[data-theme] {
+  --background: #f8f8f9;
+  --canvas: var(--surface);
+  --surface: #fff;
+  --surface-muted: oklch(97% 0 0);
+  --surface-raised: #fff;
+  --surface-pressed: oklch(94% 0 0);
+  --composer-surface: var(--surface);
+  --foreground: #171717;
+  --text-secondary: #575757;
+  --text-muted: #666;
+  --border: oklch(92.2% 0 0);
+  --border-subtle: var(--border);
+  --border-strong: #79797f;
+  --page-line: var(--border);
+  --neutral-3: var(--surface-muted);
+  --neutral-4: var(--surface-pressed);
+  --accent: #176483;
+  --accent-strong: #114e67;
+  --accent-subtle: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  --success: #247454;
+  --primary: var(--foreground);
+  --primary-foreground: var(--surface);
+  --focus-outline: var(--accent);
+  --font-body: var(--font-inter), sans-serif;
+  --font-display: var(--font-body);
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --tracking-body: 0;
+  --radius-detail: 4px;
+  --radius-control: 13px;
+  --radius-container: 16px;
+  --radius-overlay: 22px;
+  --control-height-xs: 26px;
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --field-hint-size: var(--text-xs);
+}
+
+html:root[data-theme="dark"] {
+  --background: #191919;
+  --surface: #212121;
+  --surface-muted: #262626;
+  --surface-raised: #282828;
+  --surface-pressed: #333;
+  --composer-surface: #292929;
+  --foreground: #efefef;
+  --text-secondary: #b8b8b8;
+  --text-muted: #a8a8a8;
+  --border: #363636;
+  --accent: #8fcafd;
+  --accent-strong: #b5dcfd;
+  --success: #86d9ac;
+  --primary-foreground: var(--background);
+}
+
+.app-frame button {
+  font-size: var(--text-xs);
+}
+
+.main-content button[role="combobox"] {
+  border-color: var(--border-strong);
+  background-color: var(--surface-muted);
+}
+
+[role="listbox"][data-state] {
+  padding: var(--space-tight);
+}
+
+[role="listbox"][data-state] [role="option"] {
+  border-radius: var(--radius-control);
+  padding-inline-start: var(--space-related);
+  font-size: var(--text-xs);
+}
+
+.main-content [role="tab"][data-state="active"] {
+  color: var(--foreground);
+}
+
+@media (forced-colors: active) {
+  html:root[data-theme] {
+    --focus-outline: Highlight;
+  }
+}
