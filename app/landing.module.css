@@ -119,6 +119,181 @@
   margin-block-start: var(--space-block);
 }
 
+.heroStage {
+  position: relative;
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.heroArtwork {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.heroJobStack,
+.heroTracker {
+  position: absolute;
+  inline-size: clamp(172px, 15cqw, 216px);
+}
+
+.heroJobStack { inset-block-start: 46px; inset-inline-start: clamp(12px, 3cqw, 40px); }
+.heroTracker { inset-block-start: 64px; inset-inline-end: clamp(12px, 3cqw, 40px); }
+
+.heroJobSheet {
+  position: absolute;
+  inline-size: calc(100% - 20px);
+  min-block-size: 144px;
+  padding: var(--space-inset);
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: var(--radius-overlay);
+  box-shadow: 0 8px 20px rgb(10 16 25 / .25);
+}
+
+.heroJobSheet[data-sheet="funding"] {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: rotate(-13deg);
+  background: #294c76;
+  color: #e6efff;
+}
+
+.heroJobSheet[data-sheet="funding"] > span { justify-content: end; }
+
+.heroJobSheet[data-sheet="programs"] {
+  inset-block-start: 18px;
+  inset-inline-start: 25px;
+  transform: rotate(11deg);
+  background: #234146;
+  color: #d6edeb;
+}
+
+.heroJobSheet[data-sheet="role"] {
+  inset-block-start: 57px;
+  inset-inline-start: 9px;
+  transform: rotate(-5deg);
+  background: #f0e8d5;
+  color: #30362f;
+}
+
+.heroJobSheet > span,
+.heroTrackerLabel,
+.heroTrackerNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+  font-weight: var(--weight-medium);
+}
+
+.heroArtwork svg { inline-size: 14px; block-size: 14px; flex: none; stroke-width: 1.6; }
+
+.heroJobSheet strong,
+.heroTrackerCard strong {
+  display: block;
+  margin-block-start: var(--space-related);
+  font-weight: var(--weight-title);
+  line-height: 1.1;
+}
+
+.heroJobSheet strong { max-inline-size: 8ch; font-size: 1.35rem; }
+.heroJobLocation { margin-block-start: var(--space-group); padding-block-start: var(--space-related); border-block-start: 1px solid rgb(48 54 47 / .22); }
+
+.heroTrackerCard,
+.heroTrackerNote {
+  border: 1px solid rgb(170 204 235 / .28);
+  background: #161e28;
+  color: #e2ecf6;
+  box-shadow: 0 10px 24px rgb(10 16 25 / .24);
+}
+
+.heroTrackerCard {
+  padding: var(--space-inset) var(--space-inset) var(--space-block);
+  border-radius: var(--radius-overlay);
+  transform: rotate(6deg);
+}
+
+.heroTrackerLabel { color: #aebed0; }
+.heroTrackerCard strong { font-size: 1rem; }
+
+.heroTrackerSteps {
+  margin: var(--space-group) 0 0;
+  padding: 0;
+  list-style: none;
+  color: #aebed0;
+}
+
+.heroTrackerSteps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-related);
+  padding: var(--space-tight) var(--space-related);
+  border-radius: var(--radius-control);
+}
+
+.heroTrackerSteps li::before {
+  inline-size: 7px;
+  block-size: 7px;
+  content: "";
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.heroTrackerSteps li[data-current] { background: #243a52; color: #b2d8fe; }
+.heroTrackerSteps li[data-current]::before { background: currentColor; }
+.heroTrackerSteps svg { margin-inline-start: auto; }
+
+.heroTrackerNote {
+  position: relative;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block-start: -12px;
+  margin-inline-start: auto;
+  padding: var(--space-related) var(--space-group);
+  border-radius: var(--radius-control);
+  transform: translateX(8px) rotate(-4deg);
+}
+
+.heroTrackerNote svg { color: #8fcafd; }
+
+@container (max-width: 999px) {
+  .heroStage .heroCopy { padding-block-end: var(--space-inset); }
+
+  .heroArtwork {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-inset);
+    max-inline-size: 22rem;
+    margin-inline: auto;
+    padding-block: 12px 20px;
+    padding-inline: var(--space-related);
+  }
+
+  .heroJobStack,
+  .heroTracker { position: relative; inset: auto; inline-size: auto; }
+
+  .heroJobSheet { inline-size: 100%; min-block-size: 54px; padding: var(--space-related) var(--space-group); }
+  .heroJobSheet[data-sheet="funding"] { inset-block-start: 1px; inset-inline-start: 0; }
+  .heroJobSheet[data-sheet="programs"] { display: none; }
+  .heroJobSheet[data-sheet="funding"] span { visibility: hidden; }
+  .heroJobSheet[data-sheet="role"] { position: relative; inset: auto; }
+  .heroJobSheet strong { max-inline-size: none; margin-block-start: var(--space-tight); font-size: .875rem; }
+
+  .heroTrackerCard { padding: var(--space-related) var(--space-group); transform: rotate(5deg); }
+  .heroTrackerSteps { margin-block-start: var(--space-tight); }
+  .heroTrackerSteps li { padding: 2px var(--space-tight); }
+  .heroTrackerSteps li[data-current] { inline-size: fit-content; }
+
+  .heroArtwork .heroJobLocation,
+  .heroTrackerCard strong,
+  .heroTrackerSteps li:not([data-current]),
+  .heroTrackerNote { display: none; }
+}
+
 .preview,
 .featureCard {
   --landing-frame-color: color-mix(in srgb, var(--foreground) 10%, transparent);

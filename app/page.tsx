@@ -10,6 +10,7 @@ import dusk from "@/public/landing/dusk.webp"
 import fundingPreview from "@/public/landing/funding-preview.webp"
 
 import { LandingFeatures } from "./landing-features"
+import { LandingHeroArtwork } from "./landing-hero-artwork"
 import { LandingPricing } from "./landing-pricing"
 import styles from "./landing.module.css"
 
@@ -72,10 +73,13 @@ export default function HomePage() {
           </div>
         </header>
 
-        <div className={styles.heroCopy}>
-          <h1>Find your next startup role.</h1>
-          <p>Sign in to search in plain language. Try “Find remote design jobs I can do from India” to see matching openings.</p>
-          <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open search</ButtonLink>
+        <div className={styles.heroStage}>
+          <div className={styles.heroCopy}>
+            <h1>Find your next startup role.</h1>
+            <p>Sign in to search in plain language. Try “Find remote design jobs I can do from India” to see matching openings.</p>
+            <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open search</ButtonLink>
+          </div>
+          <LandingHeroArtwork />
         </div>
 
         <figure className={styles.preview}>

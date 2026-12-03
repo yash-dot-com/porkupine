@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Framed the existing landing hero with a fanned job shortlist and application tracker. Verified the desktop and compact layouts, the Open search link, and both existing hero image files.
+
 - [x] Replaced the landing hero screenshot with a capture of the current Funding UI and verified it loads in the restored hero.
 
 - [x] Made the feature cards stack below 44rem of section width while retaining the alternating two-column layout on wider screens. Verified the grid from 320px through 1440px.
