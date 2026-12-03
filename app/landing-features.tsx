@@ -59,7 +59,7 @@ const features = [
 
 export function LandingFeatures() {
   return (
-    <section className={styles.section} id="features" aria-labelledby="landing-features">
+    <section className={`${styles.section} ${styles.features}`} id="features" aria-labelledby="landing-features">
       <header className={styles.sectionHead}>
         <h2 id="landing-features">Build a shortlist you can act on</h2>
         <p>Explore funding rounds, search startup jobs, and find matches for your skills in one place.</p>

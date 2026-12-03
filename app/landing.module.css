@@ -177,10 +177,11 @@
 
 .faq button[aria-expanded] { text-align: start; }
 
+.features { container: landing-features / inline-size; }
+
 .featuresGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: 1fr;
   gap: var(--space-related);
 }
 
@@ -201,11 +202,12 @@
 .featureCard > :last-child > p { margin-block-end: var(--space-inset); }
 .featureCard > :last-child > p { max-inline-size: 58ch; }
 
-@container (min-width: 600px) {
+@container landing-features (min-width: 44rem) {
   .featuresGrid {
     --small-span: 5;
     --large-span: 7;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
   }
   .featureCard { grid-column: span var(--small-span); }
   .featureCard:is(:nth-child(4n + 1), :nth-child(4n)) {
@@ -214,8 +216,12 @@
   }
 }
 
-@container (min-width: 801px) {
+@container landing-features (min-width: 54rem) {
   .featuresGrid { --small-span: 4; --large-span: 8; }
+}
+
+@container landing-features (max-width: 36rem) {
+  .featureCard > :last-child { padding: var(--space-inset); }
 }
 
 .featureAction {

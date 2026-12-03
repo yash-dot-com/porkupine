@@ -36,6 +36,10 @@
 
 ## Done
 
+- [x] Replaced the landing hero screenshot with a capture of the current Funding UI and verified it loads in the restored hero.
+
+- [x] Made the feature cards stack below 44rem of section width while retaining the alternating two-column layout on wider screens. Verified the grid from 320px through 1440px.
+
 - [x] Reverted the Data-App landing redesign and restored the previous homepage.
 
 - [x] Centered the sign-in and sign-up forms, compact workspace prompts, and standalone tracker editor. Kept populated tables and job results aligned at the top and made the profile form scroll with the workspace when it exceeds the available height. Verified sign-up, profile saving, both Matches tabs, and tracker creation, editing, notes, and posting links in an isolated Clerk development session. The populated startup match table used a sample cached result.
