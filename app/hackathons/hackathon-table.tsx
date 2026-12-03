@@ -36,7 +36,9 @@ function scrollPosition(viewport: HTMLElement) {
 }
 
 const columns: TableColumn<Program>[] = [
-  { key: "program", label: "Program", width: "var(--hackathon-program-width)", sortValue: (row) => row.name, render: (row) => <strong className="font-medium">{row.name}</strong> },
+  { key: "program", label: "Program", width: "var(--hackathon-program-width)", sortValue: (row) => row.name, render: (row) => (
+    <strong className="font-medium">{row.source_link ? <a className="text-link" href={row.source_link}>{row.name}</a> : row.name}</strong>
+  ) },
   { key: "company", label: "Company", width: "10rem", sortValue: (row) => row.company, render: (row) => row.company },
   { key: "years", label: "Study years", width: "9.5rem", sortValue: studyYears, render: studyYears },
   { key: "outcome", label: "Hiring opportunity", width: "23rem", render: (row) => row.hiring_outcome },
