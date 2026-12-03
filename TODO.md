@@ -20,14 +20,16 @@
 - [ ] Add an opt-in Gmail connection and a LinkedIn export import for positions and applications.
 - [ ] Build personalized outreach, ATS keyword guidance, and a natural-language assistant for follow-ups.
 - [ ] Build LaTeX résumé tailoring that preserves the user's layout.
-- [ ] Scope the [private application document vault and résumé links](drafts/positioning/internship-agent.md#applications-and-documents-in-one-workspace) alongside résumé tailoring. Check that a student can return to the exact version used for an application.
-- [ ] Build a shareable proof-of-work page with selected projects and demos.
+- [ ] Scope the [private library for links and documents](drafts/positioning/internship-agent.md#applications-and-documents-in-one-workspace) alongside résumé tailoring. Verify that applications can open saved links and retrieve the exact résumé version used.
+- [ ] Build a shareable proof-of-work page from items the student selects from their library.
 - [ ] Index selected official company career pages and add more job sources, with refresh schedules suited to each source.
 - [ ] Add company watches with recurring checks and alerts for new openings.
 - [ ] Evaluate BYOK and potential ChatGPT sign-in or model access. Decide which paid plans and AI actions either option would support.
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Specified one private library for links and documents, with application references and selective sharing.
 
 - [x] Finalized the [product feature scope and catalog access](drafts/positioning/internship-agent.md#final-feature-scope). Recorded monthly pricing and AI access as open decisions.
 

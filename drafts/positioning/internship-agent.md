@@ -7,8 +7,8 @@ Brick by Brick brings discovery, proof of work, application materials, outreach,
 | Feature | What the student can do |
 | --- | --- |
 | Natural-language search | Describe the roles they want in Discover. Get a shortlist with editable criteria and clear reasons each role fits their interests or experience. |
-| Proof of work | Bring selected GitHub projects, portfolio links, demos, and other work samples into one profile. Choose which work to use for an application and which to share publicly. |
-| Personalized résumés and founder outreach | Tailor an existing résumé to a posting using the student’s résumé and selected work as evidence. Draft a message to a founder or co-founder using the same evidence and a sourced reason to contact that company. Review and edit both, keep the exact résumé version in the private document vault, and send outreach themselves. |
+| Links, documents, and proof of work | Keep GitHub projects, LinkedIn, portfolio links, demos, résumés, cover letters, and other work samples in one private library. Choose what to attach to an application and what to publish on the shareable proof-of-work page. |
+| Personalized résumés and founder outreach | Tailor an existing résumé to a posting using the student’s résumé and selected work as evidence. Draft a message to a founder or co-founder using the same evidence and a sourced reason to contact that company. Review and edit both, keep the exact résumé version in the private library, and send outreach themselves. |
 | Gmail-synced tracker | With Gmail connected, automatically update applications and interview stages from relevant messages. Surface interview times and deadlines in the tracker and in-app alerts, with a link to the source email. Let students correct a stage or date and update records manually. |
 | Funding feed | Browse companies that recently raised money, with the round date and source. Use funding as a reason to investigate possible expansion and reach out ahead of a posted opening. Label any confirmed opening separately. |
 | Hackathon directory | Browse hackathons with their dates, eligibility when available, and registration links. |
@@ -21,7 +21,7 @@ Brick by Brick brings discovery, proof of work, application materials, outreach,
 | --- | --- | --- |
 | Without an account | Rows 1–25 in Jobs, Hackathons, and Funding | Basic browsing and filters within the visible rows |
 | Free account | Rows 1–125, including the next 100 after the public preview | Basic browsing and filters within the visible rows |
-| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, proof-of-work management, the document vault, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
+| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, the links and documents library, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
 
 Show the next access step inline when a reader reaches a catalog limit. Keep the three directories easy to browse and put workspace actions where they help with a role or application.
 
@@ -83,16 +83,16 @@ For the first five student sessions, measure from opening Discover to finding on
 
 ## Applications and documents in one workspace
 
-In the Simplify walkthrough, the board made application stages easy to recognize. Opening Documents brought up an announcement that had to be dismissed, and the profile showed résumé controls alongside completion prompts and promotions. In Brick by Brick, the tracker should open directly to applications, and the document vault should open directly to files. Use the application record to connect the two.
+In the Simplify walkthrough, the board made application stages easy to recognize. Opening Documents brought up an announcement that had to be dismissed, and the profile showed résumé controls alongside completion prompts and promotions. In Brick by Brick, the tracker should open directly to applications, and the library should open directly to saved links and files. Use the application record to connect the two.
 
 1. **Save a role from Discover.** Create or reopen its record in the existing tracker. Show the company, role, current stage, and next action on the board. Open the posting, notes, updates, and linked documents from the record. Keep **Add application** available for roles found elsewhere.
-2. **Tailor a résumé from the role.** Start with the résumé already in the vault and show suggested changes based on the posting and the student’s actual work. Save approved edits as a role-specific copy and keep the original available. For LaTeX uploads, preserve the original layout. Let the student download the copy and apply on the employer’s site.
-3. **Keep application files in the vault.** Start with a compact list of original résumés, tailored copies, and any cover letters the student chooses to save. Show the name, date, and linked role where there is one. Make upload, preview, and download available from Documents, and let users open a linked document directly from an application.
+2. **Tailor a résumé from the role.** Start with the résumé already in the library and show suggested changes based on the posting and the student’s actual work. Save approved edits as a role-specific copy and keep the original available. For LaTeX uploads, preserve the original layout. Let the student download the copy and apply on the employer’s site.
+3. **Keep links and documents in one library.** Use a single list for saved links and uploaded or generated documents. Let the student add and open links, upload and preview files, and download documents. Show the linked role where there is one. Applications reference items from the library, so the student can open the same item from either place. Items are private by default. Students explicitly select which items appear on their shareable proof-of-work page.
 4. **Pick up where you left off.** When marking a role as applied, let the student record which version they sent. Make that version easy to retrieve after making further edits or changing the default résumé. Show the result of a manual stage change inline. Surface optional Gmail updates in the same record with a link to the source message.
 
 ### Keep the common path quick
 
-Show saved applications and document names as soon as their own data is ready. Fetch previews on demand. Let résumé processing and Gmail refresh report progress or retry where they started while the student keeps working. Reserve upgrade information for pricing or the paid action the student chose. Use one primary action per view and keep help beside the control it explains.
+Show saved applications and library items as soon as their own data is ready. Fetch previews on demand. Let résumé processing and Gmail refresh report progress or retry where they started while the student keeps working. Reserve upgrade information for pricing or the paid action the student chose. Use one primary action per view and keep help beside the control it explains.
 
 During the pilot, have a student save a role, review and save a tailored résumé, mark the role as applied, and then reopen the exact version they used from the tracker. Repeat with a delayed preview and Gmail disconnected. Record the time and clicks for saving a role and retrieving a document, plus any point where the student has to re-enter information or upload a file again.
 
