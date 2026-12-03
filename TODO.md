@@ -2,6 +2,7 @@
 
 ## To do
 
+- [ ] Configure production environment variables in the Porkupine Vercel project and verify the Funding import, Clerk sign-in, database access, and résumé storage on the public host.
 - [ ] Claim the Clerk development application and configure a free production instance on the launch domain. Verify production sign-in and password reset with an inbox we control.
 - [ ] Verify control of the existing Neon account and its replacement Clerk identity before linking the original owner ID. The existing profile, application, and résumé records are still stored under the original owner.
 - [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
@@ -34,6 +35,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Pushed the project to `yash-dot-com/porkupine`, linked the Vercel project to GitHub, and required **Verify app** on `main`.
 
 - [x] Added GitHub Actions CI with a clean install, lint, production build, and public route smoke checks. Fixed the mobile breakpoint hook that blocked repository-wide lint.
 

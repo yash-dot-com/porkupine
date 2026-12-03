@@ -45,6 +45,10 @@ On Vercel, the production deployment runs the protected import daily at 07:45 In
 
 GitHub Actions runs **Verify app** on pull requests and pushes to `main`. It uses the Node version from `package.json` and installs from the lockfile. It runs ESLint, builds and type-checks the app, then starts the production server and checks the landing page and Hackathons directory. These checks run without deployment credentials.
 
+Merge changes to `main` after **Verify app** passes. The linked Vercel project builds previews for pull requests and deploys `main` to production. It uses Node.js 24 and `npm ci`.
+
+The public directory can run before the production integrations are configured. Add production environment variables in Vercel and apply the database schema before enabling sign-in, loading persisted Funding data, or running the scheduled import.
+
 ## Data and matching
 
 - The import reads up to 35 rounds per month for the current and previous Indian calendar months, then joins company details and current founders. The two monthly tables reflect the last successful import. Month-only records appear with month precision.
