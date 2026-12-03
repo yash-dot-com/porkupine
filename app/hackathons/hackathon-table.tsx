@@ -3,11 +3,12 @@
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { SearchField } from "@teamofsilicons/silicon-ui/search-field"
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { ArrowUpRight } from "lucide-react"
+import { useState } from "react"
 
 import { Badge } from "@/components/data-app-badge"
 import { FilterSelect } from "@/components/data-app-filter"
+import { DirectoryTableScroll } from "@/components/directory-table-scroll"
 import { SortableTable, type TableColumn, type TableSort } from "@/components/sortable-table"
 import { formatDate } from "@/lib/funding"
 import directory from "./programs.json"
@@ -27,16 +28,8 @@ function studyYears(program: Program) {
   return program.target_years.map((year) => year.replace(" Year", "")).join(", ")
 }
 
-function scrollPosition(viewport: HTMLElement) {
-  const end = viewport.scrollWidth - viewport.clientWidth
-  if (end <= 1) return "fits"
-  if (viewport.scrollLeft <= 1) return "start"
-  if (viewport.scrollLeft >= end - 1) return "end"
-  return "middle"
-}
-
 const columns: TableColumn<Program>[] = [
-  { key: "program", label: "Program", width: "var(--hackathon-program-width)", sortValue: (row) => row.name, render: (row) => (
+  { key: "program", label: "Program", width: "var(--directory-first-column-width)", sortValue: (row) => row.name, render: (row) => (
     <strong className="font-medium">{row.source_link ? <a className="text-link" href={row.source_link}>{row.name}</a> : row.name}</strong>
   ) },
   { key: "company", label: "Company", width: "10rem", sortValue: (row) => row.company, render: (row) => row.company },
@@ -65,8 +58,6 @@ export function HackathonTable() {
   const [year, setYear] = useState("all")
   const [category, setCategory] = useState("all")
   const [sort, setSort] = useState<TableSort | null>(null)
-  const [position, setPosition] = useState<ReturnType<typeof scrollPosition>>("start")
-  const viewportRef = useRef<HTMLDivElement>(null)
   const hasFilters = Boolean(search || year !== "all" || category !== "all")
   const query = search.trim().toLowerCase()
   const rows = programs.filter((program) =>
@@ -76,21 +67,6 @@ export function HackathonTable() {
       program.eligibility, program.timeline, program.hiring_outcome, program.source_link_note]
       .some((value) => value?.toLowerCase().includes(query))),
   )
-  const hasRows = rows.length > 0
-
-  useEffect(() => {
-    const viewport = viewportRef.current
-    if (!hasRows || !viewport) return
-
-    const observer = new ResizeObserver(() => setPosition(scrollPosition(viewport)))
-    observer.observe(viewport)
-    return () => observer.disconnect()
-  }, [hasRows])
-
-  function scrollColumns(direction: -1 | 1) {
-    const viewport = viewportRef.current
-    if (viewport) viewport.scrollBy({ left: direction * viewport.clientWidth * 0.65 })
-  }
 
   function resetFilters() {
     setSearch("")
@@ -121,28 +97,12 @@ export function HackathonTable() {
         </div>
         <p role="status" className="text-sm text-muted-foreground">Showing {rows.length} of {programs.length} programs</p>
       </fieldset>
-      {hasRows ? (
+      {rows.length > 0 ? (
         <div>
-          <div className="hackathon-table-bar">
-            <p id="hackathon-table-hint">Scroll sideways for timing, eligibility and program links.</p>
-            <div className="hackathon-table-controls">
-              <Button type="button" size="xs" variant="ghost" aria-label="Scroll to earlier columns" aria-controls="hackathon-listings"
-                disabled={position === "start" || position === "fits"} onClick={() => scrollColumns(-1)}>
-                <ChevronLeft aria-hidden="true" />
-              </Button>
-              <Button type="button" size="xs" variant="ghost" aria-label="Scroll to later columns" aria-controls="hackathon-listings"
-                disabled={position === "end" || position === "fits"} onClick={() => scrollColumns(1)}>
-                <ChevronRight aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-          <div className="hackathon-table-scroll" id="hackathon-listings" ref={viewportRef} role="region" aria-label="Hackathon listings"
-            aria-describedby="hackathon-table-hint" tabIndex={0} onScroll={(event) => setPosition(scrollPosition(event.currentTarget))}>
-            <div className="hackathon-table">
-              <SortableTable label="Hiring hackathon programs" rows={rows} columns={columns} rowId={(row) => row.name}
-                sort={sort} onSortChange={setSort} />
-            </div>
-          </div>
+          <DirectoryTableScroll label="Hackathon listings" hint="Scroll sideways for timing, eligibility and program links.">
+            <SortableTable label="Hiring hackathon programs" rows={rows} columns={columns} rowId={(row) => row.name}
+              sort={sort} onSortChange={setSort} />
+          </DirectoryTableScroll>
           <p className="hackathon-table-note">Tracker status and date added come from the original tracker.</p>
         </div>
       ) : (

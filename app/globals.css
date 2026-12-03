@@ -461,7 +461,7 @@ nav:not([data-rail]):has(.discover-links [aria-current="page"]) > span[aria-hidd
 
 .job-table { min-inline-size: 64rem; container-type: inline-size; }
 .job-table .job-list-date { white-space: nowrap; }
-:is(.job-table-scroll, .hackathon-table-scroll):focus-visible { outline: 2px solid var(--focus-outline); outline-offset: -2px; }
+:is(.job-table-scroll, .directory-table-scroll):focus-visible { outline: 2px solid var(--focus-outline); outline-offset: -2px; }
 .job-table-scroll-hint { display: none; }
 @container (width < 64rem) {
   .job-table-scroll { max-block-size: 70dvh; overflow: auto; }
@@ -474,44 +474,44 @@ nav:not([data-rail]):has(.discover-links [aria-current="page"]) > span[aria-hidd
   }
 }
 
-.hackathon-table-scroll {
-  --hackathon-program-width: 16rem;
+.directory-table-scroll {
+  --directory-first-column-width: 16rem;
   max-block-size: 70dvh;
   overflow: auto;
   overscroll-behavior-inline: contain;
 }
-.hackathon-table {
+.directory-table {
   min-inline-size: 64rem;
   container-type: inline-size;
 }
-.hackathon-table :is(th, td) { padding-inline: var(--space-group); }
-.hackathon-table th[data-sortable] { padding-inline: 0; }
-.hackathon-table .table-sort-button { padding-inline: var(--space-group); }
-.hackathon-table td { padding-block: var(--space-related); }
-.hackathon-table-bar, .hackathon-table-note {
+.directory-table :is(th, td) { padding-inline: var(--space-group); }
+.directory-table th[data-sortable] { padding-inline: 0; }
+.directory-table .table-sort-button { padding-inline: var(--space-group); }
+.directory-table td { padding-block: var(--space-related); }
+.directory-table-bar, .hackathon-table-note {
   padding: var(--space-related) var(--space-inset);
   color: var(--text-secondary);
   font-size: var(--text-xs);
 }
-.hackathon-table-bar {
+.directory-table-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-related);
   border-block-end: 1px solid var(--border);
 }
-.hackathon-table-controls { display: flex; flex: none; gap: var(--space-tight); }
+.directory-table-controls { display: flex; flex: none; gap: var(--space-tight); }
 .hackathon-table-note { border-block-start: 1px solid var(--border); }
 
 @media (min-width: 760px) {
-  .hackathon-table-scroll { scroll-padding-inline-start: var(--hackathon-program-width); }
-  .hackathon-table :is(th, td):first-child {
+  .directory-table-scroll { scroll-padding-inline-start: var(--directory-first-column-width); }
+  .directory-table :is(th, td):first-child {
     position: sticky;
     inset-inline-start: 0;
   }
-  .hackathon-table th:first-child { z-index: 2; background: var(--background); }
-  .hackathon-table th[aria-sort]:first-child { background: var(--surface-pressed); }
-  .hackathon-table td:first-child { z-index: 1; }
+  .directory-table th:first-child { z-index: 2; background: var(--background); }
+  .directory-table th[aria-sort]:first-child { background: var(--surface-pressed); }
+  .directory-table td:first-child { z-index: 1; }
 }
 
 .funding-period .sortable-table td[data-label="Niche"] { color: var(--text-secondary); }
@@ -545,9 +545,6 @@ nav:not([data-rail]):has(.discover-links [aria-current="page"]) > span[aria-hidd
   .sortable-table td { min-width: 0; height: auto; padding: 0; }
   .sortable-table td:first-child { grid-column: 1 / -1; }
   .sortable-table td[data-numeric] { text-align: start; }
-  .funding-period .sortable-table tbody tr { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .funding-period .sortable-table td:first-child:not(:only-child) { grid-column: auto; align-self: center; }
-  .funding-period .sortable-table td:is([data-numeric], :nth-child(3)) { align-self: center; }
   .sortable-table td[data-label]:not(:first-child)::before {
     content: attr(data-label) / "";
     display: block;

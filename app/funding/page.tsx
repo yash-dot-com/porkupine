@@ -32,8 +32,14 @@ export default async function FundingPage() {
   const rounds = [...data, ...(catalog?.archivedRounds ?? [])]
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((round) => {
-      const { id, company, niche, stage, amount, source } = round
-      return { id, company, niche, stage, amount, source, name: <StartupName round={round} /> }
+      const { id, company, city, niche, stage, amount, fundingMonth, date, source, focus } = round
+      const contact = round.contact?.label === "Website" ? null : round.contact
+      return {
+        id, company, city, niche, stage, amount, fundingMonth, date, source, focus,
+        website: round.website || (round.contact?.label === "Website" ? round.contact.url : undefined),
+        contact: contact && { name: contact.name, role: contact.role, url: contact.url, label: contact.label },
+        name: <StartupName round={round} />,
+      }
     })
 
   return (

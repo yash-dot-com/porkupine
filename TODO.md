@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Expanded Funding to 12 distinct columns using the same Data-App scrolling table as Hackathons. Month-only dates retain their precision, company descriptions open in full from compact previews, and existing startup and raised-amount links still open their sources. Verified all 70 rounds, period navigation, search and reset, amount sorting, phone-width overflow, and all 31 Hackathons title links.
+
 - [x] Restored Hackathons program titles as direct links wherever the snapshot has a program URL. The separate Program link column also exposes that URL.
 
 - [x] Split the Hackathons snapshot into 12 visible columns and replaced row details with a horizontally scrollable Data-App table. Verified all 35 programs, source links and missing values, desktop pinning, phone-width containment, filters, sorting, and empty-state recovery.
