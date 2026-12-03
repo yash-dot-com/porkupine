@@ -37,6 +37,8 @@
 
 ## Done
 
+- [x] Applied Unslop to the [Doop redesign](https://doop.design/c/vFlwjq-kMc/proto). Clarified the landing and search copy, simplified the surfaces, aligned pricing actions and funding amounts, and checked desktop and mobile frames and all prototype destinations.
+
 - [x] Explored a full-site design system in [Doop](https://doop.design/c/vFlwjq-kMc), with shared graphite and blue tokens, desktop and mobile studies, and clickable paths through the public directories, workspace, and account flows.
 
 - [x] Aligned the selected sidebar highlight with the Funding feed, Jobs, Hackathons, and Job tracker rows. Verified the desktop sidebar and mobile menu.
