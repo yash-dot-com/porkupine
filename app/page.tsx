@@ -10,7 +10,6 @@ import { ArrowRight, Menu } from "lucide-react"
 import { Brand } from "@/components/brand"
 import { jobSources } from "@/lib/yc-jobs"
 import fundingPreview from "@/public/landing/funding-preview.webp"
-import heroPaper from "@/public/landing/hero-paper.webp"
 
 import { LandingFeatures } from "./landing-features"
 import { LandingHeroArtwork } from "./landing-hero-artwork"
@@ -95,9 +94,7 @@ export default function HomePage() {
 
       <main>
         <section className={styles.scene} aria-labelledby="landing-title">
-          <div className={styles.backdrop}>
-            <Image src={heroPaper} alt="" fill sizes="100vw" preload />
-          </div>
+          <div className={styles.backdrop} aria-hidden="true" />
 
           <div className={styles.heroStage}>
             <div className={styles.heroCopy}>
