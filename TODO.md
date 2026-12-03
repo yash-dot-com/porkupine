@@ -12,9 +12,9 @@
 - [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
-- [ ] Add BYOK for paid AI workflows and use Dodo Payments to gate premium features while keeping the directory public.
-- [ ] Add a one-time paid seven-day pass alongside monthly billing.
-- [ ] Confirm the proposed ₹3,990 annual Core price before opening checkout.
+- [ ] Implement [catalog and workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Give each catalog 25 public rows and 100 additional rows after sign-up, with full access on a paid plan.
+- [ ] Decide whether to offer a one-time seven-day pass alongside monthly billing.
+- [ ] Confirm [pricing proposals](drafts/positioning/internship-agent.md#pricing-proposals), AI credit usage, college eligibility, and the previous ₹3,990 annual proposal before updating landing prices or opening checkout.
 - [ ] Build the application and outreach tracker with email replies, interview rounds, and follow-up reminders.
 - [ ] Let users export their application tracker as JSON.
 - [ ] Add an opt-in Gmail connection and a LinkedIn export import for positions and applications.
@@ -23,10 +23,13 @@
 - [ ] Scope the [private application document vault and résumé links](drafts/positioning/internship-agent.md#applications-and-documents-in-one-workspace) alongside résumé tailoring. Check that a student can return to the exact version used for an application.
 - [ ] Build a shareable proof-of-work page with selected projects and demos.
 - [ ] Index selected official company career pages and add more job sources, with refresh schedules suited to each source.
-- [ ] Evaluate commercial access to ChatGPT plan sharing alongside BYOK.
+- [ ] Add company watches with recurring checks and alerts for new openings.
+- [ ] Evaluate BYOK and potential ChatGPT sign-in or model access. Decide which paid plans and AI actions either option would support.
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Finalized the [product feature scope and catalog access](drafts/positioning/internship-agent.md#final-feature-scope). Recorded monthly pricing and AI access as open decisions.
 
 - [x] Documented how the existing tracker, tailored résumés, and document vault should work together.
 

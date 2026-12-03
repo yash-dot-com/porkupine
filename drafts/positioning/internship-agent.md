@@ -1,5 +1,38 @@
 # Brick by Brick landing page and launch campaign
 
+## Final feature scope
+
+Brick by Brick brings discovery, proof of work, application materials, outreach, and follow-up into one workspace. Discover starts with a prompt. The tracker keeps the job, application stage, next deadline, recruiter thread, and exact résumé used together.
+
+| Feature | What the student can do |
+| --- | --- |
+| Natural-language search | Describe the roles they want in Discover. Get a shortlist with editable criteria and clear reasons each role fits their interests or experience. |
+| Proof of work | Bring selected GitHub projects, portfolio links, demos, and other work samples into one profile. Choose which work to use for an application and which to share publicly. |
+| Personalized résumés and founder outreach | Tailor an existing résumé to a posting using the student’s résumé and selected work as evidence. Draft a message to a founder or co-founder using the same evidence and a sourced reason to contact that company. Review and edit both, keep the exact résumé version in the private document vault, and send outreach themselves. |
+| Gmail-synced tracker | With Gmail connected, automatically update applications and interview stages from relevant messages. Surface interview times and deadlines in the tracker and in-app alerts, with a link to the source email. Let students correct a stage or date and update records manually. |
+| Funding feed | Browse companies that recently raised money, with the round date and source. Use funding as a reason to investigate possible expansion and reach out ahead of a posted opening. Label any confirmed opening separately. |
+| Hackathon directory | Browse hackathons with their dates, eligibility when available, and registration links. |
+| Jobs directory | Browse job and internship postings with basic filters and links to the source listing. |
+| Company watches | Pick a company and have Brick by Brick check its supported careers sources on a recurring basis. Alert the student when a new opening appears and link to the posting. |
+
+### Catalog and workspace access
+
+| Access | Catalog rows per table | Workspace |
+| --- | --- | --- |
+| Without an account | Rows 1–25 in Jobs, Hackathons, and Funding | Basic browsing and filters within the visible rows |
+| Free account | Rows 1–125, including the next 100 after the public preview | Basic browsing and filters within the visible rows |
+| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, proof-of-work management, the document vault, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
+
+Show the next access step inline when a reader reaches a catalog limit. Keep the three directories easy to browse and put workspace actions where they help with a role or application.
+
+### Pricing proposals
+
+- **₹99/month** for workspace tools and tracking with zero included AI credits. Keep AI-generated résumés and outreach drafts outside the base plan at this price.
+- **₹299/month** for the workspace plus 150 monthly AI credits.
+- **₹199/month** with AI for selected colleges. The credit allowance still needs a decision.
+
+Amounts, credit usage, and plan names are open. Decide how natural-language search will be funded on the base plan. Evaluate BYOK and potential ChatGPT sign-in or model access before committing to either. Decide separately whether either option would unlock résumé or outreach generation on a base plan. Price confirmation and checkout are separate from feature scope.
+
 ## Hero
 
 **Your entire internship search in one tab.**
@@ -46,7 +79,7 @@ Keep incidental mentions of Claude Code and Codex out of suggested résumé skil
 
 ### First-use pilot
 
-For the first five student sessions, measure from opening Discover to finding one live internship the student would consider saving. Use 60 seconds as an initial target and record time to complete sign-in separately. Check both prompt-only and PDF-assisted searches, a failed upload, and a search with no confirmed matches. Confirm that a first search takes one submission and works without a résumé or Gmail.
+For the first five student sessions, measure from opening Discover to finding one live internship the student would consider saving. Use 60 seconds as an initial target and record time to complete sign-in separately. Check both prompt-only and PDF-assisted searches, a failed upload, and a search with no confirmed matches. Use pilot workspace access to confirm that a first search takes one submission and works without a résumé or Gmail.
 
 ## Applications and documents in one workspace
 
