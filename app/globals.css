@@ -31,15 +31,16 @@ body {
 
 @media (min-width: 900px) {
   .app-frame #main {
-    border-start-start-radius: 26px;
-    border-end-start-radius: 26px;
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+    border-radius: 0;
+    border-block-end: 0;
     border-inline-end: 0;
   }
 
   .app-frame { margin-inline-start: max(0px, (100% - 84rem) / 2); }
-  .app-frame > div:has(> #main) { padding-inline-end: 0; }
+  .app-frame > div:has(> #main) {
+    padding-block-end: 0;
+    padding-inline-end: 0;
+  }
 }
 
 .main-content {
