@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Replaced the landing hero’s side cards with two paper-textured stickers that match the illustrated feature covers. Verified both stickers load from phone to wide desktop widths and stay clear of the headline, search action, and Funding preview.
+
 - [x] Redesigned the landing page with six original illustrated covers, a larger framed hero, a job-source strip, and grouped footer navigation. Verified the existing hero assets, responsive gallery, keyboard navigation, billing toggle, and FAQ in the browser.
 
 - [x] Framed the existing landing hero with a fanned job shortlist and application tracker. Verified the desktop and compact layouts, the Open search link, and both existing hero image files.
