@@ -1,5 +1,6 @@
 "use client"
 
+import { useClerk } from "@clerk/nextjs"
 import { Alert } from "@teamofsilicons/silicon-ui/alert"
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
@@ -12,7 +13,6 @@ import { upload } from "@vercel/blob/client"
 import Link from "next/link"
 import { useRef, useState, type FormEvent } from "react"
 
-import { endSession } from "@/app/sign-in/actions"
 import { ResumeFileSelector } from "@/components/resume-file-selector"
 import { useProfile } from "@/hooks/use-profile"
 import { requestJson } from "@/lib/client-api"
@@ -45,6 +45,7 @@ function ProfileEditor({ profile, setProfile }: {
   profile: SavedProfile | null
   setProfile: (profile: SavedProfile) => void
 }) {
+  const clerk = useClerk()
   const [roles, setRoles] = useState(() => targetRoles(profile?.role ?? "").join("\n"))
   const [skills, setSkills] = useState(profile?.skills ?? "")
   const [expertise, setExpertise] = useState(profile?.expertise ?? "")
@@ -179,7 +180,7 @@ function ProfileEditor({ profile, setProfile }: {
     setSigningOut(true)
     setError(undefined)
     try {
-      await endSession()
+      await clerk.signOut({ redirectUrl: "/sign-in" })
     } catch {
       setError({ field: "storage", message: "Couldn’t sign out. Try again." })
     } finally {

@@ -4,10 +4,15 @@ REVOKE ALL ON SCHEMA brickbybrick FROM PUBLIC;
 
 CREATE TABLE IF NOT EXISTS brickbybrick.accounts (
   user_id text PRIMARY KEY,
-  workos_user_id text UNIQUE NOT NULL,
+  workos_user_id text UNIQUE,
+  clerk_user_id text,
   email text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE brickbybrick.accounts ALTER COLUMN workos_user_id DROP NOT NULL;
+ALTER TABLE brickbybrick.accounts ADD COLUMN IF NOT EXISTS clerk_user_id text;
+CREATE UNIQUE INDEX IF NOT EXISTS accounts_clerk_user_id_idx ON brickbybrick.accounts (clerk_user_id);
 
 CREATE TABLE IF NOT EXISTS brickbybrick.funding_catalog (
   id integer PRIMARY KEY CHECK (id = 1),

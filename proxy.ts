@@ -1,9 +1,10 @@
-import { authkitProxy } from "@workos-inc/authkit-nextjs"
+import { clerkMiddleware } from "@clerk/nextjs/server"
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
 
 import { authConfigured } from "./lib/server/auth-config"
 
-const updateSession = authConfigured() ? authkitProxy() : null
+const origin = process.env.CLERK_APP_ORIGIN || "http://localhost:3000"
+const updateSession = authConfigured() ? clerkMiddleware({ authorizedParties: [origin] }) : null
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   return updateSession ? updateSession(request, event) : NextResponse.next()
@@ -11,7 +12,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/sign-in", "/profile", "/callback", "/api/applications", "/api/discovery",
-    "/api/profile/:path*", "/api/matches", "/api/job-matches",
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/api/:path*",
   ],
 }
