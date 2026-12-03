@@ -318,11 +318,23 @@ button.theme-control {
   font-size: var(--text-sm);
 }
 .sortable-table :is(th, td) { padding-inline: var(--space-inset); }
-.sortable-table thead { background: var(--surface-muted); }
+/* Stick to the workspace scrollport until the last data row passes. */
+.sortable-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-muted);
+}
+.sortable-table tbody tr { scroll-margin-block-start: 3rem; }
+.sortable-table .job-cell { padding-block: 0; }
+.sortable-table details { font-size: var(--text-sm); }
+.sortable-table summary { cursor: pointer; color: var(--accent-ink); }
+.sortable-table details[open] summary { margin-block-end: var(--space-related); }
 .sortable-table th {
   position: relative;
   z-index: 1;
   height: var(--control-height-md);
+  text-align: start;
   color: var(--text-secondary);
   font-weight: var(--weight-medium);
   border-block-end: 1px solid var(--border);
@@ -336,7 +348,7 @@ button.theme-control {
   padding-inline: var(--space-related);
   white-space: normal;
 }
-.sortable-table th[data-sortable] .table-sort-button { background: transparent; }
+.sortable-table th[data-sortable] .table-sort-button { background: transparent; color: inherit; font: inherit; }
 .table-sort-icon { display: grid; flex: none; place-items: center; }
 .table-sort-icon svg { grid-area: 1 / 1; }
 .table-sort-hint { transition: opacity var(--duration-fast) var(--ease-standard); }
@@ -350,31 +362,12 @@ button.theme-control {
 .sortable-table [aria-sort="descending"] .table-sort-arrow { rotate: 180deg; }
 .sortable-table tbody tr + tr td { border-block-start: 1px solid var(--border-subtle); }
 /* Opaque cells keep their text readable as rows cross during a sort. */
-.sortable-table td { height: 52px; padding-block: var(--space-related); background: var(--background); }
+.sortable-table td { height: 48px; padding-block: var(--space-group); background: var(--background); }
 .sortable-table :is(th, td) { transition: background-color var(--duration-standard) var(--ease-standard); }
 .sortable-table :is(col, td)[data-sorted] { background: var(--surface-muted); }
 .sortable-table [data-numeric] { text-align: end; font-variant-numeric: tabular-nums; }
 .sortable-table [data-numeric] .table-sort-button { justify-content: end; }
 
-.funding-period .sortable-table thead { background: transparent; }
-.funding-period .sortable-table th {
-  border-block-end-color: var(--border-subtle);
-  font-size: var(--text-xs);
-  text-align: start;
-}
-.funding-period .table-sort-button { color: inherit; font-size: inherit; font-weight: inherit; }
-.funding-period .sortable-table :is(th, td) { vertical-align: middle; }
-.funding-period .sortable-table tr[data-sort-row] {
-  --funding-row-surface: var(--background);
-  background-color: var(--funding-row-surface);
-}
-.funding-period .sortable-table tr[data-sort-row]:nth-child(even) {
-  --funding-row-surface: var(--surface);
-}
-.funding-period .sortable-table tr[data-sort-row] > td { background-color: var(--funding-row-surface); }
-.funding-period .sortable-table tr[data-sort-row] > td[data-sorted] {
-  background-color: color-mix(in oklab, var(--surface-pressed) 55%, var(--funding-row-surface));
-}
 .funding-period .sortable-table td[data-label="Niche"] { color: var(--text-secondary); }
 .funding-period .sortable-table td[data-numeric] .text-link {
   color: var(--foreground);
@@ -385,26 +378,6 @@ button.theme-control {
   color: var(--accent-strong);
   text-decoration-color: currentColor;
 }
-.funding-period .sortable-table :is(th, td):is([data-numeric], :nth-child(3)) {
-  text-align: center;
-}
-.funding-period .sortable-table [data-numeric] .table-sort-button { justify-content: center; }
-@container (width > 42rem) {
-  .funding-period .sortable-table :is(th, td) { padding-inline: var(--space-group); }
-  .funding-period .sortable-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--border); }
-  .funding-period .sortable-table :is(th, td):first-child { padding-inline-start: var(--space-inset); }
-  .funding-period .sortable-table :is(th, td):last-child { padding-inline-end: var(--space-inset); }
-  .funding-period .sortable-table .table-sort-button { padding-inline: 0; }
-  .funding-period .sortable-table [data-numeric] .table-sort-button {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  .funding-period .sortable-table [data-numeric] .table-sort-button > :first-child { grid-column: 2; }
-  .funding-period .sortable-table [data-numeric] .table-sort-icon { justify-self: start; }
-  .funding-period .sortable-table td { height: calc(var(--control-height-sm) + 2 * var(--space-related)); }
-  .funding-period .sortable-table tbody tr + tr td { border-block-start: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sortable-table :is(th, td, .table-sort-hint, .table-sort-arrow) { transition: none; }
 }
@@ -423,6 +396,7 @@ button.theme-control {
   .sortable-table th[data-sortable] { height: auto; padding: 0; border: 0; }
   .sortable-table th[aria-sort] { border-radius: var(--radius-control); }
   .sortable-table tbody tr {
+    scroll-margin-block-start: 4rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-related) var(--space-group);

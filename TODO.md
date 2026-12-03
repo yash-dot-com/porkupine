@@ -24,6 +24,8 @@
 
 ## Done
 
+- [x] Unified the funding, jobs and hackathon table headers, alignment, and row separators. Verified all three headers stay pinned while rows scroll on desktop and mobile.
+
 - [x] Compacted equal-height landing feature rows without changing card padding or margins.
 - [x] Checkpointed the manual tracker UI, API and account-scoped database table. Type checking and targeted lint passed. Signed-in verification is pending.
 - [x] Established a baseline Git commit and separate checkpoints for bento spacing and the tracker.
