@@ -2,6 +2,8 @@
 
 ## To do
 
+- [ ] Try a live microphone command and an authenticated voice search on a launch device.
+
 - [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
 
@@ -22,6 +24,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Added one-command voice input to Discover. Spoken and typed commands open workspace pages or run the existing signed-in AI search.
 
 - [x] Kept Brick by Brick for the launch. Clarified the free directory, signed-in workspace, proposed subscriptions, and roadmap on the landing page. The annual Core price and live tracker verification remain open.
 
