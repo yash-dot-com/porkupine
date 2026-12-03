@@ -194,7 +194,7 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
 
   const sourceUnavailable = unavailable.length === Object.keys(jobSources).length || unavailable.some((item) => item === source)
   const empty = (
-    <EmptyState title={sourceUnavailable ? "Selected feed is unavailable" : "No jobs match"}
+    <EmptyState className={scoring ? "workspace-center" : undefined} title={sourceUnavailable ? "Selected feed is unavailable" : "No jobs match"}
       description={sourceUnavailable ? "Reset the filters to see other sources, or refresh to try again."
         : category !== "all" ? "Try another category or reset the filters."
         : indiaOnly && filterByRoles ? "No jobs matching your roles have confirmed India eligibility. Widen the filters or update your profile roles."
@@ -224,7 +224,7 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
   }
 
   return (
-    <div className="section-stack">
+    <div className="section-stack workspace-fill">
       {toolbar}
       {notices}
       {rows.length > 0 ? (

@@ -13,7 +13,7 @@
 - [ ] Verify the manual application tracker on the public deployment with a signed-in Clerk account.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
 
-- [ ] Live account review of the Data-App components, including an authenticated OpenAI Decisions search, application and profile saving, and résumé upload.
+- [ ] Verify an authenticated OpenAI Decisions search and résumé upload with live services.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
 - [ ] Implement [paid workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Verify that all Jobs, Hackathons, and Funding rows and filters work without an account.
@@ -35,6 +35,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Centered the sign-in and sign-up forms, compact workspace prompts, and standalone tracker editor. Kept populated tables and job results aligned at the top and made the profile form scroll with the workspace when it exceeds the available height. Verified sign-up, profile saving, both Matches tabs, and tracker creation, editing, notes, and posting links in an isolated Clerk development session. The populated startup match table used a sample cached result.
 
 - [x] Aligned the workspace and landing layouts on shared 16, 24, and 32 px page gutters. Removed the wide-screen sidebar gap, aligned table toolbars and cells, and narrowed the compact Jobs columns to give Location more room. Verified the desktop shell corner and flush bottom, 320–1728 px layouts, Jobs filters and keyboard scrolling, Funding search and reset, and all 31 Hackathons title links.
 

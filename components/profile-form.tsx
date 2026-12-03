@@ -35,7 +35,7 @@ export function ProfileForm() {
     </Alert>
   )
   if (signedOut) return (
-    <EmptyState title="Sign in to save your profile" description="Sign in to save your career preferences and résumé."
+    <EmptyState className="workspace-center" title="Sign in to save your profile" description="Sign in to save your career preferences and résumé."
       action={<ButtonLink as={Link} href="/sign-in">Sign in</ButtonLink>} />
   )
   return <ProfileEditor profile={profile} setProfile={setProfile} />
@@ -189,7 +189,7 @@ function ProfileEditor({ profile, setProfile }: {
   }
 
   return (
-    <Card title={profile ? "Career preferences" : "Set up your matches"}>
+    <Card className="workspace-center" title={profile ? "Career preferences" : "Set up your matches"}>
       <form className="form-stack" onSubmit={submit} onChange={(event) => {
         if (event.target instanceof HTMLInputElement && event.target.type === "file") return
         setSaved(false)
@@ -247,7 +247,7 @@ function ProfileEditor({ profile, setProfile }: {
             <Button type="submit" disabled={busy} loading={saving}>Save profile</Button>
             {saved && <p className="text-sm text-muted-foreground" role="status">Profile saved.</p>}
             {saved && <ButtonLink as={Link} href="/matches" variant="secondary">View matches</ButtonLink>}
-            <Button type="button" variant="ghost" disabled={busy} loading={signingOut} onClick={signOut}>Sign out</Button>
+            <Button className="profile-sign-out" type="button" variant="ghost" disabled={busy} loading={signingOut} onClick={signOut}>Sign out</Button>
           </div>
           {error?.field === "storage" && <Alert tone="danger" title="Profile needs attention">{error.message} Your edits are still here.</Alert>}
         </fieldset>

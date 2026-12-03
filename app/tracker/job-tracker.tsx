@@ -30,6 +30,10 @@ const stageTones = {
   Withdrawn: "warning",
 } as const satisfies Record<Stage, string>
 
+function focusCompany(input: HTMLInputElement | null) {
+  input?.focus()
+}
+
 const emptyCell = (
   <span className="relative text-muted-foreground">
     <span aria-hidden="true">—</span>
@@ -112,15 +116,17 @@ export function JobTracker() {
     }
   }
 
-  if (signedOut) return <EmptyState title="Sign in to your job tracker" description="Save the roles you’re pursuing and track each application from first interest to a decision."
+  if (signedOut) return <EmptyState className="workspace-center" title="Sign in to your job tracker" description="Save the roles you’re pursuing and track each application from first interest to a decision."
     action={<ButtonLink as={Link} href="/sign-in?next=/tracker">Sign in</ButtonLink>} />
 
+  const empty = rows?.length === 0
+
   return (
-    <section className="results-panel" aria-labelledby="tracker-heading">
+    <section className={empty ? "results-panel workspace-fill" : "results-panel"} aria-labelledby="tracker-heading">
       <header className="results-toolbar">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 id="tracker-heading" className="text-xl font-semibold">Job tracker</h1>
-          {rows && !draft && <Button onClick={() => openEditor()}>Add application</Button>}
+          {rows && !empty && !draft && <Button onClick={() => openEditor()}>Add application</Button>}
         </div>
         {notice && <p role="status">{notice}</p>}
       </header>
@@ -128,14 +134,14 @@ export function JobTracker() {
         Check your connection and try again.
       </Alert><Button variant="secondary" onClick={() => { setLoadError(false); setAttempt((n) => n + 1) }}>Retry</Button></div>}
       {!rows && !loadError && <p className="results-toolbar" role="status">Loading applications…</p>}
-      {draft && <form className="results-toolbar" onSubmit={save}>
+      {draft && <form className="results-toolbar tracker-editor" onSubmit={save}>
         <h2 className="font-semibold">{draft.revision ? "Edit application" : "New application"}</h2>
-        <fieldset className="grid gap-3 sm:grid-cols-2" disabled={saving}>
-          <Input label="Company" maxLength={160} required value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
+        <fieldset className="tracker-editor-fields" disabled={saving}>
+          <Input ref={focusCompany} label="Company" maxLength={160} required value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
           <Input label="Role" maxLength={200} required value={draft.role} onChange={(e) => setDraft({ ...draft, role: e.target.value })} />
           <Select label="Stage" options={stageOptions} value={draft.stage} disabled={saving} onValueChange={(value) => setDraft({ ...draft, stage: value as Stage })} />
           <Input label="Job link (optional)" type="url" maxLength={2048} value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value })} />
-          <Textarea className="sm:col-span-2" label="Notes (optional)" maxLength={2500} value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} />
+          <Textarea label="Notes (optional)" maxLength={2500} value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} />
         </fieldset>
         {saveError && <Alert title="Couldn’t confirm your changes" tone="warning">{saveError}</Alert>}
         <div className="control-row">
@@ -143,7 +149,9 @@ export function JobTracker() {
           <Button type="button" variant="ghost" disabled={saving} onClick={() => setDraft(null)}>Cancel</Button>
         </div>
       </form>}
-      {rows?.length === 0 && !draft && <EmptyState title="No applications yet" description="Add a role to keep its posting, current stage, and interview notes together." />}
+      {empty && !draft && <EmptyState className="tracker-empty" title="No applications yet"
+        description="Add a role to keep its posting, current stage, and interview notes together."
+        action={<Button onClick={() => openEditor()}>Add application</Button>} />}
       {rows && rows.length > 0 && (
         <div>
           <DirectoryTableScroll label="Saved applications" hint="Scroll sideways for notes and editing controls.">

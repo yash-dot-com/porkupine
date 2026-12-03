@@ -12,11 +12,13 @@ export default async function SignInPage({ searchParams }: {
   const { next } = await searchParams
   const returnTo = authReturnPath(next)
   return (
-    <div className="sign-in-page">
-      {authConfigured()
-        ? <SignIn path="/sign-in" signUpUrl={`/sign-up?next=${encodeURIComponent(returnTo)}`}
-            forceRedirectUrl={returnTo} signUpForceRedirectUrl={returnTo} />
-        : <Alert title="Sign-in unavailable" tone="info" role="status">Sign-in is unavailable. You can still browse Funding feed and Jobs.</Alert>}
+    <div className="workspace-page workspace-fill">
+      <div className="sign-in-page workspace-center">
+        {authConfigured()
+          ? <SignIn path="/sign-in" signUpUrl={`/sign-up?next=${encodeURIComponent(returnTo)}`}
+              forceRedirectUrl={returnTo} signUpForceRedirectUrl={returnTo} />
+          : <Alert title="Sign-in unavailable" tone="info" role="status">Sign-in is unavailable. You can still browse Funding feed and Jobs.</Alert>}
+      </div>
     </div>
   )
 }

@@ -92,7 +92,7 @@ export function StartupMatches() {
   )
 
   if (signedOut || !result?.profile) {
-    return <EmptyState icon={<Target aria-hidden="true" />}
+    return <EmptyState className="workspace-center" icon={<Target aria-hidden="true" />}
       title={signedOut ? "Sign in to see your matches" : "Create your profile to find matches"}
       description="Your career experience helps rank recently funded companies."
       action={<ButtonLink as={Link} href={signedOut ? "/sign-in" : "/profile"}>{signedOut ? "Sign in" : "Create profile"}</ButtonLink>} />
@@ -100,24 +100,23 @@ export function StartupMatches() {
 
   const { matches, status } = result
   const waiting = status === "waiting-for-funding"
+  if (matches?.length) return (
+    <div className="results-panel">
+      <SortableTable rows={matches} columns={columns} rowId={(row) => row.round.id} label="Matched startups" />
+    </div>
+  )
+
   return (
-    <div className="section-stack">
-      {matches === null && !waiting && (
-        <div className="control-row">
+    <div className="section-stack workspace-center">
+      <EmptyState icon={<Target aria-hidden="true" />}
+        title={waiting ? "Waiting for live funding data" : matches === null ? "Ready to find matches" : "No relevant startups found"}
+        description={waiting ? "Run matching after the first funding import." : matches === null
+          ? "Match your profile against the latest imported companies."
+          : "Try adding more detail about your experience or checking again after the funding feed updates."}
+        action={matches === null && !waiting && (
           <Button type="button" onClick={refresh} disabled={refreshing} loading={refreshing}>Find matches</Button>
-          {error && <Alert tone="danger" title="Couldn’t find matches">{error} Use Find matches to try again.</Alert>}
-        </div>
-      )}
-      {matches?.length ? (
-        <div className="results-panel">
-          <SortableTable rows={matches} columns={columns} rowId={(row) => row.round.id} label="Matched startups" />
-        </div>
-      ) : (
-        <EmptyState title={waiting ? "Waiting for live funding data" : matches === null ? "Ready to find matches" : "No relevant startups found"}
-          description={waiting ? "Run matching after the first funding import." : matches === null
-            ? "Match your profile against the latest imported companies."
-            : "Try adding more detail about your experience or checking again after the funding feed updates."} />
-      )}
+        )} />
+      {error && <Alert tone="danger" title="Couldn’t find matches">{error} Use Find matches to try again.</Alert>}
     </div>
   )
 }

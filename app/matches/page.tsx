@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "My matches" }
 
 export default function MatchesPage() {
   return (
-    <div className="workspace-page">
+    <div className="workspace-page workspace-fill">
       <h1 className="sr-only">My matches</h1>
       <MatchesTabs startups={<StartupMatches />} jobs={<JobMatches />} />
     </div>
