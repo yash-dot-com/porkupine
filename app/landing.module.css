@@ -346,6 +346,7 @@
 }
 
 .pricingHead .sectionHead { margin: 0; }
+.pricingHead .sectionHead p { max-inline-size: 60ch; }
 
 .pricingGrid {
   display: grid;
@@ -444,6 +445,19 @@
 .planBenefits svg { flex: none; margin-block-start: 2px; color: var(--accent-ink); }
 .planBody > a { margin-block-start: auto; }
 
+.workspaceRoadmap { margin-block-start: var(--space-section); }
+.workspaceRoadmap h3 { font-size: var(--landing-title-size); font-weight: var(--weight-title); }
+.workspaceRoadmap dl { margin-block-start: var(--space-inset); }
+.workspaceRoadmap dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-block);
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block: var(--space-inset);
+}
+.workspaceRoadmap dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-related); }
+.workspaceRoadmap dd { color: var(--text-secondary); }
+
 @container (max-width: 720px) {
   .scene, .intro, .section { --landing-gutter: 20px; }
   .scene, .section { --landing-display-size: var(--text-2xl); }
@@ -456,6 +470,7 @@
   .intro { padding-block: 50px 0; }
   .section { padding-block-start: 48px; }
   .pricingGrid { grid-template-columns: 1fr; }
+  .workspaceRoadmap dl > div { grid-template-columns: 1fr; gap: var(--space-related); }
   .featureAction,
   .planBody > a { min-block-size: 44px; }
 }

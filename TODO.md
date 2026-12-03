@@ -7,7 +7,6 @@
 
 - [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
-- [ ] Choose a new product name and apply the rebrand.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
 - [ ] Add BYOK for paid AI workflows and use Dodo Payments to gate premium features while keeping the directory public.
 - [ ] Add a one-time paid seven-day pass alongside monthly billing.
@@ -23,6 +22,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Kept Brick by Brick for the launch. Clarified the free directory, signed-in workspace, proposed subscriptions, and roadmap on the landing page. The annual Core price and live tracker verification remain open.
 
 - [x] Mapped feature ownership, APIs, storage and import paths in ARCHITECTURE.md. Introduced typed job and funding source adapters, shared employer-posting conversion and source options. Added map maintenance to the engineering rules.
 

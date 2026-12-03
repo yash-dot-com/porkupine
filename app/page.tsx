@@ -23,7 +23,7 @@ const links = [
 const questions = [
   {
     title: "What can I use without an account?",
-    content: "You can browse and filter the public funding and job listings, and search funding rounds by company or niche. Sign in to search in plain language, save a career profile, or generate matches.",
+    content: "Browse startup jobs, Indian funding rounds, and hiring hackathons for free. You can filter all three directories without signing in. Sign in to try plain-language search, save your profile, or see which roles fit your experience.",
   },
   {
     title: "Where do the listings come from?",
@@ -39,11 +39,15 @@ const questions = [
   },
   {
     title: "When can I subscribe or buy a seven-day pass?",
-    content: "Core subscriptions and a one-time seven-day pass are planned. The public directory is available today. Annual Core pricing is a proposal, and the pass price is still open.",
+    content: "Checkout hasn’t opened yet. You can try the current signed-in features without a subscription. Monthly Core is planned at ₹399. The yearly price and the price of a seven-day pass are still being decided.",
   },
   {
     title: "Who is eligible for the campus pilot?",
     content: "The planned ₹99 monthly pilot is for invited fourth-year students in the first placement cohort.",
+  },
+  {
+    title: "Will I be able to connect Gmail or sign in with ChatGPT?",
+    content: "We’re planning an optional Gmail connection so you can choose to bring application replies into your tracker. Gmail setup through MCP is also on the roadmap. We’re exploring whether ChatGPT sign-in could provide model access inside the app. Today you can sign in with email and password.",
   },
 ]
 
@@ -70,8 +74,8 @@ export default function HomePage() {
 
         <div className={styles.heroCopy}>
           <h1>Find startup roles worth your time.</h1>
-          <p>See who’s hiring, who just raised, and where your experience fits before you decide where to apply.</p>
-          <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Start searching</ButtonLink>
+          <p>Browse startup jobs, funding rounds, and hiring hackathons for free. Sign in to see which opportunities fit your experience.</p>
+          <ButtonLink as={Link} href="/yc-jobs" size="lg" className={styles.heroAction}>Browse free jobs</ButtonLink>
         </div>
 
         <figure className={styles.preview}>
@@ -82,7 +86,7 @@ export default function HomePage() {
 
       <section className={styles.intro} id="about" aria-labelledby="landing-about">
         <h2 id="landing-about"><Badge size="sm">About</Badge></h2>
-        <p>Brick by Brick brings startup jobs and recent Indian funding rounds together. Browse both for free to find open roles and discover teams you’d like to work with.</p>
+        <p>Brick by Brick puts open roles alongside recent funding rounds, so you can spot a team that just raised and see whether it’s hiring. If you’re a student, the hackathon directory gives you another route to an interview.</p>
         <p>When you’re ready to narrow the list, add your target roles and résumé. You’ll see which opportunities are a fit and which parts of your experience make the case.</p>
       </section>
 
