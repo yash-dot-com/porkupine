@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import { Badge } from "@/components/data-app-badge"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
 import SegmentedControl from "@teamofsilicons/silicon-ui/segmented-control"
 import { Check } from "lucide-react"
@@ -59,7 +60,7 @@ export function LandingPricing() {
           <h2 id="landing-pricing">Pricing</h2>
           <p>Browse the directory for free. During early access, sign in to try Core for free too. The prices below are proposed subscription rates.</p>
         </div>
-        <SegmentedControl className={styles.billingSwitch} options={billingOptions} value={period} onValueChange={setPeriod} label="Billing period" />
+        <SegmentedControl options={billingOptions} value={period} onValueChange={setPeriod} label="Billing period" />
       </header>
 
       <div className={styles.pricingGrid}>
@@ -70,20 +71,21 @@ export function LandingPricing() {
 
           return (
             <article className={styles.plan} data-plan={plan.id} key={plan.id}>
-              <header className={styles.planHeading}>
+              <div className={styles.planArt} aria-hidden="true" />
+              <div className={styles.planFlag}><Badge size="sm" tone={featured ? "info" : "neutral"}>{plan.status}</Badge></div>
+              <div className={styles.planBody}>
                 <h3>{plan.title}</h3>
-                <p>{plan.status}</p>
-              </header>
-              <p className={styles.planPrice} aria-live={featured ? "polite" : undefined}>
-                <strong>{price}</strong><span>{plan.id === "directory" ? "free" : annual ? "/ year (proposed)" : "/ month"}</span>
-              </p>
-              <p className={styles.planDescription}>{plan.description}</p>
-              <ul className={styles.planBenefits}>
-                {plan.includes.map(benefit => (
-                  <li key={benefit}><Check size={16} strokeWidth={1.5} aria-hidden="true" />{benefit}</li>
-                ))}
-              </ul>
-              <ButtonLink as={Link} href={plan.href} variant={featured ? "primary" : "secondary"}>{plan.action}</ButtonLink>
+                <p className={styles.planPrice} aria-live="polite">
+                  <strong>{price}</strong><span>{plan.id === "directory" ? "free" : annual ? "/ year (proposed)" : "/ month"}</span>
+                </p>
+                <p className={styles.planDescription}>{plan.description}</p>
+                <ul className={styles.planBenefits}>
+                  {plan.includes.map(benefit => (
+                    <li key={benefit}><Check size={15} aria-hidden="true" />{benefit}</li>
+                  ))}
+                </ul>
+                <ButtonLink as={Link} href={plan.href} variant={featured ? "primary" : "secondary"}>{plan.action}</ButtonLink>
+              </div>
             </article>
           )
         })}

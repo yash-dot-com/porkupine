@@ -36,7 +36,7 @@
 
 ## Done
 
-- [x] Refreshed the landing page with Data-App styling. Replaced the dusk backdrop and scaled screenshot with a responsive funding table using sample records, simplified the feature and pricing cards, and restored section links on mobile. Verified light and dark themes, the 320 px layout, directory links, the billing toggle, and the FAQ.
+- [x] Reverted the Data-App landing redesign and restored the previous homepage.
 
 - [x] Centered the sign-in and sign-up forms, compact workspace prompts, and standalone tracker editor. Kept populated tables and job results aligned at the top and made the profile form scroll with the workspace when it exceeds the available height. Verified sign-up, profile saving, both Matches tabs, and tracker creation, editing, notes, and posting links in an isolated Clerk development session. The populated startup match table used a sample cached result.
 
