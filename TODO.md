@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Added a warm copper wash and a visible denim-blue stepped cut to the landing hero backdrop. Verified the artwork from phone to wide desktop widths and checked the Open search link.
+
 - [x] Refined the landing hero backdrop to dark paper with a single pressed stair motif that echoes the Brick by Brick mark. Verified the responsive crop and the Open search link.
 
 - [x] Illustrated the landing hero backdrop with copper contours, halftone dots, and blue-green circuit traces. Verified the desktop and phone compositions, headline legibility, and the Open search link.
