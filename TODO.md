@@ -12,7 +12,8 @@
 - [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
-- [ ] Implement [catalog and workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Give each catalog 25 public rows and 100 additional rows after sign-up, with full access on a paid plan.
+- [ ] Implement [paid workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Verify that all Jobs, Hackathons, and Funding rows and filters work without an account.
+- [ ] Review source licenses and terms, then publish [open data snapshots](drafts/positioning/internship-agent.md#open-data-releases) for directory records Brick by Brick can redistribute.
 - [ ] Decide whether to offer a one-time seven-day pass alongside monthly billing.
 - [ ] Confirm [pricing proposals](drafts/positioning/internship-agent.md#pricing-proposals), AI credit usage, college eligibility, and the previous ₹3,990 annual proposal before updating landing prices or opening checkout.
 - [ ] Build the application and outreach tracker with email replies, interview rounds, and follow-up reminders.
@@ -29,6 +30,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Set the full directory to free public access in the product brief and scoped a separate open data release.
 
 - [x] Added application autofill on employer sites to the paid workspace scope.
 

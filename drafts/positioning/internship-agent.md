@@ -18,13 +18,13 @@ Brick by Brick brings discovery, proof of work, application materials, outreach,
 
 ### Catalog and workspace access
 
-| Access | Catalog rows per table | Workspace |
-| --- | --- | --- |
-| Without an account | Rows 1–25 in Jobs, Hackathons, and Funding | Basic browsing and filters within the visible rows |
-| Free account | Rows 1–125, including the next 100 after the public preview | Basic browsing and filters within the visible rows |
-| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, the links and documents library, the autofill extension, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
+The full Jobs, Hackathons, and Funding directories are free to browse and filter without an account. Use the ordinary directory controls to help people find records across each catalog.
 
-Show the next access step inline when a reader reaches a catalog limit. Keep the three directories easy to browse and put workspace actions where they help with a role or application.
+Paid plans cover workspace tools such as natural-language Discover search, the links and documents library, autofill, application tracking and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts.
+
+### Open data releases
+
+Publish reusable CSV or JSON snapshots of directory records we have the right to redistribute. Use an open data license, keep source URLs and retrieval dates, and check each source’s license and terms before including its data. Start with factual fields such as company, role or event name, date, location, and funding amount where available. Link to the original posting or announcement for full third-party descriptions. [Open data licensing guide](https://opendefinition.org/guide/data/)
 
 ### Pricing proposals
 
