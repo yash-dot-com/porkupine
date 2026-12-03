@@ -2,7 +2,7 @@
 
 ## To do
 
-- [ ] Review the [Brick by Brick Design System in Doop](https://doop.design/c/TUJJBBCOL1). After approval, use its semantic tokens and component measurements for the live workspace and directories. Keep the shared Jobs column contract for all scrapes. Review the landing page and Clerk screens as separate rollout items.
+- [ ] Wait for direction on the Claude and Muse design references before changing Doop or the live UI. Preserve the shared Jobs column contract and horizontal scrolling for future scrapes.
 - [ ] Claim the Clerk development application and configure a free production instance on the launch domain. Verify production sign-in and password reset with an inbox we control.
 - [ ] Verify control of the existing Neon account and its replacement Clerk identity before linking the original owner ID. The existing profile, application, and résumé records are still stored under the original owner.
 - [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
@@ -36,6 +36,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Reviewed the supplied Design System, Data-App Design System, and Task Board HTML references. Identified the broad shadcn styling spec, the compact light/dark tokens, and the working board and horizontally scrolling table. The references use different component radii and narrow-screen layouts.
 
 - [x] Built the [Brick by Brick Design System](https://doop.design/c/TUJJBBCOL1) on a new Doop canvas. Added foundations, reusable HTML/CSS components, patterns, product examples, dark and mobile previews, and handoff notes. Checked local table and board overflow and prototype targets using Doop. The product previews use sample data.
 
