@@ -18,7 +18,7 @@ Start with the row for the task. Open the UI file for a layout change, the domai
 | Startup matches and outreach | [Matches tabs](app/matches/page.tsx) → [startup matches UI](components/startup-matches.tsx) | [Matches API](app/api/matches/route.ts), [run orchestration](lib/server/matches.ts), [shortlisting and scoring](lib/server/ranking.ts), [outreach draft UI](components/outreach-draft.tsx). |
 | Job matches | [Job matches UI](components/job-matches.tsx) → [job matches API](app/api/job-matches/route.ts) | [Job evidence, scoring and cache](lib/server/job-matches.ts) uses full postings from the job registry. Both matching paths use [career terms](lib/career-terms.ts) and the server-side [Decisions client](lib/server/decisions.ts). |
 | Manual application tracker | [Tracker UI](app/tracker/job-tracker.tsx) → [applications API](app/api/applications/route.ts) | [Stages and record shape](lib/applications.ts). GET lists the current user’s applications. PUT creates or edits using a stable application ID and revision. Live signed-in verification is pending. |
-| Sign-in and API access | [Sign-in page](app/sign-in/page.tsx) → [form](components/sign-in-form.tsx) | [Neon Auth client](lib/auth-client.ts), [auth routes](app/api/auth/%5B...path%5D/route.ts), [server session and requireUser](lib/server/auth.ts), [origin checks and private responses](lib/server/http.ts), [client request errors](lib/client-api.ts). |
+| Sign-in and API access | [Sign-in page](app/sign-in/page.tsx) → [WorkOS AuthKit actions](app/sign-in/actions.ts) | [Session proxy](proxy.ts), [AuthKit callback](app/callback/route.ts), [account registration and authorization](lib/server/auth.ts), [origin checks and private responses](lib/server/http.ts). The callback records the user's account in Neon. Private APIs use the mapped owner ID from the verified session. |
 
 ## Bring in a new data source
 
@@ -47,7 +47,7 @@ A [SourceAdapter](lib/server/source-adapter.ts) is an async reader that accepts 
 
 - **Public reads.** Funding reads the last published Postgres snapshot. Job directories read cached providers on demand. Hackathons ship with the application. These three lifecycles determine where to look when listings are stale.
 - **Private reads and writes.** API handlers derive the user ID from the server session. Profile revisions, tracker revisions and match run IDs protect different workflows from concurrent updates. Keep provider credentials and original résumé text on the server.
-- **Persistence.** [Database schema](db/schema.sql) owns `funding_catalog`, `profiles`, `resume_objects`, `match_runs`, `job_match_scores` and `applications`. [Database access](lib/server/db.ts) and the [migration script](scripts/migrate.mjs) use the configured Neon database. PDF bytes live in private Vercel Blob. Postgres stores ownership, expiry and extracted text.
+- **Persistence.** [Database schema](db/schema.sql) owns `accounts`, `funding_catalog`, `profiles`, `resume_objects`, `match_runs`, `job_match_scores` and `applications`. [Database access](lib/server/db.ts) and the [migration script](scripts/migrate.mjs) use the configured Neon database. PDF bytes live in private Vercel Blob. Postgres stores ownership, expiry and extracted text.
 - **Planned work.** Gmail, kanban, paywalls, GitHub import, LaTeX tailoring and ChatGPT account access are tracked in [TODO.md](TODO.md). Current model calls use the server’s OpenAI API credentials.
 
 ## Keep the map useful

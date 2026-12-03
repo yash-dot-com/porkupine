@@ -10,17 +10,15 @@ const publicAnswers = new Map()
 function configuredHosts() {
   // Next loads its own .env files after this preload, before the first request.
   const hosts = new Set()
-  for (const value of [process.env.NEON_AUTH_BASE_URL, process.env.DATABASE_URL || process.env.POSTGRES_URL]) {
-    const url = URL.parse(value ?? "")
-    const host = url?.hostname.toLowerCase()
-    if (!host?.endsWith(".neon.tech")) continue
-    hosts.add(host)
-    if (url.protocol === "postgres:" || url.protocol === "postgresql:") {
-      // The Neon HTTP driver derives a separate endpoint from the database URL.
-      const endpoint = neonConfig.fetchEndpoint
-      const api = URL.parse(typeof endpoint === "function" ? endpoint(host, url.port || 5432) : endpoint)
-      if (api?.hostname.endsWith(".neon.tech")) hosts.add(api.hostname)
-    }
+  const url = URL.parse(process.env.DATABASE_URL || process.env.POSTGRES_URL || "")
+  const host = url?.hostname.toLowerCase()
+  if (!host?.endsWith(".neon.tech")) return hosts
+  hosts.add(host)
+  if (url.protocol === "postgres:" || url.protocol === "postgresql:") {
+    // The Neon HTTP driver derives a separate endpoint from the database URL.
+    const endpoint = neonConfig.fetchEndpoint
+    const api = URL.parse(typeof endpoint === "function" ? endpoint(host, url.port || 5432) : endpoint)
+    if (api?.hostname.endsWith(".neon.tech")) hosts.add(api.hostname)
   }
   return hosts
 }

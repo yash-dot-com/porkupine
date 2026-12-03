@@ -2,13 +2,15 @@
 
 ## To do
 
+- [ ] Claim the temporary WorkOS staging environment, configure the sign-out return URL in its dashboard, and verify hosted sign-up and password reset with a real inbox. The app clears the session on sign-out, and the unclaimed WorkOS environment uses its default redirect. Production requires billing details even within its free AuthKit allowance.
+- [ ] Verify control of the existing Neon account and its replacement WorkOS identity before linking the original owner ID. The existing profile, application, and résumé records are still stored under the original owner.
 - [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
 - [ ] Test first-day behavior with the first five students. Record the first directory they open, whether they find and open a useful posting, and whether they choose résumé tailoring or autofill for that posting. Scope a one-posting résumé edit pilot and a single-platform autofill test using that feedback before opening checkout.
 - [ ] Review the [AI internship-search landing draft](drafts/positioning/internship-agent.md) alongside the existing positioning options. Apply the selected copy after review.
 - [ ] Review the [short Discover onboarding flow](drafts/positioning/internship-agent.md#first-search-and-shortlisting). Pilot it during the first five student sessions once available.
 - [ ] Review the [single-tab launch copy and demo](drafts/positioning/internship-agent.md#go-to-market) against the live build. Use a connected demo inbox and measure both first useful matches and Gmail-driven application updates during the campus launch.
 
-- [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
+- [ ] Verify the manual application tracker in the hosted WorkOS sign-in flow. The local AuthKit emulator verified an authenticated tracker save and isolation between accounts.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
 
 - [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
@@ -33,6 +35,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Replaced Neon Auth with WorkOS AuthKit and added the Neon account-to-owner mapping. Applied the additive schema and verified the callback, tracker return path, account creation, sign-out, and two-user tracker isolation with the local emulator.
 
 - [x] Set the full directory to free public access in the product brief and scoped a separate open data release.
 

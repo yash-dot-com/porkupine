@@ -10,22 +10,21 @@ import { Skeleton } from "@teamofsilicons/silicon-ui/skeleton"
 import { Textarea } from "@teamofsilicons/silicon-ui/textarea"
 import { upload } from "@vercel/blob/client"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { useMemo, useRef, useState, type FormEvent } from "react"
+import { useRef, useState, type FormEvent } from "react"
 
+import { endSession } from "@/app/sign-in/actions"
 import { ResumeFileSelector } from "@/components/resume-file-selector"
 import { useProfile } from "@/hooks/use-profile"
-import { authClient } from "@/lib/auth-client"
 import { requestJson } from "@/lib/client-api"
 import {
   maxExpertiseLength, maxResumeSize, maxRolesLength, maxSkillsLength, maxTargetRoles, targetRoles, validateResume,
-  type Profile, type ResumeSuggestions, type SavedProfile,
+  type ResumeSuggestions, type SavedProfile,
 } from "@/lib/profile"
 
 type FormError = { field: "name" | "role" | "skills" | "resume" | "storage"; message: string }
 
 export function ProfileForm() {
-  const { profile, setProfile, local, loading, signedOut, loadError } = useProfile({ importLocal: true })
+  const { profile, setProfile, loading, signedOut, loadError } = useProfile()
   if (loading) return <Skeleton label="Loading profile" lines={4} />
   if (loadError) return (
     <Alert tone="danger" title="Couldn’t load your profile">
@@ -39,33 +38,26 @@ export function ProfileForm() {
     <EmptyState title="Sign in to save your profile" description="Sign in to save your career preferences and résumé."
       action={<ButtonLink as={Link} href="/sign-in">Sign in</ButtonLink>} />
   )
-  return <ProfileEditor profile={profile} setProfile={setProfile} local={local} />
+  return <ProfileEditor profile={profile} setProfile={setProfile} />
 }
 
-function ProfileEditor({ profile, setProfile, local }: {
+function ProfileEditor({ profile, setProfile }: {
   profile: SavedProfile | null
   setProfile: (profile: SavedProfile) => void
-  local: Profile | null
 }) {
-  const router = useRouter()
-  const initial = profile ?? local
-  const legacyResume = profile ? null : local?.resume
-  const legacyFile = useMemo(() => legacyResume
-    ? new File([legacyResume.file], legacyResume.name, { type: "application/pdf" })
-    : undefined, [legacyResume])
-  const [roles, setRoles] = useState(() => targetRoles(initial?.role ?? "").join("\n"))
-  const [skills, setSkills] = useState(initial?.skills ?? "")
-  const [expertise, setExpertise] = useState(initial?.expertise ?? "")
+  const [roles, setRoles] = useState(() => targetRoles(profile?.role ?? "").join("\n"))
+  const [skills, setSkills] = useState(profile?.skills ?? "")
+  const [expertise, setExpertise] = useState(profile?.expertise ?? "")
   const [file, setFile] = useState<File>()
   const [removeResume, setRemoveResume] = useState(false)
   const [saving, setSaving] = useState(false)
   const [importing, setImporting] = useState(false)
   const [importNote, setImportNote] = useState("")
   const [saved, setSaved] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
   const [error, setError] = useState<FormError>()
   const pending = useRef<{ file: File; pathname: string; startedAt: number } | null>(null)
-  const resume = file ?? (removeResume ? undefined : legacyFile)
-  const busy = saving || importing
+  const busy = saving || importing || signingOut
 
   async function uploadResume(source: File) {
     if (pending.current?.file === source && Date.now() - pending.current.startedAt < 8 * 60_000) {
@@ -89,7 +81,7 @@ function ProfileEditor({ profile, setProfile, local }: {
     setError(undefined)
     setSaved(false)
     try {
-      const pathname = resume ? await uploadResume(resume) : undefined
+      const pathname = file ? await uploadResume(file) : undefined
       const suggestions = await requestJson<ResumeSuggestions>("/api/profile/resume/preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -143,7 +135,7 @@ function ProfileEditor({ profile, setProfile, local }: {
       setError({ field: "role", message: "Add up to five roles with at most 120 characters per role." })
       return
     }
-    if (!removeResume && !role && !skills.trim() && !expertise.trim() && !resume && !profile?.resume?.hasText) {
+    if (!removeResume && !role && !skills.trim() && !expertise.trim() && !file && !profile?.resume?.hasText) {
       setError({ field: "skills", message: "Add a role, a skill, or some experience to find matches." })
       return
     }
@@ -151,9 +143,9 @@ function ProfileEditor({ profile, setProfile, local }: {
     setSaving(true)
     try {
       let pathname
-      if (resume) {
+      if (file) {
         try {
-          pathname = await uploadResume(resume)
+          pathname = await uploadResume(file)
         } catch (error) {
           setError({ field: "resume", message: error instanceof Error ? error.message : "Couldn’t upload this résumé." })
           return
@@ -165,8 +157,8 @@ function ProfileEditor({ profile, setProfile, local }: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           revision: profile?.revision ?? 0, name, role, skills: skills.trim(), expertise: expertise.trim(),
-          resume: pathname && resume
-            ? { action: "replace", pathname, name: resume.name }
+          resume: pathname && file
+            ? { action: "replace", pathname, name: file.name }
             : { action: removeResume ? "remove" : "keep" },
         }),
       })
@@ -184,14 +176,14 @@ function ProfileEditor({ profile, setProfile, local }: {
   }
 
   async function signOut() {
+    setSigningOut(true)
     setError(undefined)
     try {
-      const { error } = await authClient.signOut()
-      if (error) throw error
-      router.replace("/sign-in")
-      router.refresh()
+      await endSession()
     } catch {
       setError({ field: "storage", message: "Couldn’t sign out. Try again." })
+    } finally {
+      setSigningOut(false)
     }
   }
 
@@ -203,7 +195,6 @@ function ProfileEditor({ profile, setProfile, local }: {
         setError(undefined)
       }}>
         <fieldset disabled={busy} className="section-stack">
-          {local && !profile && <p className="text-muted-foreground">Review the profile from this browser and save it to your account.</p>}
           <div className="section-stack">
             <p className="text-muted-foreground">
               We extract selectable PDF text on our server to suggest profile details. When you score matches, OpenAI uses your career details and extracted text.
@@ -220,11 +211,11 @@ function ProfileEditor({ profile, setProfile, local }: {
               }} />
             {error?.field === "resume" && <Alert tone="danger" title="Couldn’t read this résumé">{error.message}</Alert>}
             <div className="control-row">
-              <Button type="button" variant="secondary" disabled={busy || (!resume && (!profile?.resume || removeResume))}
+              <Button type="button" variant="secondary" disabled={busy || (!file && (!profile?.resume || removeResume))}
                 loading={importing} onClick={importResume}>Fill from résumé</Button>
               {importNote && <p className="text-sm text-muted-foreground" role="status">{importNote}</p>}
             </div>
-            {!file && (profile?.resume || legacyResume) && (
+            {!file && profile?.resume && (
               <div className="control-row text-sm">
                 {removeResume ? (
                   <>
@@ -233,9 +224,7 @@ function ProfileEditor({ profile, setProfile, local }: {
                   </>
                 ) : (
                   <>
-                    {profile?.resume ? (
-                      <a className="text-link wrap-anywhere" href="/api/profile/resume" download>Download {profile.resume.name}</a>
-                    ) : <span className="wrap-anywhere">{legacyResume?.name} will be imported.</span>}
+                    <a className="text-link wrap-anywhere" href="/api/profile/resume" download>Download {profile.resume.name}</a>
                     <Button type="button" variant="link" disabled={busy} onClick={() => { setRemoveResume(true); setSaved(false); setImportNote("") }}>Remove résumé</Button>
                   </>
                 )}
@@ -243,7 +232,7 @@ function ProfileEditor({ profile, setProfile, local }: {
             )}
           </div>
           <Input label="Full name" name="name" autoComplete="name" required maxLength={120}
-            defaultValue={initial?.name} error={error?.field === "name" ? error.message : undefined} />
+            defaultValue={profile?.name} error={error?.field === "name" ? error.message : undefined} />
           <Textarea label="Roles you’re looking for" name="role" placeholder={"Machine learning engineer\nData engineer"}
             description="Add up to five roles, one per line. We look for startups that fit any of them."
             rows={2} maxLength={maxRolesLength} value={roles} onChange={(event) => setRoles(event.target.value)}
@@ -257,7 +246,7 @@ function ProfileEditor({ profile, setProfile, local }: {
             <Button type="submit" disabled={busy} loading={saving}>Save profile</Button>
             {saved && <p className="text-sm text-muted-foreground" role="status">Profile saved.</p>}
             {saved && <ButtonLink as={Link} href="/matches" variant="secondary">View matches</ButtonLink>}
-            <Button type="button" variant="ghost" disabled={busy} onClick={signOut}>Sign out</Button>
+            <Button type="button" variant="ghost" disabled={busy} loading={signingOut} onClick={signOut}>Sign out</Button>
           </div>
           {error?.field === "storage" && <Alert tone="danger" title="Profile needs attention">{error.message} Your edits are still here.</Alert>}
         </fieldset>

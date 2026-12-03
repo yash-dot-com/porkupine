@@ -1,29 +1,28 @@
-import { createNeonAuth } from "@neondatabase/auth/next/server"
+import { withAuth } from "@workos-inc/authkit-nextjs"
+
+import { authConfigured } from "./auth-config"
+import { database } from "./db"
 import { ApiError } from "./http"
 
-let auth: ReturnType<typeof createNeonAuth> | undefined
-
-export function authConfigured() {
-  return Boolean(process.env.NEON_AUTH_BASE_URL && (process.env.NEON_AUTH_COOKIE_SECRET?.length ?? 0) >= 32)
-}
-
-export function getAuth() {
-  if (!authConfigured()) throw new ApiError("Account sign-in is not configured.", 503)
-  auth ??= createNeonAuth({
-    baseUrl: process.env.NEON_AUTH_BASE_URL!,
-    cookies: { secret: process.env.NEON_AUTH_COOKIE_SECRET! },
-  })
-  return auth
-}
-
-export async function getUser() {
-  const { data, error } = await getAuth().getSession()
-  if (error) throw new ApiError("The sign-in service could not check your session.", 502)
-  return data?.user ?? null
+export async function registerAccount(user: { id: string; email: string; emailVerified: boolean }) {
+  if (!user.emailVerified) throw new ApiError("Verify your email to access your account.", 403)
+  const sql = database()
+  await sql`
+    INSERT INTO brickbybrick.accounts AS account (user_id, workos_user_id, email)
+    VALUES (${user.id}, ${user.id}, ${user.email})
+    ON CONFLICT (workos_user_id) DO UPDATE SET email = EXCLUDED.email
+    WHERE account.email IS DISTINCT FROM EXCLUDED.email
+  `
 }
 
 export async function requireUser() {
-  const user = await getUser()
-  if (!user) throw new ApiError("Sign in to access your profile.", 401)
-  return user
+  if (!authConfigured()) throw new ApiError("Sign-in is unavailable. Try again later.", 503)
+  const { user, impersonator } = await withAuth()
+  if (!user) throw new ApiError("Sign in to access your account.", 401)
+  if (impersonator || !user.emailVerified) throw new ApiError("Sign in to your verified account to continue.", 403)
+
+  const sql = database()
+  const [account] = await sql`SELECT user_id AS id FROM brickbybrick.accounts WHERE workos_user_id = ${user.id}`
+  if (!account) throw new ApiError("We couldn’t finish setting up your account. Sign in again to retry.", 401)
+  return { id: account.id as string }
 }

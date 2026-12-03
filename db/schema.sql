@@ -2,6 +2,13 @@ CREATE SCHEMA IF NOT EXISTS brickbybrick;
 
 REVOKE ALL ON SCHEMA brickbybrick FROM PUBLIC;
 
+CREATE TABLE IF NOT EXISTS brickbybrick.accounts (
+  user_id text PRIMARY KEY,
+  workos_user_id text UNIQUE NOT NULL,
+  email text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS brickbybrick.funding_catalog (
   id integer PRIMARY KEY CHECK (id = 1),
   payload jsonb,
