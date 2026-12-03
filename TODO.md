@@ -2,6 +2,8 @@
 
 ## To do
 
+- [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
+- [ ] Test first-day behavior with the first five students. Record the first directory they open, whether they find and open a useful posting, and whether they choose résumé tailoring or autofill for that posting. Scope a one-posting résumé edit pilot and a single-platform autofill test using that feedback before opening checkout.
 - [ ] Review the [AI internship-search landing draft](drafts/positioning/internship-agent.md) alongside the existing positioning options. Apply the selected copy after review.
 - [ ] Review the [short Discover onboarding flow](drafts/positioning/internship-agent.md#first-search-and-shortlisting). Pilot it during the first five student sessions once available.
 - [ ] Review the [single-tab launch copy and demo](drafts/positioning/internship-agent.md#go-to-market) against the live build. Use a connected demo inbox and measure both first useful matches and Gmail-driven application updates during the campus launch.
