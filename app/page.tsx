@@ -79,7 +79,7 @@ export default function HomePage() {
         </div>
 
         <figure className={styles.preview}>
-          <Image src={fundingPreview} alt="Brick by Brick’s Funding feed with startups, amounts raised, funding stages, and niches"
+          <Image src={fundingPreview} alt="Brick by Brick’s Funding feed showing startup names, amounts raised, funding stages, months, and niches"
             unoptimized loading="eager" />
         </figure>
       </div>
