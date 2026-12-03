@@ -7,10 +7,14 @@ import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { Input } from "@teamofsilicons/silicon-ui/input"
 import { Select } from "@teamofsilicons/silicon-ui/select"
 import { Textarea } from "@teamofsilicons/silicon-ui/textarea"
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState, type FormEvent } from "react"
 
 import { Badge } from "@/components/data-app-badge"
+import { DirectoryTableScroll } from "@/components/directory-table-scroll"
+import { SortableTable, type TableColumn } from "@/components/sortable-table"
+import { TableTextPreview } from "@/components/table-text-preview"
 import { stages, type Application, type ApplicationDraft, type Stage } from "@/lib/applications"
 import { ClientApiError, requestJson } from "@/lib/client-api"
 import { formatDate } from "@/lib/funding"
@@ -25,6 +29,33 @@ const stageTones = {
   Rejected: "danger",
   Withdrawn: "warning",
 } as const satisfies Record<Stage, string>
+
+const emptyCell = (
+  <span className="relative text-muted-foreground">
+    <span aria-hidden="true">—</span>
+    <span className="sr-only">Not added</span>
+  </span>
+)
+
+const applicationColumns: TableColumn<Application>[] = [
+  { key: "role", label: "Job title", width: "var(--directory-first-column-width)", sortValue: (row) => row.role, render: (row) => (
+    <strong className="font-medium">{row.url ? <a href={row.url} className="text-link">{row.role}</a> : row.role}</strong>
+  ) },
+  { key: "company", label: "Company", width: "12rem", sortValue: (row) => row.company, render: (row) => row.company },
+  { key: "stage", label: "Stage", width: "9rem", sortValue: (row) => stages.indexOf(row.stage),
+    render: (row) => <Badge status tone={stageTones[row.stage]}>{row.stage}</Badge> },
+  { key: "updated", label: "Last updated", width: "10rem", sortValue: (row) => Date.parse(row.updated_at),
+    render: (row) => <time dateTime={row.updated_at}>{formatDate(row.updated_at)}</time> },
+  { key: "url", label: "Job link", width: "9rem", render: (row) => row.url ? (
+    <a href={row.url} className="text-link inline-flex items-center gap-1.5" aria-label={`Open posting for ${row.role} at ${row.company}`}>
+      Open posting <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  ) : emptyCell },
+  { key: "notes", label: "Notes", width: "30rem", render: (row) => row.notes
+    ? <TableTextPreview text={row.notes} title={`${row.role} at ${row.company} · Notes`}
+        buttonLabel={`Read notes for ${row.role} at ${row.company}`} />
+    : emptyCell },
+]
 
 export function JobTracker() {
   const [rows, setRows] = useState<Application[] | null>(null)
@@ -70,7 +101,7 @@ export function JobTracker() {
     } catch (error) {
       if (error instanceof ClientApiError && error.status === 409) {
         setAttempt((n) => n + 1)
-        setSaveError("Your draft is still here. Cancel to open the latest saved version from the list.")
+        setSaveError("Your draft is still here. Cancel to open the latest saved version from the table.")
       } else if (error instanceof ClientApiError && error.status === 401) {
         setSaveError("Your session expired. Sign in in another tab, then save your draft again.")
       } else {
@@ -113,19 +144,19 @@ export function JobTracker() {
         </div>
       </form>}
       {rows?.length === 0 && !draft && <EmptyState title="No applications yet" description="Add a role to keep its posting, current stage, and interview notes together." />}
-      {rows && rows.length > 0 && <ul className="job-list" aria-label="Your applications">
-        {rows.map((row) => <li className="job-list-row" key={row.id}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="job-cell min-w-0 break-words">
-              <strong>{row.url ? <a href={row.url} className="text-link">{row.role}</a> : row.role}</strong>
-              <span>{row.company}</span>
-              <span className="text-sm text-muted-foreground"><Badge status tone={stageTones[row.stage]}>{row.stage}</Badge> · Updated {formatDate(row.updated_at)}</span>
-            </div>
-            <Button variant="secondary" size="sm" disabled={Boolean(draft)} aria-label={`Edit ${row.role} at ${row.company}`} onClick={() => openEditor(row)}>Edit</Button>
-          </div>
-          {row.notes && <p className="whitespace-pre-wrap break-words text-sm">{row.notes}</p>}
-        </li>)}
-      </ul>}
+      {rows && rows.length > 0 && (
+        <div>
+          <DirectoryTableScroll label="Saved applications" hint="Scroll sideways for notes and editing controls.">
+            <SortableTable label="Your applications" rows={rows} rowId={(row) => row.id} columns={[
+              ...applicationColumns,
+              { key: "actions", label: "Actions", width: "8rem", render: (row) => (
+                <Button variant="secondary" size="sm" disabled={Boolean(draft)} aria-label={`Edit ${row.role} at ${row.company}`}
+                  onClick={() => openEditor(row)}>Edit</Button>
+              ) },
+            ]} />
+          </DirectoryTableScroll>
+        </div>
+      )}
     </section>
   )
 }

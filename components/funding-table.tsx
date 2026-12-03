@@ -1,7 +1,6 @@
 "use client"
 
 import { Button } from "@teamofsilicons/silicon-ui/button"
-import { Dialog, DialogContent, DialogTrigger } from "@teamofsilicons/silicon-ui/dialog"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { SearchField } from "@teamofsilicons/silicon-ui/search-field"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@teamofsilicons/silicon-ui/tabs"
@@ -12,6 +11,7 @@ import { Badge } from "@/components/data-app-badge"
 import { FilterSelect } from "@/components/data-app-filter"
 import { DirectoryTableScroll } from "@/components/directory-table-scroll"
 import { SortableTable, type TableColumn, type TableSort } from "@/components/sortable-table"
+import { TableTextPreview } from "@/components/table-text-preview"
 import { formatDate, type Contact, type FundingRound } from "@/lib/funding"
 
 type FundingRow = Pick<FundingRound, "id" | "company" | "city" | "niche" | "stage" | "amount" | "fundingMonth" | "date" | "source" | "focus" | "website"> & {
@@ -54,28 +54,6 @@ function FundingLink({ address, label, text }: { address?: string; label: string
   )
 }
 
-function CompanyFocus({ company, focus }: Pick<FundingRow, "company" | "focus">) {
-  if (!focus) return emptyCell
-  const previewLength = 180
-  if (focus.length <= previewLength) return focus
-
-  const wordEnd = focus.lastIndexOf(" ", previewLength)
-  const preview = focus.slice(0, wordEnd > 0 ? wordEnd : previewLength)
-  return (
-    <>
-      {preview}…{" "}
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button type="button" variant="link" size="sm" aria-label={`Read full company description for ${company}`}>Read more</Button>
-        </DialogTrigger>
-        <DialogContent title={`${company} · Company focus`}>
-          <p className="whitespace-pre-line text-sm leading-relaxed">{focus}</p>
-        </DialogContent>
-      </Dialog>
-    </>
-  )
-}
-
 const announcedColumn: TableColumn<FundingRow> = {
   key: "announced", label: "Announced", width: "10rem",
   sortValue: (round) => round.date.length === 10 ? round.date : null,
@@ -106,7 +84,10 @@ const columns: TableColumn<FundingRow>[] = [
   { key: "contact-link", label: "Contact link", width: "10rem", render: (round) => (
     <FundingLink address={round.contact?.url} label={`Contact link for ${round.contact?.name || round.company}`} text={round.contact?.label} />
   ) },
-  { key: "focus", label: "Company focus", width: "44rem", render: (round) => <CompanyFocus company={round.company} focus={round.focus} /> },
+  { key: "focus", label: "Company focus", width: "44rem", render: (round) => round.focus
+    ? <TableTextPreview text={round.focus} title={`${round.company} · Company focus`}
+        buttonLabel={`Read full company description for ${round.company}`} />
+    : emptyCell },
 ]
 const columnsWithAnnouncement = [...columns.slice(0, 4), announcedColumn, ...columns.slice(4)]
 

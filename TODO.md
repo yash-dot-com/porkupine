@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Converted the application tracker to seven Data-App columns with local sideways scrolling, sticky headers, and clickable titles for saved postings. Verified desktop and phone layout, sorting, notes, and add and edit flows with isolated sample applications.
+
 - [x] Expanded Funding to 12 distinct columns using the same Data-App scrolling table as Hackathons. Month-only dates retain their precision, company descriptions open in full from compact previews, and existing startup and raised-amount links still open their sources. Verified all 70 rounds, period navigation, search and reset, amount sorting, phone-width overflow, and all 31 Hackathons title links.
 
 - [x] Restored Hackathons program titles as direct links wherever the snapshot has a program URL. The separate Program link column also exposes that URL.
