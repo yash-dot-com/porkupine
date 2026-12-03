@@ -1,17 +1,17 @@
-import { jobSourceOptions, type JobPosting, type JobSource, type SourcedJob, type StartupJob } from "../yc-jobs"
+import { jobSourceOptions, type DirectoryJob, type JobDirectoryFields, type JobPosting, type JobSource, type SourcedJob, type StartupJob } from "../yc-jobs"
 import { readPortfolioJobs } from "./a16z-jobs"
 import { readYcJobs } from "./yc-jobs"
 import type { SourceAdapter } from "./source-adapter"
 
-const jobAdapters: Record<JobSource, SourceAdapter<StartupJob & JobPosting>> = {
+const jobAdapters: Record<JobSource, SourceAdapter<StartupJob & JobPosting & JobDirectoryFields>> = {
   yc: readYcJobs,
   a16z: () => readPortfolioJobs("a16z"),
   frontier: () => readPortfolioJobs("frontier"),
 }
 
-export type SourcedJobPosting = SourcedJob & JobPosting
+export type SourcedJobPosting = DirectoryJob & JobPosting
 
-export function publicJob({ id, title, matchTitle, url, postedAt, location, indiaEligibility, sources }: SourcedJobPosting): SourcedJob {
+export function publicJob({ id, title, matchTitle, url, postedAt, location, indiaEligibility, sources }: SourcedJob & JobPosting): SourcedJob {
   return { id, title, matchTitle, url, postedAt, location, indiaEligibility, sources }
 }
 
@@ -31,6 +31,7 @@ export async function readStartupJobPostings() {
         byUrl.set(job.url, { ...job, sources: [source] })
       } else {
         if (!existing.sources.includes(source)) existing.sources.push(source)
+        existing.company ??= job.company
         existing.indiaEligibility ??= job.indiaEligibility
         existing.location ??= job.location
         existing.postedAt ??= job.postedAt
@@ -44,5 +45,8 @@ export async function readStartupJobPostings() {
 
 export async function readStartupJobs() {
   const { jobs, unavailable } = await readStartupJobPostings()
-  return { jobs: jobs.map(publicJob), unavailable }
+  return {
+    jobs: jobs.map((job): DirectoryJob => ({ ...publicJob(job), role: job.role, company: job.company })),
+    unavailable,
+  }
 }

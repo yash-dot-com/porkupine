@@ -14,9 +14,9 @@ import { SortableTable, type TableColumn, type TableSort } from "@/components/so
 import { useProfile } from "@/hooks/use-profile"
 import { formatDate, indiaDate } from "@/lib/funding"
 import { targetRoles } from "@/lib/profile"
-import { jobCategories, jobCategory, jobSourceOptions, jobSources, matchingJobRoles, passesJobFilters, type JobFilters, type JobScores, type JobSource, type SourcedJob } from "@/lib/yc-jobs"
+import { jobCategories, jobCategory, jobSourceOptions, jobSources, matchingJobRoles, passesJobFilters, type JobDirectoryFields, type JobFilters, type JobScores, type JobSource, type SourcedJob } from "@/lib/yc-jobs"
 
-type JobListProps = { jobs: SourcedJob[]; unavailable: JobSource[] }
+type JobListProps = { jobs: (SourcedJob & Partial<JobDirectoryFields>)[]; unavailable: JobSource[] }
 
 const sourceItems = [
   { value: "all", label: "All sources" },
@@ -30,7 +30,10 @@ type JobResult = {
   id: string
   title: string
   role: ReactNode
+  company?: string | null
   location?: string
+  locationBadge: ReactNode
+  sources: string
   badges: ReactNode
   roleMatches: ReactNode
   postedAt: number | null
@@ -38,11 +41,20 @@ type JobResult = {
 }
 
 const columns: TableColumn<JobResult>[] = [
-  { key: "role", label: "Role", width: "51%", sortValue: (row) => row.title, render: (row) => <div className="job-cell">{row.role}{row.roleMatches}</div> },
-  { key: "location", label: "Location and source", width: "33%", sortValue: (row) => row.location, render: (row) => (
-    <div className="job-cell text-muted-foreground">{row.location}{row.badges}</div>
+  { key: "role", label: "Role", width: "36%", sortValue: (row) => row.title, render: (row) => <div className="job-cell">{row.role}{row.roleMatches}</div> },
+  { key: "company", label: "Company", width: "16%", sortValue: (row) => row.company, render: (row) => (
+    <span className="wrap-anywhere text-muted-foreground">{row.company ?? "—"}</span>
   ) },
-  { key: "posted", label: "Posted", width: "16%", numeric: true, sortValue: (row) => row.postedAt, render: (row) => row.posted },
+  { key: "location", label: "Location", width: "21%", sortValue: (row) => row.location, render: (row) => (
+    <div className="job-cell wrap-anywhere text-muted-foreground">
+      {row.location ?? (row.locationBadge ? null : "—")}
+      {row.locationBadge && <div>{row.locationBadge}</div>}
+    </div>
+  ) },
+  { key: "source", label: "Source", width: "13%", sortValue: (row) => row.sources, render: (row) => (
+    <span className="text-muted-foreground">{row.sources}</span>
+  ) },
+  { key: "posted", label: "Posted", width: "14%", numeric: true, sortValue: (row) => row.postedAt, render: (row) => row.posted ?? "—" },
 ]
 
 export function YcJobList(props: JobListProps) {
@@ -88,31 +100,37 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
   const rows: JobResult[] = visibleJobs.map(({ job, matches }) => {
     const date = job.postedAt === null ? null : indiaDate(new Date(job.postedAt))
     const score = scoring?.scores[job.id]
-    const title = (
-      <p className="job-list-title">
+    const title = scoring ? job.title : job.role ?? job.title
+    const role = (
+      <p className="job-list-title wrap-anywhere">
         <a href={job.url} target="_blank" rel="noreferrer">
-          {job.title}{" "}
+          {title}{" "}
           <ArrowUpRight aria-hidden="true" className="inline size-3.5 align-[-0.125em]" />
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only">{!scoring && job.company ? ` at ${job.company}` : ""} (opens in a new tab)</span>
         </a>
       </p>
     )
     const roleMatches = matches.length > 0 && (
       <p className="text-sm text-muted-foreground">Matches {matches.join(", ")}</p>
     )
-    const badges = (
+    const locationBadge = job.indiaEligibility && (
+      <Badge tone="info" size="sm">{job.indiaEligibility === "india" ? "India" : "Remote from India"}</Badge>
+    )
+    const badges = scoring && (
       <div className="flex min-w-0 flex-wrap gap-1.5">
         {job.sources.map((item) => <Badge key={item} size="sm">{jobSources[item]}</Badge>)}
-        {job.indiaEligibility && (
-          <Badge tone="info" size="sm">{job.indiaEligibility === "india" ? "India" : "Remote from India"}</Badge>
-        )}
+        {locationBadge}
         {typeof score === "number" && <Badge tone="info" size="sm">{score.toFixed(1)} / 3 fit</Badge>}
         {score === null && <Badge tone="warning" size="sm">Score unavailable</Badge>}
       </div>
     )
     const posted = date && <time dateTime={date} className="job-list-date">{formatDate(date)}</time>
 
-    return { id: job.id, title: job.title, role: title, location: job.location, badges, roleMatches, postedAt: job.postedAt, posted }
+    return {
+      id: job.id, title, role, company: job.company, location: job.location, locationBadge,
+      sources: job.sources.map((item) => jobSources[item]).join(", "), badges, roleMatches,
+      postedAt: job.postedAt, posted,
+    }
   })
 
   function resetFilters() {
@@ -188,8 +206,15 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
         {notices}
         <section className="results-panel" aria-label="Startup job results">
           {toolbar}
-          <SortableTable rows={rows} columns={columns} rowId={(row) => row.id} label="Startup job posts"
-            sort={sort} onSortChange={setSort} empty={empty} />
+          <div>
+            <p className="job-table-scroll-hint">Scroll sideways to see all columns.</p>
+            <div className="job-table-scroll" role="region" aria-label="Job listings" tabIndex={0}>
+              <div className="job-table">
+                <SortableTable rows={rows} columns={columns} rowId={(row) => row.id} label="Startup job posts"
+                  sort={sort} onSortChange={setSort} empty={empty} />
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     )

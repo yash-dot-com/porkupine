@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache"
 
-import type { JobPosting, YcJob } from "../yc-jobs"
+import type { JobDirectoryFields, JobPosting, YcJob } from "../yc-jobs"
 import { indiaEligibility, postingText } from "./yc-job-location"
 import { employerJobFields, readEmployerPostings } from "./yc-job-sources"
 
@@ -13,7 +13,18 @@ async function fetchHackerNews(path: string): Promise<unknown> {
   return response.json()
 }
 
-async function readJob(id: number): Promise<(YcJob & JobPosting)[]> {
+function headlineFields(title: string, ycHeadline: RegExpExecArray | null): JobDirectoryFields {
+  const hiringHeadline = /^(.+?)\s+(?:is|are) hiring\b\s*(.*)$/i.exec(title)
+  const detail = (ycHeadline?.[2] ?? hiringHeadline?.[2] ?? "").trim()
+  const role = detail.replace(/^(?:is|are) hiring\b\s*/i, "").replace(/^[–—:-]\s*/, "")
+    .replace(/^(?:for\s+)?(?:an?\s+)?/i, "").trim()
+  return {
+    role: role && !/^(?:in|at|across)\b/i.test(role) ? role : title,
+    company: (ycHeadline?.[1] ?? hiringHeadline?.[1])?.trim() || null,
+  }
+}
+
+async function readJob(id: number): Promise<(YcJob & JobPosting & JobDirectoryFields)[]> {
   const item = await fetchHackerNews(`/item/${id}.json`) as Record<string, unknown> | null
   if (!item || item.type !== "job" || item.deleted || item.dead ||
     typeof item.title !== "string" || !item.title.trim() ||
@@ -25,20 +36,23 @@ async function readJob(id: number): Promise<(YcJob & JobPosting)[]> {
   const validUrl = url && (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password ? url : null
   const postedAt = item.time * 1000
   const employer = validUrl ? await readEmployerPostings(validUrl).catch(() => []) : []
+  const title = item.title.trim()
+  const ycHeadline = /^(.+?)\s+\(YC\s+[\w]+\)(.*)$/i.exec(item.title)
+  const headline = headlineFields(title, ycHeadline)
   if (employer.length) {
-    const company = item.title.match(/^(.+?)\s+\(YC\s+[\w]+\)/i)?.[1]
     return employer.map((job) => ({
       id: `${id}:${job.url}`,
-      ...employerJobFields(job, company),
+      ...employerJobFields(job, ycHeadline?.[1]),
+      company: headline.company,
       postedAt,
     }))
   }
 
-  const title = item.title.trim()
   const description = postingText(item.text)
   return [{
     id: String(id),
     title,
+    ...headline,
     matchTitle: title.replace(/^.*?\b(?:is|are) hiring(?: for)?\b\s*/i, "").split(/\s+(?:to|at)\s+/i)[0],
     url: validUrl?.href ?? `https://news.ycombinator.com/item?id=${id}`,
     postedAt,
@@ -67,4 +81,4 @@ async function fetchJobs() {
   })
 }
 
-export const readYcJobs = unstable_cache(fetchJobs, ["hn-yc-jobs-v2"], { revalidate: 1800 })
+export const readYcJobs = unstable_cache(fetchJobs, ["hn-yc-jobs-v4"], { revalidate: 1800 })

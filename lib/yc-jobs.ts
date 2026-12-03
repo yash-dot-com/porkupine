@@ -12,6 +12,7 @@ export type StartupJob = {
 
 export type YcJob = StartupJob & { postedAt: number }
 export type JobPosting = { description?: string }
+export type JobDirectoryFields = { role: string; company: string | null }
 
 export const jobSources = {
   yc: "YC",
@@ -22,6 +23,7 @@ export const jobSources = {
 export type JobSource = keyof typeof jobSources
 export const jobSourceOptions = (Object.keys(jobSources) as JobSource[]).map((value) => ({ value, label: jobSources[value] }))
 export type SourcedJob = StartupJob & { sources: JobSource[] }
+export type DirectoryJob = SourcedJob & JobDirectoryFields
 export type JobFilters = { source: JobSource | "all"; indiaOnly: boolean }
 export type JobScores = Record<string, number | null>
 export type JobMatchPayload = { jobs: SourcedJob[]; unavailable: JobSource[]; roles: string[]; scores: JobScores }

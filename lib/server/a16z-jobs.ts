@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache"
 
-import type { JobPosting, StartupJob } from "../yc-jobs"
+import type { JobDirectoryFields, JobPosting, StartupJob } from "../yc-jobs"
 import { postingText } from "./yc-job-location"
 import { employerJobFields, groupEmployerJobLinks, readListedEmployerPostings, type EmployerLink } from "./yc-job-sources"
 
@@ -49,7 +49,7 @@ async function readBoardLinks(url: string, source: Board) {
   return source === "frontier" ? frontierLinks(html) : a16zLinks(html)
 }
 
-async function fetchPortfolioJobs(source: Board): Promise<(StartupJob & JobPosting)[]> {
+async function fetchPortfolioJobs(source: Board): Promise<(StartupJob & JobPosting & JobDirectoryFields)[]> {
   const pages = await Promise.allSettled(boards[source].map((url) => readBoardLinks(url, source)))
   if (pages.every((page) => page.status === "rejected")) throw new Error("Portfolio jobs board unavailable.")
   const links = pages.flatMap((page) => page.status === "fulfilled" ? page.value : [])
@@ -70,4 +70,4 @@ async function fetchPortfolioJobs(source: Board): Promise<(StartupJob & JobPosti
   }))
 }
 
-export const readPortfolioJobs = unstable_cache(fetchPortfolioJobs, ["a16z-portfolio-jobs-v3"], { revalidate: 1800 })
+export const readPortfolioJobs = unstable_cache(fetchPortfolioJobs, ["a16z-portfolio-jobs-v4"], { revalidate: 1800 })

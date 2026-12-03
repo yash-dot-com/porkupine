@@ -13,6 +13,8 @@ export function employerJobFields(job: Posting, company?: string) {
   return {
     title: company ? `${job.title} · ${company}` : job.title,
     matchTitle: job.title,
+    role: job.title,
+    company: company?.trim() || null,
     url: job.url,
     location: job.locations.join(" · ") || undefined,
     indiaEligibility: indiaEligibility(job.title, job.locations, job.workplace, job.description),

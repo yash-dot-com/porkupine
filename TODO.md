@@ -37,6 +37,8 @@
 
 ## Done
 
+- [x] Split the Jobs directory into sortable Role, Company, Location, Source, and Posted columns. Normalized separate role and company fields in the job adapters and kept source attribution for duplicates. Verified sideways scrolling and sticky headers on desktop and mobile.
+
 - [x] Applied Unslop to the [Doop redesign](https://doop.design/c/vFlwjq-kMc/proto). Clarified the landing and search copy, simplified the surfaces, aligned pricing actions and funding amounts, and checked desktop and mobile frames and all prototype destinations.
 
 - [x] Explored a full-site design system in [Doop](https://doop.design/c/vFlwjq-kMc), with shared graphite and blue tokens, desktop and mobile studies, and clickable paths through the public directories, workspace, and account flows.
