@@ -16,20 +16,23 @@ const years = ["1st Year", "2nd Year", "3rd Year", "4th Year"]
 const categories = [...new Set(programs.map((program) => program.category))]
 
 const columns: TableColumn<Program>[] = [
-  { key: "program", label: "Program", width: "23%", sortValue: (row) => row.name, render: (row) => (
+  { key: "program", label: "Program", width: "31%", sortValue: (row) => row.name, render: (row) => (
     <div className="job-cell">
       <strong>{row.source_link ? <a className="text-link" href={row.source_link}>{row.name}</a> : row.name}</strong>
       <span className="text-muted-foreground">{row.company}</span>
-      {row.source_link_note && <small>{row.source_link_note}</small>}
+      <details>
+        <summary aria-label={`Details for ${row.name}`}>Details</summary>
+        <dl className="grid gap-2">
+          <div><dt className="font-medium">Eligibility</dt><dd>{row.category} · {row.eligibility}</dd></div>
+          <div><dt className="font-medium">Timeline</dt><dd>{row.timeline}</dd></div>
+          {row.source_link_note && <div><dt className="font-medium">Program link</dt><dd>{row.source_link_note}</dd></div>}
+        </dl>
+      </details>
     </div>
   ) },
-  { key: "eligibility", label: "Eligibility", width: "31%", render: (row) => (
-    <div className="job-cell"><strong>{row.category}</strong><span>{row.eligibility}</span></div>
-  ) },
-  { key: "timing", label: "Timing", width: "22%", sortValue: (row) => row.quarter, render: (row) => (
-    <div className="job-cell"><strong>{row.quarter}</strong><span>{row.timeline}</span></div>
-  ) },
-  { key: "outcome", label: "Hiring opportunity", width: "24%", render: (row) => row.hiring_outcome },
+  { key: "years", label: "Study year", width: "18%", render: (row) => row.target_years.map((year) => year.replace(" Year", "")).join(", ") },
+  { key: "timing", label: "Usual timing", width: "18%", sortValue: (row) => row.quarter, render: (row) => row.quarter },
+  { key: "outcome", label: "Hiring opportunity", width: "33%", render: (row) => row.hiring_outcome },
 ]
 
 export function HackathonTable() {

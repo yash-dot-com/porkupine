@@ -24,6 +24,8 @@
 
 ## Done
 
+- [x] Simplified the hackathon table to scannable fields with keyboard-accessible eligibility, timeline and source details.
+
 - [x] Unified the funding, jobs and hackathon table headers, alignment, and row separators. Verified all three headers stay pinned while rows scroll on desktop and mobile.
 
 - [x] Compacted equal-height landing feature rows without changing card padding or margins.
