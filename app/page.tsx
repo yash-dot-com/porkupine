@@ -47,7 +47,7 @@ const questions = [
   },
   {
     title: "What can I ask the agent to do?",
-    content: "In Discover, select Speak a command and say “Open hackathons” to go straight to the directory. Once signed in, try “Find remote design jobs I can do from India.” The agent applies filters and shows matching listings. You can also type either command.",
+    content: "In Discover, type “Open hackathons” and submit it to go straight to the directory. Once signed in, try “Find remote design jobs I can do from India.” The agent applies filters and shows matching listings.",
   },
 ]
 
@@ -73,9 +73,9 @@ export default function HomePage() {
         </header>
 
         <div className={styles.heroCopy}>
-          <h1>Find your next role by voice.</h1>
-          <p>Tell your AI search agent, “Find remote design jobs I can do from India.” It picks the filters and brings you the openings.</p>
-          <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open voice search</ButtonLink>
+          <h1>Find your next startup role.</h1>
+          <p>Sign in to search in plain language. Try “Find remote design jobs I can do from India” to see matching openings.</p>
+          <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open search</ButtonLink>
         </div>
 
         <figure className={styles.preview}>

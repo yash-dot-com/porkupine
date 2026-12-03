@@ -33,7 +33,7 @@ const plans = [
     yearly: "₹3,990",
     status: "Free to try now",
     description: "Turn a list of openings into a shortlist based on your experience.",
-    includes: ["Ask the search agent by voice or text", "Build a profile from your skills and private PDF résumé", "Rank roles and startups and see why they fit"],
+    includes: ["Search jobs and funding rounds in plain language", "Build a profile from your skills and private PDF résumé", "Rank roles and startups and see why they fit"],
     href: "/discover",
     action: "Try the search agent",
   },
