@@ -84,11 +84,7 @@
   inset: 0;
 }
 
-.backdrop img {
-  object-fit: cover;
-  object-position: 50% 75%;
-  filter: brightness(.64) saturate(.8);
-}
+.backdrop img { object-fit: cover; }
 
 .scene::after {
   position: absolute;
@@ -155,24 +151,47 @@
 }
 
 .heroArtwork {
+  --sticker-inset: clamp(8px, 2cqw, 32px);
   position: absolute;
   z-index: 1;
   inset: 0 0 var(--space-page);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-inline: clamp(8px, 2cqw, 32px);
   pointer-events: none;
 }
 
-.heroSticker {
+.heroArtwork img {
+  position: absolute;
   display: block;
-  inline-size: clamp(168px, 17.5cqw, 248px);
   block-size: auto;
   filter: drop-shadow(0 12px 14px rgb(8 12 17 / .28));
 }
 
-.heroSticker:last-child { margin-block-start: var(--space-inset); }
+.shortlistSticker,
+.trackerSticker {
+  inset-block-start: 50%;
+  inline-size: clamp(168px, 17.5cqw, 248px);
+  translate: 0 -50%;
+}
+
+.shortlistSticker { inset-inline-start: var(--sticker-inset); }
+.trackerSticker { inset-inline-end: var(--sticker-inset); }
+
+.fundingSticker,
+.hackathonSticker {
+  z-index: 1;
+  inline-size: clamp(70px, 8.5cqw, 122px);
+}
+
+.fundingSticker {
+  inset-block-end: 0;
+  inset-inline-start: clamp(110px, 14cqw, 198px);
+  rotate: -12deg;
+}
+
+.hackathonSticker {
+  inset-block-end: 12px;
+  inset-inline-end: clamp(110px, 14cqw, 198px);
+  rotate: 12deg;
+}
 
 @container (max-width: 999px) {
   .heroStage .heroCopy { padding-block-end: var(--space-inset); }
@@ -180,13 +199,23 @@
   .heroArtwork {
     position: relative;
     inset: auto;
+    display: flex;
     justify-content: center;
-    gap: var(--space-block);
-    padding: 0 var(--space-related) var(--space-related);
+    align-items: center;
+    gap: clamp(6px, 2cqw, 16px);
+    padding-block-end: var(--space-inset);
   }
 
-  .heroSticker { inline-size: clamp(82px, 24cqw, 118px); }
-  .heroSticker:last-child { margin-block-start: 0; }
+  .heroArtwork img {
+    position: static;
+    translate: none;
+  }
+
+  .shortlistSticker,
+  .trackerSticker { inline-size: clamp(58px, 21cqw, 106px); }
+
+  .fundingSticker,
+  .hackathonSticker { inline-size: clamp(42px, 15cqw, 76px); }
 }
 
 .preview {

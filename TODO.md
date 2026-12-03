@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Added a curved funding arrow and a lightning starburst to the landing hero, and replaced the dusk photo with a charcoal paper texture. Verified the four stickers stay clear of the copy, actions, and Funding preview from phone to wide desktop widths.
+
 - [x] Replaced the landing hero’s side cards with two paper-textured stickers that match the illustrated feature covers. Verified both stickers load from phone to wide desktop widths and stay clear of the headline, search action, and Funding preview.
 
 - [x] Redesigned the landing page with six original illustrated covers, a larger framed hero, a job-source strip, and grouped footer navigation. Verified the existing hero assets, responsive gallery, keyboard navigation, billing toggle, and FAQ in the browser.
