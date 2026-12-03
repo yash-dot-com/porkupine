@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Refined the landing hero backdrop to dark paper with a single pressed stair motif that echoes the Brick by Brick mark. Verified the responsive crop and the Open search link.
+
 - [x] Illustrated the landing hero backdrop with copper contours, halftone dots, and blue-green circuit traces. Verified the desktop and phone compositions, headline legibility, and the Open search link.
 
 - [x] Added a curved funding arrow and a lightning starburst to the landing hero, and replaced the dusk photo with a charcoal paper texture. Verified the four stickers stay clear of the copy, actions, and Funding preview from phone to wide desktop widths.
