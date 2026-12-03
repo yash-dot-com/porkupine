@@ -14,7 +14,6 @@
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
 
 - [ ] Verify an authenticated OpenAI Decisions search and résumé upload with live services.
-- [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
 - [ ] Implement [paid workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Verify that all Jobs, Hackathons, and Funding rows and filters work without an account.
 - [ ] Review source licenses and terms, then publish [open data snapshots](drafts/positioning/internship-agent.md#open-data-releases) for directory records Brick by Brick can redistribute.
@@ -35,6 +34,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Added GitHub Actions CI with a clean install, lint, production build, and public route smoke checks. Fixed the mobile breakpoint hook that blocked repository-wide lint.
 
 - [x] Discarded the paper backdrop experiments and restored the original dusk photo on the landing hero.
 

@@ -41,6 +41,10 @@ curl --fail-with-body -H "Authorization: Bearer ${CRON_SECRET}" http://localhost
 
 On Vercel, the production deployment runs the protected import daily at 07:45 India time. Apply the database schema to the branch used by each deployment before its first import.
 
+## Continuous integration
+
+GitHub Actions runs **Verify app** on pull requests and pushes to `main`. It uses the Node version from `package.json` and installs from the lockfile. It runs ESLint, builds and type-checks the app, then starts the production server and checks the landing page and Hackathons directory. These checks run without deployment credentials.
+
 ## Data and matching
 
 - The import reads up to 35 rounds per month for the current and previous Indian calendar months, then joins company details and current founders. The two monthly tables reflect the last successful import. Month-only records appear with month precision.
