@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Matched Clerk sign-in and sign-up to the Socratica theme. Verified the light and dark styles, narrow layout, password visibility control, and navigation between forms.
+
 - [x] Switched from WorkOS to Clerk's free development instance. Verified local sign-in, the new-device email check, Neon account creation, tracker saves and isolation across two users, and sign-out.
 
 - [x] Replaced Neon Auth with WorkOS AuthKit and added the Neon account-to-owner mapping. Applied the additive schema and verified the callback, tracker return path, account creation, sign-out, and two-user tracker isolation with the local emulator.

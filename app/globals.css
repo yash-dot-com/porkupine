@@ -106,16 +106,68 @@ nav:not([data-rail]) .discover-links {
 
 .screen-heading .screen-bar > div { padding-inline: 0; }
 .page-description, .discovery-heading p { color: var(--text-secondary); }
-.sign-in-page { max-inline-size: 350px; margin-inline: auto; }
-.sign-in-page .control-row { gap: var(--space-related); }
-.sign-in-page .control-row button { --radius-control: var(--radius-full); }
-.sign-in-page .sign-in-alternative:not(:disabled) { border-color: var(--border-strong); }
-.sign-in-page :is(input[type="email"], input[name="name"], div:has(> input[name="password"])) {
+.sign-in-page {
+  max-inline-size: 25rem;
+  margin-inline: auto;
+  padding-block-start: clamp(var(--space-block), 8dvh, var(--space-stage));
+}
+
+.sign-in-page :is(.cl-rootBox, .cl-cardBox, .cl-card) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-shadow: none;
+}
+
+.sign-in-page .cl-cardBox {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-container);
+  background: var(--surface-raised);
+}
+
+.sign-in-page .cl-card {
+  padding: clamp(var(--space-inset), 5vw, var(--space-block));
+  border-radius: var(--radius-container) var(--radius-container) 0 0;
+}
+
+.sign-in-page .cl-headerTitle {
+  font: var(--weight-title) var(--text-2xl)/var(--leading-display) var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+
+.sign-in-page .cl-footer {
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-container) var(--radius-container);
   background: var(--surface-muted);
 }
-.sign-in-page :is(input:focus-visible, div:has(> input[name="password"]:focus-visible)) {
-  border-color: var(--focus-outline);
+
+.sign-in-page :is(.cl-formButtonPrimary, .cl-socialButtonsBlockButton, .cl-formFieldInput) {
+  min-block-size: var(--control-height-md);
+  box-shadow: none;
 }
+
+.sign-in-page :is(.cl-formButtonPrimary, .cl-socialButtonsBlockButton) {
+  border-radius: var(--radius-full);
+}
+
+.sign-in-page :is(.cl-socialButtonsBlockButton, .cl-formFieldInput) {
+  border: 1px solid var(--border-strong);
+}
+
+.sign-in-page .cl-formFieldInput[aria-invalid="true"] { border-color: var(--danger); }
+
+.sign-in-page .cl-formFieldInput:autofill {
+  -webkit-text-fill-color: var(--foreground);
+  box-shadow: 0 0 0 3rem var(--surface-muted) inset;
+}
+
+.sign-in-page :is(.cl-footerActionLink, .cl-formFieldAction) { color: var(--accent-ink); }
+
+.sign-in-page :is(a, button, input):focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
 .text-link { color: var(--accent-ink); text-underline-offset: var(--space-tight); }
 .text-link:hover { color: var(--accent-strong); text-decoration: underline; }
 
