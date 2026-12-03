@@ -24,6 +24,8 @@
 
 ## Done
 
+- [x] Mapped feature ownership, APIs, storage and import paths in ARCHITECTURE.md. Introduced typed job and funding source adapters, shared employer-posting conversion and source options. Added map maintenance to the engineering rules.
+
 - [x] Grouped Funding feed, Jobs, and Hackathons under the Discover link with a left guide line. Verified desktop and mobile navigation.
 
 - [x] Simplified the hackathon table to scannable fields with keyboard-accessible eligibility, timeline and source details.

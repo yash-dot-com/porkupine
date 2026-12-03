@@ -8,6 +8,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Architecture and data sources
+
+- Start with the relevant task in [ARCHITECTURE.md](ARCHITECTURE.md). Follow the mapped files and symbols before widening a search.
+- Normalize new provider formats in a domain adapter. Reuse existing readers for recognized formats and keep shared filtering, ranking, and catalog processing downstream.
+- Update the map in the same commit when entry points, adapters, storage boundaries, or failure behavior change.
+
 ## Error states and recovery
 
 - Treat recovery as part of every user flow. Explain what failed and what it means for the user's progress in calm, plain language.

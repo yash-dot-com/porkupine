@@ -2,6 +2,8 @@
 
 Brick by Brick is a full-stack Next.js app for exploring recent Indian startup funding and matching companies to your career experience. The funding feed reads a persisted Mindcase import. GPT-6 Luna Decisions ranks companies using profile details and text extracted from PDF résumés.
 
+For feature ownership, data flows, and how to register a source, see the [architecture map](ARCHITECTURE.md).
+
 ## Configure
 
 Use Node.js 24. Install the dependencies with `npm ci`. The server reads the variables in [.env.example](.env.example) from `.env.local` for development or from the Vercel project for deployment.

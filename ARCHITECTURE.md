@@ -1,0 +1,55 @@
+# Brick by Brick architecture
+
+Start with the row for the task. Open the UI file for a layout change, the domain module for a rule change, or the adapter for a provider change. Use [README.md](README.md) for setup, [TODO.md](TODO.md) for implementation status, and [AGENTS.md](AGENTS.md) for engineering and commit rules.
+
+## Find the code
+
+| Change | Entry point | Where the behavior lives |
+| --- | --- | --- |
+| Landing hero, FAQ, feature cards, prices | [Landing page](app/page.tsx) | [Feature copy and destinations](app/landing-features.tsx), [SVG illustrations](app/landing-diagrams.tsx), [pricing display](app/landing-pricing.tsx), [responsive layout](app/landing.module.css). Billing enforcement is pending. |
+| Sidebar, mobile menu, theme | [Root layout](app/layout.tsx) | [Navigation](components/navigation.tsx) owns destinations, Discover grouping and the workspace shell. [Theme provider](components/theme-provider.tsx) applies the color mode. |
+| Table headers, sorting, responsive rows | [SortableTable](components/sortable-table.tsx) | Table mechanics are shared. [Global styles](app/globals.css) own sticky headers and mobile row layout. Each directory supplies columns and filters. [Socratica styles](styles/socratica.css) define the project’s design tokens. |
+| Funding directory | [Funding page](app/funding/page.tsx) → [FundingTable](components/funding-table.tsx) | [Funding types and periods](lib/funding.ts), [catalog read and refresh lock](lib/server/catalog.ts), [catalog assembly](lib/server/funding-sync.ts). Change Mindcase fields in the [source adapter](lib/server/mindcase-rounds.ts). |
+| Startup jobs | [Jobs page](app/yc-jobs/page.tsx) → [YcJobList and JobList](components/yc-job-list.tsx) | [Source labels, categories and filters](lib/yc-jobs.ts), [source registry and merge](lib/server/startup-jobs.ts). The historical `yc-jobs` route serves all job sources. |
+| Hackathons | [Hackathons page](app/hackathons/page.tsx) → [HackathonTable](app/hackathons/hackathon-table.tsx) | [Bundled snapshot](app/hackathons/programs.json) contains programs, source URL, curator and retrieval date. The table owns attribution, filters and expandable details. |
+| Plain-language search | [Discover page](app/discover/page.tsx) → [composer](components/discovery-composer.tsx) | [Discovery API](app/api/discovery/route.ts) uses POST for signed-in prompt interpretation and GET for validated filters. [Filter contract](lib/discovery.ts) and [query execution](lib/server/discovery.ts) cover jobs and funding. The composer preserves a prompt through sign-in using session storage. |
+| Career profile | [Profile form](components/profile-form.tsx) → [profile API](app/api/profile/route.ts) | [Client loading](hooks/use-profile.ts), [shared profile shape and limits](lib/profile.ts), [validation, projection and revision-checked saves](lib/server/profiles.ts). |
+| Résumé upload and suggestions | [File selector](components/resume-file-selector.tsx) → [upload/download API](app/api/profile/resume/route.ts) | [Private blob lifecycle](lib/server/resumes.ts), [PDF extraction](lib/server/resume-pdf.ts), [preview API](app/api/profile/resume/preview/route.ts), [suggestions](lib/server/resume-suggestions.ts). The [comparison prototype](app/prototype/resume-compare/page.tsx) uses its own [comparison endpoint](app/api/profile/resume/compare/route.ts). |
+| Startup matches and outreach | [Matches tabs](app/matches/page.tsx) → [startup matches UI](components/startup-matches.tsx) | [Matches API](app/api/matches/route.ts), [run orchestration](lib/server/matches.ts), [shortlisting and scoring](lib/server/ranking.ts), [outreach draft UI](components/outreach-draft.tsx). |
+| Job matches | [Job matches UI](components/job-matches.tsx) → [job matches API](app/api/job-matches/route.ts) | [Job evidence, scoring and cache](lib/server/job-matches.ts) uses full postings from the job registry. Both matching paths use [career terms](lib/career-terms.ts) and the server-side [Decisions client](lib/server/decisions.ts). |
+| Manual application tracker | [Tracker UI](app/tracker/job-tracker.tsx) → [applications API](app/api/applications/route.ts) | [Stages and record shape](lib/applications.ts). GET lists the current user’s applications. PUT creates or edits using a stable application ID and revision. Live signed-in verification is pending. |
+| Sign-in and API access | [Sign-in page](app/sign-in/page.tsx) → [form](components/sign-in-form.tsx) | [Neon Auth client](lib/auth-client.ts), [auth routes](app/api/auth/%5B...path%5D/route.ts), [server session and requireUser](lib/server/auth.ts), [origin checks and private responses](lib/server/http.ts), [client request errors](lib/client-api.ts). |
+
+## Bring in a new data source
+
+A [SourceAdapter](lib/server/source-adapter.ts) is an async reader that accepts its domain’s input and returns normalized rows. A JSON API, an HTML page and a file can implement the same reader. A previously unseen format still needs a small decoder. Provider field names, authentication, pagination, upstream timeouts and format validation belong at that boundary. Filtering, deduplication, ranking and rendering operate on the normalized records.
+
+| Destination | Adapter returns | Shared processing and failure behavior |
+| --- | --- | --- |
+| Jobs | `StartupJob & JobPosting` rows with a stable ID, posting URL and match title. Timestamps are milliseconds or null. | [readStartupJobPostings](lib/server/startup-jobs.ts) runs readers concurrently, merges exact URL duplicates in source order, retains source labels, fills missing evidence and sorts by date. Failed sources appear in `unavailable`. `readStartupJobs` projects the public fields for listings and search. |
+| Funding | `FundingRound` rows for the requested months, with stable round and company IDs, source and date precision. | [fetchFundingCatalog](lib/server/funding-sync.ts) preserves known dates and sources, deduplicates by round ID, sorts, enriches favicons, archives older rounds and computes a revision. If a reader throws, the stored catalog remains available. |
+| Hackathons | A bundled snapshot with `source` metadata and `programs`. | This directory currently reads one file directly. Update that snapshot for a refresh. When a second format arrives, normalize it to the same program fields before the table and carry its attribution alongside its records. |
+
+### Add a job board
+
+1. Add the source key and label to [jobSources](lib/yc-jobs.ts). This supplies the Jobs and Discovery selectors and the API’s allowed sources.
+2. Implement a server reader and register it under that key in [jobAdapters](lib/server/startup-jobs.ts). TypeScript checks that every public source key has a reader. Set a cache lifetime appropriate to the source. The current [HN reader](lib/server/yc-jobs.ts) and [portfolio readers](lib/server/a16z-jobs.ts) each cache results for 30 minutes.
+3. If the source links to Ashby, Greenhouse or Lever, reuse [the employer posting readers and employerJobFields](lib/server/yc-job-sources.ts). For a new ATS format, add its decoder there. A board’s provenance and its underlying ATS are separate. [Location evidence and text cleanup](lib/server/yc-job-location.ts) are shared.
+4. Check one valid row, an empty response, a malformed feed, and a posting also listed by another source. Confirm its provenance and India eligibility reach the filters, a failed feed leaves other sources visible, and the public projection omits the full description.
+
+### Add a funding feed
+
+1. Follow [readMindcaseRounds](lib/server/mindcase-rounds.ts) for the adapter signature. Its [Mindcase client](lib/server/mindcase.mjs) owns transport. Company/founder joins and exclusions for closed companies belong to that provider.
+2. Register the reader in [fundingAdapters](lib/server/funding-sync.ts). Choose IDs deliberately. Equal round IDs coalesce and the later adapter wins. Namespace unrelated provider IDs and explicitly reconcile known duplicates before enabling an overlapping feed. Historical Mindcase IDs are used by existing catalogs and matches.
+3. Compare fixtures for a repeated round, a historical exact date, an older archived round, an empty feed and a provider error. Check the resulting revision. [The cron handler](app/api/cron/funding/route.ts) refreshes the catalog and cleans expired résumé uploads on the [Vercel schedule](vercel.json).
+
+## Runtime and storage boundaries
+
+- **Public reads.** Funding reads the last published Postgres snapshot. Job directories read cached providers on demand. Hackathons ship with the application. These three lifecycles determine where to look when listings are stale.
+- **Private reads and writes.** API handlers derive the user ID from the server session. Profile revisions, tracker revisions and match run IDs protect different workflows from concurrent updates. Keep provider credentials and original résumé text on the server.
+- **Persistence.** [Database schema](db/schema.sql) owns `funding_catalog`, `profiles`, `resume_objects`, `match_runs`, `job_match_scores` and `applications`. [Database access](lib/server/db.ts) and the [migration script](scripts/migrate.mjs) use the configured Neon database. PDF bytes live in private Vercel Blob. Postgres stores ownership, expiry and extracted text.
+- **Planned work.** Gmail, kanban, paywalls, GitHub import, LaTeX tailoring and ChatGPT account access are tracked in [TODO.md](TODO.md). Current model calls use the server’s OpenAI API credentials.
+
+## Keep the map useful
+
+When a change moves an entry point, adds a source, changes storage, or changes a failure policy, update its row in the same commit. Keep operational setup in the README and work status in the task list. For a local edit, start with one row and follow its named function or import only as far as the change requires.
