@@ -17,6 +17,7 @@
 - [ ] Decide whether to offer a one-time seven-day pass alongside monthly billing.
 - [ ] Confirm [pricing proposals](drafts/positioning/internship-agent.md#pricing-proposals), AI credit usage, college eligibility, and the previous ₹3,990 annual proposal before updating landing prices or opening checkout.
 - [ ] Build the application and outreach tracker with email replies, interview rounds, and follow-up reminders.
+- [ ] Keep new hosting and email spend at zero until Brick by Brick earns its first revenue. For the student email pilot, evaluate Cloudflare Email Routing with verified student inboxes and check whether the Next.js app fits Workers Free before choosing a public host.
 - [ ] Let users export their application tracker as JSON.
 - [ ] Add an opt-in Gmail connection and a LinkedIn export import for positions and applications.
 - [ ] Build personalized outreach, ATS keyword guidance, and a natural-language assistant for follow-ups.
