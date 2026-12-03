@@ -21,6 +21,33 @@ Show two answers together. The agent finds an applied ML internship that asks fo
 2. **Get a shortlist that fits you.** The agent uses the résumé, skills, and preferences you’ve shared to explain why a role belongs on your list.
 3. **See where your applications stand.** Connect Gmail to bring recruiter replies and application status into the same workspace. Ask what changed or open the tracker to see what needs attention.
 
+## First search and shortlisting
+
+The Simplify walkthrough surfaced three priorities for Brick by Brick. Its setup spread preferences across several screens and showed a match count before the student could act on a listing. The imported résumé carried a long skills list into the editor, including AI development tools. The job detail put useful eligibility information alongside keyword counts, benefits, a tailoring offer, and Autopilot. Keep the quick eligibility scan and give the listing itself the most space.
+
+### One search on Discover
+
+- Use the existing Discover composer as the entry point. Label the field **What internship are you looking for?** and offer an example such as “Find remote ML internships open to students in India.” Put **Find internships** and a secondary **Add résumé PDF** action beside it. If the student signs in, restore their prompt in Discover. Keep the public directory available for browsing.
+- Show results after one search submission. Use the prompt and any profile information the student has already shared. Show the interpreted criteria above the results with an **Edit criteria** action. Ask one clarifying question only when the answer is needed to run a useful search. Keep other preferences in the results filters.
+- If the student adds a PDF, show its progress beside the composer and let the search proceed while it is read. If import fails, offer **Retry upload** and keep the prompt and any results available. Surface an understated **Review résumé details** action when evidence is ready.
+- Keep attribution questions and upgrade prompts out of this path. Offer **Connect Gmail** when the student opens the tracker or asks about application replies. Explain that the connection supports application updates and link each email-derived update to the message it came from.
+
+### First results
+
+Use one shortlist with job details on demand. Start each result with the role, company, work setup, and location or remote eligibility. Show the deadline or stipend when the posting states it. For personalized results, show one evidenced reason to consider the role and one material gap or uncertainty when present. Give **View posting** primary emphasis and keep **Save** secondary. Put the full description and remaining details behind **Job details**.
+
+Carry explicit constraints such as internship type and eligibility to work remotely from India through to results. Mark unknown eligibility **Check eligibility** and exclude it from confirmed matches. When there are no confirmed matches, explain which criteria were applied and offer **Edit criteria**. On a narrow screen, keep the role, eligibility, and primary action together in the reading order. Use text for match states and announce search and import status.
+
+### Résumé evidence and tailoring
+
+Preserve the original PDF. Show a short, editable summary of relevant skills and the work that supports them. Keep résumé evidence, search preferences, and employer requirements distinct. For example, when a student asks for Rust roles, record Rust as an interest. If the employer asks for Rust and the résumé has no supporting evidence, surface it as a gap.
+
+Keep incidental mentions of Claude Code and Codex out of suggested résumé skills. If the student explicitly wants to include a tool, let them do so and connect it to work they can describe. Use project-backed capabilities such as API design, unit testing, or tool calling when they fit the role. In a later tailoring flow, show the suggested wording next to the original and let the student approve each edit.
+
+### First-use pilot
+
+For the first five student sessions, measure from opening Discover to finding one live internship the student would consider saving. Use 60 seconds as an initial target and record time to complete sign-in separately. Check both prompt-only and PDF-assisted searches, a failed upload, and a search with no confirmed matches. Confirm that a first search takes one submission and works without a résumé or Gmail.
+
 ## Go-to-market
 
 ### Who to start with

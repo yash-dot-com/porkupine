@@ -3,6 +3,7 @@
 ## To do
 
 - [ ] Review the [AI internship-search landing draft](drafts/positioning/internship-agent.md) alongside the existing positioning options. Apply the selected copy after review.
+- [ ] Review the [short Discover onboarding flow](drafts/positioning/internship-agent.md#first-search-and-shortlisting). Pilot it during the first five student sessions once available.
 - [ ] Review the [single-tab launch copy and demo](drafts/positioning/internship-agent.md#go-to-market) against the live build. Use a connected demo inbox and measure both first useful matches and Gmail-driven application updates during the campus launch.
 
 - [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
@@ -25,6 +26,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Documented the one-submission Discover flow, the first shortlist, and résumé evidence rules after the Simplify walkthrough.
 
 - [x] Removed voice claims and the microphone icon from the landing page. The hero, feature card, pricing, and FAQ describe typed Discover search.
 
