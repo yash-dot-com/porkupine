@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Split the Hackathons snapshot into 12 visible columns and replaced row details with a horizontally scrollable Data-App table. Verified all 35 programs, source links and missing values, desktop pinning, phone-width containment, filters, sorting, and empty-state recovery.
+
 - [x] Adopted the supplied Data-App HTML as the component reference for Brick by Brick. Applied its compact tables, toolbars, tabs, tag palette, and status pills to the existing layouts. Kept the shared Jobs columns and local scrolling. Verified desktop and mobile directory interactions and light and dark themes.
 
 - [x] Rebuilt the existing Doop design system using the supplied Design System, Data-App Design System, and Task Board HTML files. The gallery and compact variants retain their source measurements. Verified the 33 px Jobs rows and local horizontal overflow in desktop, dark, and 390 px previews.
