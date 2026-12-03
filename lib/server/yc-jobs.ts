@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache"
 
 import type { JobPosting, YcJob } from "../yc-jobs"
 import { indiaEligibility, postingText } from "./yc-job-location"
-import { readEmployerPostings } from "./yc-job-sources"
+import { employerJobFields, readEmployerPostings } from "./yc-job-sources"
 
 const hnApi = "https://hacker-news.firebaseio.com/v0"
 const maxJobs = 40
@@ -29,13 +29,8 @@ async function readJob(id: number): Promise<(YcJob & JobPosting)[]> {
     const company = item.title.match(/^(.+?)\s+\(YC\s+[\w]+\)/i)?.[1]
     return employer.map((job) => ({
       id: `${id}:${job.url}`,
-      title: company ? `${job.title} · ${company}` : job.title,
-      matchTitle: job.title,
-      url: job.url,
+      ...employerJobFields(job, company),
       postedAt,
-      location: job.locations.join(" · ") || undefined,
-      indiaEligibility: indiaEligibility(job.title, job.locations, job.workplace, job.description),
-      description: job.description.slice(0, 3_000),
     }))
   }
 

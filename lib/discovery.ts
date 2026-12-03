@@ -1,13 +1,11 @@
-import { jobCategories, jobSources } from "./yc-jobs"
+import { jobCategories, jobSourceOptions } from "./yc-jobs"
 
 const all = { value: "all", label: "Any" } as const
 
 export const discoveryOptions = {
   source: [
     { ...all, label: "All sources" },
-    { value: "yc", label: jobSources.yc },
-    { value: "a16z", label: jobSources.a16z },
-    { value: "frontier", label: jobSources.frontier },
+    ...jobSourceOptions,
   ],
   category: [{ ...all, label: "All categories" }, ...jobCategories],
   location: [

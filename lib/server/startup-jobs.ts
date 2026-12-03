@@ -1,6 +1,13 @@
-import type { JobPosting, JobSource, SourcedJob } from "../yc-jobs"
+import { jobSourceOptions, type JobPosting, type JobSource, type SourcedJob, type StartupJob } from "../yc-jobs"
 import { readPortfolioJobs } from "./a16z-jobs"
 import { readYcJobs } from "./yc-jobs"
+import type { SourceAdapter } from "./source-adapter"
+
+const jobAdapters: Record<JobSource, SourceAdapter<StartupJob & JobPosting>> = {
+  yc: readYcJobs,
+  a16z: () => readPortfolioJobs("a16z"),
+  frontier: () => readPortfolioJobs("frontier"),
+}
 
 export type SourcedJobPosting = SourcedJob & JobPosting
 
@@ -9,16 +16,11 @@ export function publicJob({ id, title, matchTitle, url, postedAt, location, indi
 }
 
 export async function readStartupJobPostings() {
-  const sources = [
-    ["yc", readYcJobs()],
-    ["a16z", readPortfolioJobs("a16z")],
-    ["frontier", readPortfolioJobs("frontier")],
-  ] as const
-  const results = await Promise.allSettled(sources.map(([, read]) => read))
+  const results = await Promise.allSettled(jobSourceOptions.map(async ({ value }) => jobAdapters[value]()))
   const byUrl = new Map<string, SourcedJobPosting>()
   const unavailable: JobSource[] = []
   results.forEach((result, index) => {
-    const source = sources[index][0]
+    const source = jobSourceOptions[index].value
     if (result.status === "rejected") {
       unavailable.push(source)
       return

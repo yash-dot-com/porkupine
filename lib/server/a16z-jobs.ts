@@ -1,8 +1,8 @@
 import { unstable_cache } from "next/cache"
 
 import type { JobPosting, StartupJob } from "../yc-jobs"
-import { indiaEligibility, postingText } from "./yc-job-location"
-import { groupEmployerJobLinks, readListedEmployerPostings, type EmployerLink } from "./yc-job-sources"
+import { postingText } from "./yc-job-location"
+import { employerJobFields, groupEmployerJobLinks, readListedEmployerPostings, type EmployerLink } from "./yc-job-sources"
 
 const boards = {
   a16z: ["https://jobs.a16z.com/jobs", "https://jobs.a16z.com/jobs?locations=country%3Ain"],
@@ -65,13 +65,8 @@ async function fetchPortfolioJobs(source: Board): Promise<(StartupJob & JobPosti
 
   return postings.flatMap((result) => result.status === "fulfilled" ? result.value : []).map((job) => ({
     id: job.url,
-    title: job.company ? `${job.title} · ${job.company}` : job.title,
-    matchTitle: job.title,
-    url: job.url,
+    ...employerJobFields(job, job.company),
     postedAt: job.postedAt,
-    location: job.locations.join(" · ") || undefined,
-    indiaEligibility: indiaEligibility(job.title, job.locations, job.workplace, job.description),
-    description: job.description.slice(0, 3_000),
   }))
 }
 

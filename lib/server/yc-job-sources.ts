@@ -1,4 +1,4 @@
-import { postingText } from "./yc-job-location"
+import { indiaEligibility, postingText } from "./yc-job-location"
 
 type Fields = Record<string, unknown>
 type Posting = {
@@ -9,6 +9,17 @@ type Posting = {
   description: string
   postedAt: number | null
 }
+export function employerJobFields(job: Posting, company?: string) {
+  return {
+    title: company ? `${job.title} · ${company}` : job.title,
+    matchTitle: job.title,
+    url: job.url,
+    location: job.locations.join(" · ") || undefined,
+    indiaEligibility: indiaEligibility(job.title, job.locations, job.workplace, job.description),
+    description: job.description.slice(0, 3_000),
+  }
+}
+
 export type EmployerLink = { url: URL; company: string }
 type Provider = "ashby" | "greenhouse" | "lever"
 type EmployerFeed = {

@@ -20,6 +20,7 @@ export const jobSources = {
 } as const
 
 export type JobSource = keyof typeof jobSources
+export const jobSourceOptions = (Object.keys(jobSources) as JobSource[]).map((value) => ({ value, label: jobSources[value] }))
 export type SourcedJob = StartupJob & { sources: JobSource[] }
 export type JobFilters = { source: JobSource | "all"; indiaOnly: boolean }
 export type JobScores = Record<string, number | null>

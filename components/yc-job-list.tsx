@@ -14,13 +14,13 @@ import { SortableTable, type TableColumn, type TableSort } from "@/components/so
 import { useProfile } from "@/hooks/use-profile"
 import { formatDate, indiaDate } from "@/lib/funding"
 import { targetRoles } from "@/lib/profile"
-import { jobCategories, jobCategory, jobSources, matchingJobRoles, passesJobFilters, type JobFilters, type JobScores, type JobSource, type SourcedJob } from "@/lib/yc-jobs"
+import { jobCategories, jobCategory, jobSourceOptions, jobSources, matchingJobRoles, passesJobFilters, type JobFilters, type JobScores, type JobSource, type SourcedJob } from "@/lib/yc-jobs"
 
 type JobListProps = { jobs: SourcedJob[]; unavailable: JobSource[] }
 
 const sourceItems = [
   { value: "all", label: "All sources" },
-  ...(Object.keys(jobSources) as JobSource[]).map((value) => ({ value, label: jobSources[value] })),
+  ...jobSourceOptions,
 ]
 
 const categoryItems = [{ value: "all", label: "All categories" }, ...jobCategories]
