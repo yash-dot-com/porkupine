@@ -2,10 +2,13 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Accordion } from "@teamofsilicons/silicon-ui/accordion"
-import { Badge } from "@/components/data-app-badge"
+import { Button } from "@teamofsilicons/silicon-ui/button"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
+import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from "@teamofsilicons/silicon-ui/dropdown-menu"
+import { ArrowRight, Menu } from "lucide-react"
 
 import { Brand } from "@/components/brand"
+import { jobSources } from "@/lib/yc-jobs"
 import dusk from "@/public/landing/dusk.webp"
 import fundingPreview from "@/public/landing/funding-preview.webp"
 
@@ -19,6 +22,12 @@ const links = [
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
   { href: "/funding", label: "Funding" },
+]
+
+const footerGroups = [
+  { label: "Browse", links: [{ href: "/yc-jobs", label: "Startup jobs" }, { href: "/funding", label: "Funding feed" }, { href: "/hackathons", label: "Hiring hackathons" }] },
+  { label: "Workspace", links: [{ href: "/discover", label: "Discover" }, { href: "/tracker", label: "Job tracker" }, { href: "/matches", label: "My matches" }, { href: "/profile", label: "My profile" }] },
+  { label: "Brick by Brick", links: [{ href: "#about", label: "About" }, { href: "#pricing", label: "Pricing" }, { href: "#faq", label: "FAQ" }, { href: "/sign-in", label: "Sign in" }] },
 ]
 
 const questions = [
@@ -56,13 +65,9 @@ export const metadata: Metadata = { title: "Brick by Brick" }
 
 export default function HomePage() {
   return (
-    <main className={styles.landing}>
-      <div className={styles.scene}>
-        <div className={styles.backdrop}>
-          <Image src={dusk} alt="" fill sizes="100vw" preload />
-        </div>
-
-        <header className={styles.nav}>
+    <div className={styles.landing}>
+      <header className={styles.header}>
+        <div className={styles.nav}>
           <Brand />
           <nav className={styles.navLinks} aria-label="Landing page">
             {links.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
@@ -70,38 +75,84 @@ export default function HomePage() {
           <div className={styles.navActions}>
             <Link href="/sign-in" className={styles.signIn}>Sign in</Link>
             <ButtonLink as={Link} href="/discover" size="sm">Open app</ButtonLink>
+            <div className={styles.mobileMenu}>
+              <DropdownMenuRoot>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" aria-label="Open navigation"><Menu size={18} aria-hidden="true" /></Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  {links.map(({ href, label }) => (
+                    <DropdownMenuItem key={href} asChild><Link href={href}>{label}</Link></DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild><Link href="/sign-in">Sign in</Link></DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenuRoot>
+            </div>
           </div>
-        </header>
-
-        <div className={styles.heroStage}>
-          <div className={styles.heroCopy}>
-            <h1>Find your next startup role.</h1>
-            <p>Sign in to search in plain language. Try “Find remote design jobs I can do from India” to see matching openings.</p>
-            <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open search</ButtonLink>
-          </div>
-          <LandingHeroArtwork />
         </div>
+      </header>
 
-        <figure className={styles.preview}>
-          <Image src={fundingPreview} alt="Brick by Brick’s Funding feed showing startup names, amounts raised, funding stages, months, and niches"
-            unoptimized loading="eager" />
-        </figure>
-      </div>
+      <main>
+        <section className={styles.scene} aria-labelledby="landing-title">
+          <div className={styles.backdrop}>
+            <Image src={dusk} alt="" fill sizes="100vw" preload />
+          </div>
 
-      <section className={styles.intro} id="about" aria-labelledby="landing-about">
-        <h2 id="landing-about"><Badge size="sm">About</Badge></h2>
-        <p>Brick by Brick puts open roles alongside recent funding rounds, so you can spot a team that just raised and see whether it’s hiring. If you’re a student, the hackathon directory gives you another route to an interview.</p>
-        <p>When you’re ready to narrow the list, add your target roles and résumé. You’ll see which opportunities are a fit and which parts of your experience make the case.</p>
-      </section>
+          <div className={styles.heroStage}>
+            <div className={styles.heroCopy}>
+              <h1 id="landing-title">Find your next<br /> startup role</h1>
+              <p>Browse startup jobs, Indian funding rounds, and hiring hackathons. Sign in to search in plain language and find roles that fit your experience.</p>
+              <div className={styles.heroActions}>
+                <ButtonLink as={Link} href="/discover" size="lg">Open search <ArrowRight size={17} aria-hidden="true" /></ButtonLink>
+                <Link className={styles.heroSecondary} href="/yc-jobs">Browse jobs</Link>
+              </div>
+            </div>
+            <LandingHeroArtwork />
+          </div>
 
-      <LandingFeatures />
-      <LandingPricing />
-      <section className={`${styles.section} ${styles.faq}`} id="faq" aria-labelledby="landing-faq">
-        <header className={styles.sectionHead}>
+          <figure className={styles.preview}>
+            <Image src={fundingPreview} alt="Brick by Brick’s Funding feed showing startup names, amounts raised, funding stages, months, and niches"
+              unoptimized loading="eager" />
+          </figure>
+        </section>
+
+        <section className={styles.sourceStrip} aria-labelledby="landing-sources">
+          <h2 id="landing-sources">Job listing sources</h2>
+          <ul><li>Y Combinator</li><li>{jobSources.a16z}</li><li>{jobSources.frontier}</li></ul>
+        </section>
+
+        <section className={`${styles.section} ${styles.intro}`} id="about" aria-labelledby="landing-about">
+          <h2 id="landing-about">From discovery to application</h2>
+          <div>
+            <p>See which startups recently raised, then check whether they’re hiring. If you’re a student, the hackathon directory gives you another route to an interview.</p>
+            <p>Add your target roles and résumé to see which opportunities fit and which parts of your experience make the case.</p>
+          </div>
+        </section>
+
+        <LandingFeatures />
+        <LandingPricing />
+        <section className={`${styles.section} ${styles.faq}`} id="faq" aria-labelledby="landing-faq">
           <h2 id="landing-faq">Frequently asked questions</h2>
-        </header>
-        <Accordion items={questions} size="lg" />
-      </section>
-    </main>
+          <Accordion items={questions} />
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <div className={styles.footerBrand}>
+            <Brand />
+            <p>Startup jobs, funding rounds, and hiring hackathons for people building their next step from India.</p>
+          </div>
+          <nav className={styles.footerLinks} aria-label="Footer navigation">
+            {footerGroups.map(({ label, links }) => (
+              <div key={label}><h2>{label}</h2><ul>
+                {links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
+              </ul></div>
+            ))}
+          </nav>
+        </div>
+      </footer>
+    </div>
   )
 }

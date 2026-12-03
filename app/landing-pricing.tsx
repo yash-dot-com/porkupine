@@ -71,10 +71,11 @@ export function LandingPricing() {
 
           return (
             <article className={styles.plan} data-plan={plan.id} key={plan.id}>
-              <div className={styles.planArt} aria-hidden="true" />
-              <div className={styles.planFlag}><Badge size="sm" tone={featured ? "info" : "neutral"}>{plan.status}</Badge></div>
               <div className={styles.planBody}>
-                <h3>{plan.title}</h3>
+                <header className={styles.planHeading}>
+                  <h3>{plan.title}</h3>
+                  <Badge size="sm" tone={featured ? "info" : "neutral"}>{plan.status}</Badge>
+                </header>
                 <p className={styles.planPrice} aria-live="polite">
                   <strong>{price}</strong><span>{plan.id === "directory" ? "free" : annual ? "/ year (proposed)" : "/ month"}</span>
                 </p>
