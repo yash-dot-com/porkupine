@@ -1,0 +1,199 @@
+/* Data-App colors and component measurements, mapped to the app's existing primitives. */
+html:root[data-theme] {
+  --data-app-blue: #2383e2;
+  --data-app-hover: light-dark(rgb(55 53 47 / .08), rgb(255 255 255 / .08));
+  --data-app-hover-soft: light-dark(rgb(55 53 47 / .04), rgb(255 255 255 / .04));
+  --data-app-selection: light-dark(#f1f1ef, #2b2b2b);
+  --data-app-underline: light-dark(rgb(55 53 47 / .25), rgb(255 255 255 / .3));
+  --data-app-toolbar-height: 28px;
+  --data-app-table-row: 34px;
+  --data-app-table-inline: 8px;
+  --data-app-table-block: 6px;
+  --data-app-tag-radius: 4px;
+  --data-app-panel-radius: 12px;
+
+  --background: light-dark(#fff, #191919);
+  --canvas: light-dark(#f7f7f5, #202020);
+  --surface: var(--background);
+  --surface-muted: var(--data-app-selection);
+  --surface-raised: light-dark(#fff, #202020);
+  --surface-pressed: light-dark(#ebebe8, #303030);
+  --composer-surface: var(--surface);
+  --foreground: light-dark(#37352f, #e6e5e3);
+  --text-soft: var(--foreground);
+  --text-secondary: light-dark(#72716e, #9b9b9b);
+  --text-muted: var(--text-secondary);
+  --text-faint: light-dark(#9b9a97, #6f6f6f);
+  --border: light-dark(#e9e9e7, #2f2f2f);
+  --border-subtle: var(--border);
+  --border-strong: light-dark(#888780, #696969);
+  --page-line: var(--border);
+  --neutral-3: var(--data-app-hover-soft);
+  --neutral-4: var(--data-app-hover);
+
+  --accent: light-dark(var(--data-app-blue), #69aef2);
+  --accent-strong: light-dark(#175b9b, #a3d0fc);
+  --accent-ink: light-dark(#196abd, #80bbf6);
+  --accent-subtle: light-dark(#edf5fd, #23384f);
+  /* Preserve white button text with a contrast-safe version of the reference blue. */
+  --primary: #1d70c4;
+  --primary-hover: #1766b2;
+  --primary-pressed: #125aa0;
+  --primary-foreground: #fff;
+  --focus-outline: var(--accent);
+  --control-on: var(--primary);
+  --control-glyph: var(--primary-foreground);
+  --success: light-dark(#38694e, #91c3a0);
+  --warning: light-dark(#805512, #e8c181);
+  --danger: light-dark(#a2332b, #f5aaa2);
+
+  --tone-neutral-tint: light-dark(#e3e2e0, #454b4e);
+  --tone-neutral-ink: light-dark(#32302c, #ededeb);
+  --tone-blue-tint: light-dark(#d3e5ef, #28456c);
+  --tone-blue-ink: light-dark(#183347, #ededeb);
+  --tone-violet: light-dark(#9065b0, #bda1d3);
+  --tone-violet-tint: light-dark(#e8deee, #492f64);
+  --tone-violet-ink: light-dark(#412454, #ededeb);
+  --tone-amber: light-dark(#cb912f, #e8c181);
+  --tone-amber-tint: light-dark(#fdecc8, #89632a);
+  --tone-amber-ink: light-dark(#402c1b, #ededeb);
+  --tone-green: light-dark(#448361, #91c3a0);
+  --tone-green-tint: light-dark(#dbeddb, #2b593f);
+  --tone-green-ink: light-dark(#1c3829, #ededeb);
+  --tone-orange-tint: light-dark(#fadec9, #854c1d);
+  --tone-orange-ink: light-dark(#49290e, #ededeb);
+  --tone-coral-tint: light-dark(#ffe2dd, #6e3630);
+  --tone-coral-ink: light-dark(#5d1715, #ededeb);
+  --tone-rose-tint: light-dark(#f5e0e9, #69314c);
+  --tone-rose-ink: light-dark(#4c2337, #ededeb);
+
+  --font-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-display: var(--font-body);
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --tracking-body: 0;
+  --radius-detail: 3px;
+  --radius-control: 6px;
+  --radius-container: 8px;
+  --radius-overlay: var(--data-app-panel-radius);
+  --corner-shape: round;
+  --field-hint-size: var(--text-xs);
+  --shadow-resting: 0 1px 2px light-dark(rgb(15 15 15 / .06), rgb(0 0 0 / .4));
+}
+
+:is(button, a)[data-variant="ghost"] {
+  --radius-control: var(--data-app-tag-radius);
+}
+
+.data-app-badge[data-tone] {
+  min-height: 20px;
+  height: auto;
+  padding: 0 6px;
+  border-radius: var(--data-app-tag-radius);
+  font-size: .875rem;
+  font-weight: var(--weight-regular);
+}
+
+.data-app-badge[data-app-status] {
+  min-height: 22px;
+  gap: 6px;
+  padding-inline: 7px 8px;
+  border-radius: var(--radius-full);
+}
+
+.data-app-badge[data-app-status]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.main-content [data-overflow]:has(> div > [role="tablist"]) {
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.main-content [role="tablist"] {
+  gap: 2px;
+}
+
+.main-content [role="tablist"] [role="tab"] {
+  min-inline-size: 0;
+  min-block-size: var(--data-app-toolbar-height);
+  padding-inline: 10px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+}
+
+.main-content [role="tablist"] [role="tab"][data-state="active"] {
+  color: var(--foreground);
+}
+
+.main-content [role="tablist"] [role="tab"] > span[aria-hidden="true"] {
+  border: 0;
+  background: var(--data-app-selection);
+  box-shadow: none;
+}
+
+.app-frame [data-nav-item] {
+  font-weight: var(--weight-medium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(button, a)[data-variant="primary"] {
+    --control-height-md: var(--data-app-toolbar-height);
+  }
+
+  :is(button, a)[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):hover {
+    background: var(--primary-hover);
+    border-color: transparent;
+    opacity: 1;
+  }
+
+  .app-frame nav:not([data-rail]) [data-nav-item] {
+    min-height: var(--data-app-toolbar-height);
+  }
+
+  fieldset.results-toolbar {
+    --control-height-md: var(--data-app-toolbar-height);
+  }
+
+  [role="listbox"][data-state] [role="option"] {
+    min-height: var(--data-app-toolbar-height);
+  }
+}
+
+:is(button, a)[data-variant="primary"]:not(:disabled, [aria-disabled="true"]):active {
+  background: var(--primary-pressed);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.data-app-filter[role="combobox"],
+fieldset.results-toolbar div:has(> input[type="search"]) {
+  border-radius: var(--data-app-tag-radius);
+  padding-inline: var(--space-related);
+}
+
+.data-app-filter[role="combobox"]:is(.data-app-filter-active, [data-state="open"]) {
+  background: var(--accent-subtle);
+  color: var(--accent-ink);
+}
+
+[role="listbox"][data-state] {
+  padding: var(--space-tight);
+}
+
+[role="listbox"][data-state] [role="option"] {
+  border-radius: var(--data-app-tag-radius);
+  padding-inline-start: var(--space-related);
+}
+
+@media (forced-colors: active) {
+  html:root[data-theme] {
+    --focus-outline: Highlight;
+  }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { Badge } from "@teamofsilicons/silicon-ui/badge"
+import { Badge } from "@/components/data-app-badge"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
 import SegmentedControl from "@teamofsilicons/silicon-ui/segmented-control"
 import { Check } from "lucide-react"

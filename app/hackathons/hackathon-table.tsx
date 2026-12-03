@@ -3,7 +3,7 @@
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { SearchField } from "@teamofsilicons/silicon-ui/search-field"
-import { Select } from "@teamofsilicons/silicon-ui/select"
+import { FilterSelect } from "@/components/data-app-filter"
 import { useState } from "react"
 
 import { SortableTable, type TableColumn } from "@/components/sortable-table"
@@ -61,9 +61,9 @@ export function HackathonTable() {
         <legend className="sr-only">Filter hiring hackathons</legend>
         <div className="job-filter-controls">
           <SearchField label="Search" placeholder="Program or company" value={search} onValueChange={setSearch} />
-          <Select className="job-filter-select" label="Study year" value={year} onValueChange={setYear}
+          <FilterSelect className="job-filter-select" label="Study year" value={year} onValueChange={setYear}
             options={[{ value: "all", label: "All years" }, ...years.map((value) => ({ value, label: value }))]} />
-          <Select className="job-filter-select" label="Category" value={category} onValueChange={setCategory}
+          <FilterSelect className="job-filter-select" label="Category" value={category} onValueChange={setCategory}
             options={[{ value: "all", label: "All categories" }, ...categories.map((value) => ({ value, label: value }))]} />
           <Button variant="ghost" disabled={!search && year === "all" && category === "all"} onClick={() => {
             setSearch("")

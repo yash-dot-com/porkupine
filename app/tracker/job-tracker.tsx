@@ -10,12 +10,21 @@ import { Textarea } from "@teamofsilicons/silicon-ui/textarea"
 import Link from "next/link"
 import { useEffect, useState, type FormEvent } from "react"
 
+import { Badge } from "@/components/data-app-badge"
 import { stages, type Application, type ApplicationDraft, type Stage } from "@/lib/applications"
 import { ClientApiError, requestJson } from "@/lib/client-api"
 import { formatDate } from "@/lib/funding"
 
 const endpoint = "/api/applications"
 const stageOptions = stages.map((stage) => ({ value: stage, label: stage }))
+const stageTones = {
+  Saved: "neutral",
+  Applied: "info",
+  Interviewing: "violet",
+  Offer: "success",
+  Rejected: "danger",
+  Withdrawn: "warning",
+} as const satisfies Record<Stage, string>
 
 export function JobTracker() {
   const [rows, setRows] = useState<Application[] | null>(null)
@@ -110,7 +119,7 @@ export function JobTracker() {
             <div className="job-cell min-w-0 break-words">
               <strong>{row.url ? <a href={row.url} className="text-link">{row.role}</a> : row.role}</strong>
               <span>{row.company}</span>
-              <span className="text-sm text-muted-foreground">{row.stage} · Updated {formatDate(row.updated_at)}</span>
+              <span className="text-sm text-muted-foreground"><Badge status tone={stageTones[row.stage]}>{row.stage}</Badge> · Updated {formatDate(row.updated_at)}</span>
             </div>
             <Button variant="secondary" size="sm" disabled={Boolean(draft)} aria-label={`Edit ${row.role} at ${row.company}`} onClick={() => openEditor(row)}>Edit</Button>
           </div>

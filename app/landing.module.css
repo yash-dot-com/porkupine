@@ -15,15 +15,14 @@
 .scene {
   --foreground: #efefef;
   --text-secondary: #b8b8b8;
-  --primary: var(--foreground);
-  --primary-foreground: #191919;
   --accent: #8fcafd;
+  --accent-ink: var(--accent);
   --focus-outline: var(--accent);
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-inline: var(--landing-gutter);
-  background: var(--primary-foreground);
+  background: #191919;
   color: var(--foreground);
 }
 

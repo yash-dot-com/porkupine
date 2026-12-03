@@ -1,11 +1,11 @@
 "use client"
 
 import { Alert } from "@teamofsilicons/silicon-ui/alert"
-import { Badge } from "@teamofsilicons/silicon-ui/badge"
+import { Badge } from "@/components/data-app-badge"
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { Checkbox } from "@teamofsilicons/silicon-ui/checkbox"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
-import { Select } from "@teamofsilicons/silicon-ui/select"
+import { FilterSelect } from "@/components/data-app-filter"
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { useState, type ReactNode } from "react"
@@ -145,9 +145,9 @@ export function JobList({ jobs, unavailable, roles, profileNotice, scoring }: Jo
     <fieldset className={scoring ? "filter-panel" : "results-toolbar"}>
       <legend className="sr-only">Filter startup jobs</legend>
       <div className="job-filter-controls">
-        <Select className="job-filter-select" label="Source" options={sourceItems} value={source}
+        <FilterSelect className="job-filter-select" label="Source" options={sourceItems} value={source}
           onValueChange={(value) => setSource(value as JobFilters["source"])} />
-        {!scoring && <Select className="job-filter-select" label="Category" options={categoryItems} value={category}
+        {!scoring && <FilterSelect className="job-filter-select" label="Category" options={categoryItems} value={category}
           onValueChange={(value) => setCategory(value as CategoryFilter)} />}
         <div className="job-filter-toggle">
           <Checkbox label="India or remote from India" checked={indiaOnly} onCheckedChange={(value) => setIndiaOnly(value === true)} />

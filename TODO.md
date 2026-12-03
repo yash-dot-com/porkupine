@@ -2,7 +2,6 @@
 
 ## To do
 
-- [ ] Review the [Claude and Muse–based Doop design system](https://doop.design/c/TUJJBBCOL1) before applying it to the live workspace. Preserve the Jobs column contract and local horizontal scroll for future scrapes. Check the supplied action and muted text colors for contrast during implementation.
 - [ ] Claim the Clerk development application and configure a free production instance on the launch domain. Verify production sign-in and password reset with an inbox we control.
 - [ ] Verify control of the existing Neon account and its replacement Clerk identity before linking the original owner ID. The existing profile, application, and résumé records are still stored under the original owner.
 - [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
@@ -14,7 +13,7 @@
 - [ ] Verify the manual application tracker on the public deployment with a signed-in Clerk account.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
 
-- [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
+- [ ] Live account review of the Data-App components, including an authenticated OpenAI Decisions search, application and profile saving, and résumé upload.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] User review of `/prototype/resume-compare`. A fresh `FIRECRAWL_API_KEY` is needed only to run Firecrawl on new uploads.
 - [ ] Implement [paid workspace access](drafts/positioning/internship-agent.md#catalog-and-workspace-access) with Dodo Payments when the paywall item starts. Verify that all Jobs, Hackathons, and Funding rows and filters work without an account.
@@ -36,6 +35,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Adopted the supplied Data-App HTML as the component reference for Brick by Brick. Applied its compact tables, toolbars, tabs, tag palette, and status pills to the existing layouts. Kept the shared Jobs columns and local scrolling. Verified desktop and mobile directory interactions and light and dark themes.
 
 - [x] Rebuilt the existing Doop design system using the supplied Design System, Data-App Design System, and Task Board HTML files. The gallery and compact variants retain their source measurements. Verified the 33 px Jobs rows and local horizontal overflow in desktop, dark, and 390 px previews.
 

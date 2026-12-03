@@ -1,7 +1,7 @@
 "use client"
 
 import { Alert } from "@teamofsilicons/silicon-ui/alert"
-import { Badge } from "@teamofsilicons/silicon-ui/badge"
+import { Badge } from "@/components/data-app-badge"
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"

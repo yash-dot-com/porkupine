@@ -1,10 +1,10 @@
 "use client"
 
-import { Badge } from "@teamofsilicons/silicon-ui/badge"
+import { Badge } from "@/components/data-app-badge"
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { SearchField } from "@teamofsilicons/silicon-ui/search-field"
-import { Select } from "@teamofsilicons/silicon-ui/select"
+import { FilterSelect } from "@/components/data-app-filter"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@teamofsilicons/silicon-ui/tabs"
 import { useState, type ReactNode } from "react"
 
@@ -84,9 +84,9 @@ export function FundingTable({ periods, rounds }: { periods: FundingPeriod[]; ro
         </TabsList>
         {rounds.length > 0 && (
           <>
-            <Select label="Stage" className="funding-filter" value={stage || all} onValueChange={(value) => setStage(value === all ? "" : value)}
+            <FilterSelect label="Stage" className="funding-filter" allValue={all} value={stage || all} onValueChange={(value) => setStage(value === all ? "" : value)}
               options={[{ value: all, label: "All stages" }, ...stages.map((value) => ({ value, label: value }))]} />
-            <Select label="Niche" className="funding-filter" value={niche || all} onValueChange={(value) => setNiche(value === all ? "" : value)}
+            <FilterSelect label="Niche" className="funding-filter" allValue={all} value={niche || all} onValueChange={(value) => setNiche(value === all ? "" : value)}
               options={[{ value: all, label: "All niches" }, ...niches.map((value) => ({ value, label: value }))]} />
             <Button type="button" variant="ghost" disabled={!hasFilters} onClick={resetFilters}>Reset filters</Button>
             <SearchField label="Search funding rounds" hideLabel placeholder="Search startup or niche" value={search} onValueChange={setSearch} />

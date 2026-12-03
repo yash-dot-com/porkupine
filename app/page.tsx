@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Accordion } from "@teamofsilicons/silicon-ui/accordion"
-import { Badge } from "@teamofsilicons/silicon-ui/badge"
+import { Badge } from "@/components/data-app-badge"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
 
 import { Brand } from "@/components/brand"
