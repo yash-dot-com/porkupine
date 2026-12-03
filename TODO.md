@@ -2,6 +2,7 @@
 
 ## To do
 
+- [ ] Review the [Doop redesign prototype](https://doop.design/c/vFlwjq-kMc/proto). After choosing the direction, apply the shared tokens and navigation to the live app, then update the public directories, workspace, landing page, and Clerk screens.
 - [ ] Claim the Clerk development application and configure a free production instance on the launch domain. Verify production sign-in and password reset with an inbox we control.
 - [ ] Verify control of the existing Neon account and its replacement Clerk identity before linking the original owner ID. The existing profile, application, and résumé records are still stored under the original owner.
 - [ ] Prepare the 4 Dec 2026 directory preview within the zero-spend constraint. Verify the public host, prioritize browsing startup jobs and hiring programs without sign-in, and check several employer postings and current program deadlines before publishing launch copy. The 3 Dec local snapshot contained 258 jobs, with one explicitly India-eligible internship by title.
@@ -35,6 +36,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Explored a full-site design system in [Doop](https://doop.design/c/vFlwjq-kMc), with shared graphite and blue tokens, desktop and mobile studies, and clickable paths through the public directories, workspace, and account flows.
 
 - [x] Aligned the selected sidebar highlight with the Funding feed, Jobs, Hackathons, and Job tracker rows. Verified the desktop sidebar and mobile menu.
 
