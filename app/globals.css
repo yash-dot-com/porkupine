@@ -31,7 +31,7 @@ body {
 
 @media (min-width: 900px) {
   .app-frame #main {
-    border-radius: 0;
+    border-radius: 26px 0 0 0;
     border-block-end: 0;
     border-inline-end: 0;
   }

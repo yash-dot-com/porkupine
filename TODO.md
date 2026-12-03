@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Restored the desktop workspace panel’s top-left curve and verified the bottom still meets the window edge in My matches.
+
 - [x] Squared the desktop workspace panel corners and made the panel flush with the bottom of the window. Verified the geometry and scroll container in My matches and Job tracker.
 
 - [x] Converted the application tracker to seven Data-App columns with local sideways scrolling, sticky headers, and clickable titles for saved postings. Verified desktop and phone layout, sorting, notes, and add and edit flows with isolated sample applications.
