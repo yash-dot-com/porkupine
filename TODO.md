@@ -25,6 +25,8 @@
 
 ## Done
 
+- [x] Positioned the launch page around working voice search, removed the public feature roadmap and clarified free early access versus proposed paid rates. Keep implementation plans in the project task list.
+
 - [x] Added one-command voice input to Discover. Spoken and typed commands open workspace pages or run the existing signed-in AI search.
 
 - [x] Kept Brick by Brick for the launch. Clarified the free directory, signed-in workspace, proposed subscriptions, and roadmap on the landing page. The annual Core price and live tracker verification remain open.

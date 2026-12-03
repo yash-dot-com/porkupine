@@ -38,16 +38,16 @@ const questions = [
     content: "Your PDF is stored privately and can be removed from your profile. When the app sends career evidence for match scoring, it strips recognizable contact details first.",
   },
   {
-    title: "When can I subscribe or buy a seven-day pass?",
-    content: "Checkout hasn’t opened yet. You can try the current signed-in features without a subscription. Monthly Core is planned at ₹399. The yearly price and the price of a seven-day pass are still being decided.",
+    title: "Do I need to pay to try the search agent?",
+    content: "Sign in for free during early access. You can run searches, build your profile and review matches. Checkout is closed.",
   },
   {
     title: "Who is eligible for the campus pilot?",
     content: "The planned ₹99 monthly pilot is for invited fourth-year students in the first placement cohort.",
   },
   {
-    title: "Will I be able to connect Gmail or sign in with ChatGPT?",
-    content: "We’re planning an optional Gmail connection so you can choose to bring application replies into your tracker. Gmail setup through MCP is also on the roadmap. We’re exploring whether ChatGPT sign-in could provide model access inside the app. Today you can sign in with email and password.",
+    title: "What can I ask the agent to do?",
+    content: "In Discover, select Speak a command and say “Open hackathons” to go straight to the directory. Once signed in, try “Find remote design jobs I can do from India.” The agent applies filters and shows matching listings. You can also type either command.",
   },
 ]
 
@@ -73,9 +73,9 @@ export default function HomePage() {
         </header>
 
         <div className={styles.heroCopy}>
-          <h1>Find startup roles worth your time.</h1>
-          <p>Browse startup jobs, funding rounds, and hiring hackathons for free. Sign in to see which opportunities fit your experience.</p>
-          <ButtonLink as={Link} href="/yc-jobs" size="lg" className={styles.heroAction}>Browse free jobs</ButtonLink>
+          <h1>Find your next role by voice.</h1>
+          <p>Tell your AI search agent, “Find remote design jobs I can do from India.” It picks the filters and brings you the openings.</p>
+          <ButtonLink as={Link} href="/discover" size="lg" className={styles.heroAction}>Open voice search</ButtonLink>
         </div>
 
         <figure className={styles.preview}>

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
 import { Card } from "@teamofsilicons/silicon-ui/card"
-import { BriefcaseBusiness, CodeXml, Layers3, Search, Target, UserRound } from "lucide-react"
+import { BriefcaseBusiness, CodeXml, Layers3, Mic, Target, UserRound } from "lucide-react"
 
 import { FundingDiagram, HackathonsDiagram, JobsDiagram, MatchesDiagram, ProfileDiagram, SearchDiagram } from "./landing-diagrams"
 import styles from "./landing.module.css"
@@ -24,11 +24,11 @@ const features = [
     diagram: JobsDiagram,
   },
   {
-    title: "Turn a sentence into a search",
-    description: "Ask for remote design roles you can do from India or startups that raised a seed round last month. Review and refine the filters from there.",
+    title: "Search with one voice command",
+    description: "Say “Which startups raised a seed round last month?” Your agent selects the stage and date range, then shows the funding rounds. Adjust either filter to explore further.",
     href: "/discover",
-    action: "Try search",
-    icon: Search,
+    action: "Open voice search",
+    icon: Mic,
     diagram: SearchDiagram,
   },
   {
