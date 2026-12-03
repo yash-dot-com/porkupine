@@ -12,12 +12,14 @@ import { useLayoutEffect, useSyncExternalStore, type ReactNode } from "react"
 
 import { Brand } from "@/components/brand"
 
-const links = [
-  { href: "/discover", label: "Discover", icon: Search },
+const discoveryLinks = [
   { href: "/funding", label: "Funding feed", icon: Layers3 },
   { href: "/yc-jobs", label: "Jobs", icon: BriefcaseBusiness },
-  { href: "/tracker", label: "Job tracker", icon: ListChecks },
   { href: "/hackathons", label: "Hackathons", icon: CodeXml },
+]
+
+const personalLinks = [
+  { href: "/tracker", label: "Job tracker", icon: ListChecks },
   { href: "/matches", label: "My matches", icon: Target },
   { href: "/profile", label: "My profile", icon: UserRound },
 ]
@@ -43,11 +45,17 @@ function ThemeControl() {
 function NavigationLinks({ pathname }: { pathname: string }) {
   const { closeMenu } = useAppShell()
 
+  function renderLink({ href, label, icon: Icon }: (typeof discoveryLinks)[number]) {
+    return <NavItem key={href} href={href} active={pathname === href} icon={<Icon aria-hidden="true" />}>{label}</NavItem>
+  }
+
   return (
     <NavList label="Main navigation" onNavigate={closeMenu}>
-      {links.map(({ href, label, icon: Icon }) => (
-        <NavItem key={href} href={href} active={pathname === href} icon={<Icon aria-hidden="true" />}>{label}</NavItem>
-      ))}
+      <NavItem href="/discover" active={pathname === "/discover"} icon={<Search aria-hidden="true" />}>Discover</NavItem>
+      <li>
+        <ul aria-label="Discover" className="discover-links">{discoveryLinks.map(renderLink)}</ul>
+      </li>
+      {personalLinks.map(renderLink)}
     </NavList>
   )
 }

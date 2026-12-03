@@ -78,6 +78,18 @@ button.theme-control {
 
 .app-frame nav [aria-current="page"] svg { color: var(--accent); }
 
+.discover-links {
+  display: grid;
+  gap: var(--space-hair);
+  list-style: none;
+}
+nav:not([data-rail]) .discover-links {
+  isolation: isolate;
+  margin-inline-start: var(--space-inset);
+  padding-inline-start: var(--space-related);
+  border-inline-start: 1px solid var(--border-strong);
+}
+
 .screen-heading {
   display: grid;
   gap: var(--space-related);
