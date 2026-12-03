@@ -2,7 +2,7 @@
 
 ## To do
 
-- [ ] Review the [internship-first landing draft](drafts/positioning/internship-agent.md) alongside the existing positioning options. Apply the selected copy after review.
+- [ ] Review the [AI internship-search landing draft](drafts/positioning/internship-agent.md) alongside the existing positioning options. Apply the selected copy after review.
 
 - [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.

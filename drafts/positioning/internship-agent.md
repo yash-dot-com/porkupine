@@ -2,11 +2,11 @@
 
 ## Hero
 
-**Find internships that fit what you’ve built.**
+**One AI agent for your internship search.**
 
-Brick by Brick uses your résumé, skills, and target roles to find relevant startup internships and show why each one fits. Save the roles you want to pursue and track them as you apply.
+Add your résumé once. Ask Brick by Brick for internships in plain language, see why a role fits your experience, and track the ones you apply to. Startup listings, hiring hackathons, and funding signals are all in the same workspace.
 
-- **Primary action** · Find internships
+- **Primary action** · Find my internships
 - **Secondary action** · Browse startup jobs
 
 ## Example search
@@ -17,9 +17,9 @@ Show the shortlist with a reason and an open question beside each result. For ex
 
 ## How it works
 
-1. **Start with your experience.** Add your résumé or fill in your profile. Review the suggested skills and experience, and pick the roles you want to pursue.
-2. **Find roles and see why they fit.** Search curated startup listings in plain language, then use your saved profile to score relevant postings. Browse startup funding and hiring hackathons when you want more places to look.
-3. **Take the next step.** Open the original posting, save the opportunity to your tracker, and update its stage as you go. When a contact is available for a matched startup, review and copy an outreach draft.
+1. **Give the AI your context once.** Add your résumé or fill in your profile. Review the suggested skills and experience, then choose the roles you’re looking for.
+2. **Go from a question to a shortlist.** Tell the agent what you’re looking for in plain language. Use your saved profile to see which postings fit your skills and where you fall short. Browse hiring hackathons and recent funding rounds to find more teams worth looking into.
+3. **Act and keep your place.** Open the original posting or copy an outreach draft when a matched startup has a contact. Save roles to the same workspace and update their status in your application tracker.
 
 ## Scope for launch copy
 
@@ -27,4 +27,4 @@ Describe résumé upload and profile suggestions, Discover search and job matchi
 
 ## Product direction
 
-Lead with internships for students and early-career applicants. Startup jobs remain discoverable, and funding is a way to identify teams worth researching. The recurring workflow starts with the applicant’s saved context and ends with a shortlist they can act on.
+Lead with the AI agent and the complete search workflow for students and early-career applicants. Show how the saved profile carries from search into matching and how the shortlist flows into the application tracker. Funding and hackathons widen the search.
