@@ -22,12 +22,15 @@
 - [ ] Build LaTeX résumé tailoring that preserves the user's layout.
 - [ ] Scope the [private library for links and documents](drafts/positioning/internship-agent.md#applications-and-documents-in-one-workspace) alongside résumé tailoring. Verify that applications can open saved links and retrieve the exact résumé version used.
 - [ ] Build a shareable proof-of-work page from items the student selects from their library.
+- [ ] Build the [application autofill extension](drafts/positioning/internship-agent.md#autofill-on-employer-sites) using saved details, links, and the private library. Verify supported fields, attachment fallback, and the tracker handoff.
 - [ ] Index selected official company career pages and add more job sources, with refresh schedules suited to each source.
 - [ ] Add company watches with recurring checks and alerts for new openings.
 - [ ] Evaluate BYOK and potential ChatGPT sign-in or model access. Decide which paid plans and AI actions either option would support.
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Added application autofill on employer sites to the paid workspace scope.
 
 - [x] Specified one private library for links and documents, with application references and selective sharing.
 

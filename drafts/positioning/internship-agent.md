@@ -9,6 +9,7 @@ Brick by Brick brings discovery, proof of work, application materials, outreach,
 | Natural-language search | Describe the roles they want in Discover. Get a shortlist with editable criteria and clear reasons each role fits their interests or experience. |
 | Links, documents, and proof of work | Keep GitHub projects, LinkedIn, portfolio links, demos, résumés, cover letters, and other work samples in one private library. Choose what to attach to an application and what to publish on the shareable proof-of-work page. |
 | Personalized résumés and founder outreach | Tailor an existing résumé to a posting using the student’s résumé and selected work as evidence. Draft a message to a founder or co-founder using the same evidence and a sourced reason to contact that company. Review and edit both, keep the exact résumé version in the private library, and send outreach themselves. |
+| Application autofill extension | Open an employer’s application form and click **Fill application**. Fill supported fields from the student’s saved details and links, choose the right résumé from the library, and flag fields that still need their input. |
 | Gmail-synced tracker | With Gmail connected, automatically update applications and interview stages from relevant messages. Surface interview times and deadlines in the tracker and in-app alerts, with a link to the source email. Let students correct a stage or date and update records manually. |
 | Funding feed | Browse companies that recently raised money, with the round date and source. Use funding as a reason to investigate possible expansion and reach out ahead of a posted opening. Label any confirmed opening separately. |
 | Hackathon directory | Browse hackathons with their dates, eligibility when available, and registration links. |
@@ -21,7 +22,7 @@ Brick by Brick brings discovery, proof of work, application materials, outreach,
 | --- | --- | --- |
 | Without an account | Rows 1–25 in Jobs, Hackathons, and Funding | Basic browsing and filters within the visible rows |
 | Free account | Rows 1–125, including the next 100 after the public preview | Basic browsing and filters within the visible rows |
-| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, the links and documents library, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
+| Paid account | Full catalogs included with the plan | Paid workspace tools, including Discover search, the links and documents library, the autofill extension, tracker and Gmail sync, reminders, and company watches. AI plans also include personalized résumés and outreach drafts. |
 
 Show the next access step inline when a reader reaches a catalog limit. Keep the three directories easy to browse and put workspace actions where they help with a role or application.
 
@@ -89,6 +90,13 @@ In the Simplify walkthrough, the board made application stages easy to recognize
 2. **Tailor a résumé from the role.** Start with the résumé already in the library and show suggested changes based on the posting and the student’s actual work. Save approved edits as a role-specific copy and keep the original available. For LaTeX uploads, preserve the original layout. Let the student download the copy and apply on the employer’s site.
 3. **Keep links and documents in one library.** Use a single list for saved links and uploaded or generated documents. Let the student add and open links, upload and preview files, and download documents. Show the linked role where there is one. Applications reference items from the library, so the student can open the same item from either place. Items are private by default. Students explicitly select which items appear on their shareable proof-of-work page.
 4. **Pick up where you left off.** When marking a role as applied, let the student record which version they sent. Make that version easy to retrieve after making further edits or changing the default résumé. Show the result of a manual stage change inline. Surface optional Gmail updates in the same record with a link to the source message.
+
+### Autofill on employer sites
+
+- Start with a Chrome extension. When the student clicks **Fill application**, inspect the visible fields in the active employer tab. Fill supported fields with saved, confirmed details such as contact information, education, experience, and GitHub or portfolio URLs. Keep answers the student has already entered.
+- Let the student select the exact résumé or cover letter from the library. Attach it on supported forms or offer a download from the same panel for manual upload. Highlight missing or ambiguous answers. Leave declarations and attestations for the student to complete.
+- Let the student review the filled form and submit on the employer’s site. Reopen the matching tracker record or let them save the role from the extension. Mark it **Applied** when the student confirms submission or Gmail supplies a confirmation tied to that role. Record the exact résumé version they used.
+- Start testing with one hosted application platform and one standard form. Check partially completed forms, multi-step forms, an ambiguous question, and the manual upload fallback. Chrome supports user-triggered access to the active tab and page inspection through content scripts. [Active tab permission](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) · [Content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts)
 
 ### Keep the common path quick
 
