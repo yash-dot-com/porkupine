@@ -19,3 +19,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Maintain `TODO.md` as the project task list. Before every final response, record new tasks and decisions, update completed work and blockers, and include a compact Done and To do recap in the response.
 - For UI delivery, report what shipped and leave final verification to the user when requested.
+
+## Delivery checkpoints
+
+- Make a local Git commit for each feature or distinct change. Check the diff and working tree before moving on.
+- Work through the product roadmap one item at a time. Wait for the user's mark before starting the next item.

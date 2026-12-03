@@ -2,6 +2,9 @@
 
 ## To do
 
+- [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
+- [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
+
 - [ ] Live account review of the Socratica redesign, including an authenticated OpenAI Decisions search, profile saving, and résumé upload.
 - [ ] Resolve the existing repository-wide lint failure in `hooks/use-mobile.ts`.
 - [ ] Choose a new product name and apply the rebrand.
@@ -20,6 +23,10 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Compacted equal-height landing feature rows without changing card padding or margins.
+- [x] Checkpointed the manual tracker UI, API and account-scoped database table. Type checking and targeted lint passed. Signed-in verification is pending.
+- [x] Established a baseline Git commit and separate checkpoints for bento spacing and the tracker.
 
 - [x] Matched all six bento boxes to the first row’s wide and narrow sizes, reduced their illustrations, and verified equal card heights and visible buttons from 320px to 1368px.
 
