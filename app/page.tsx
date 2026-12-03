@@ -9,6 +9,7 @@ import { ArrowRight, Menu } from "lucide-react"
 
 import { Brand } from "@/components/brand"
 import { jobSources } from "@/lib/yc-jobs"
+import dusk from "@/public/landing/dusk.webp"
 import fundingPreview from "@/public/landing/funding-preview.webp"
 
 import { LandingFeatures } from "./landing-features"
@@ -94,7 +95,9 @@ export default function HomePage() {
 
       <main>
         <section className={styles.scene} aria-labelledby="landing-title">
-          <div className={styles.backdrop} aria-hidden="true" />
+          <div className={styles.backdrop} aria-hidden="true">
+            <Image src={dusk} alt="" fill sizes="100vw" preload />
+          </div>
 
           <div className={styles.heroStage}>
             <div className={styles.heroCopy}>

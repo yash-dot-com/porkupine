@@ -81,11 +81,13 @@
 
 .backdrop {
   position: absolute;
-  inset: 0 0 auto;
-  block-size: clamp(540px, 42cqw, 720px);
-  pointer-events: none;
-  background: url("/landing/hero-paper.webp") right bottom / cover no-repeat;
-  mask-image: linear-gradient(#000 64%, transparent);
+  inset: 0;
+}
+
+.backdrop img {
+  object-fit: cover;
+  object-position: 50% 75%;
+  filter: brightness(.64) saturate(.8);
 }
 
 .scene::after {
@@ -497,7 +499,6 @@
 
 @container (max-width: 720px) {
   .scene, .section { --landing-section-spacing: 48px; }
-  .backdrop { block-size: 580px; }
   .nav { min-block-size: 60px; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-related); }
   .navLinks,
   .signIn { display: none; }
