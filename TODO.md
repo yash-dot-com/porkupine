@@ -2,7 +2,7 @@
 
 ## To do
 
-- [ ] Try a live microphone command and an authenticated voice search on a launch device.
+- [ ] Align the live landing copy with the selected chat-first direction after draft review. The existing hero still advertises voice.
 
 - [ ] On the user's mark, verify the manual application tracker with a signed-in account. The last local session check returned HTTP 502.
 - [ ] Follow the requested sequence after the tracker: Gmail-driven kanban, in-app Gmail alerts, paywall, GitHub project import, job-description-based content refinement of an uploaded .tex résumé while preserving its layout, ChatGPT sign-in/model access feasibility, optional portfolio/GitHub/LinkedIn/X profile links, then Gmail/MCP configuration.
@@ -24,6 +24,8 @@
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Removed voice recognition and the microphone control from Discover. Typed search and page navigation remain available.
 
 - [x] Positioned the launch page around working voice search, removed the public feature roadmap and clarified free early access versus proposed paid rates. Keep implementation plans in the project task list.
 

@@ -6,10 +6,9 @@ import { Button } from "@teamofsilicons/silicon-ui/button"
 import { EmptyState } from "@teamofsilicons/silicon-ui/empty-state"
 import { Select } from "@teamofsilicons/silicon-ui/select"
 import { Textarea } from "@teamofsilicons/silicon-ui/textarea"
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Circle, CircleCheck, Mic, Square } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Circle, CircleCheck } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useVoiceCommand } from "@/hooks/use-voice-command"
 import { useRef, useState, useSyncExternalStore } from "react"
 
 import {
@@ -73,11 +72,6 @@ export function DiscoveryComposer() {
   const interpretations = useRef(new Map<string, DiscoveryFilters>())
   const prompt = draft ?? savedDraft
 
-  const voice = useVoiceCommand((command) => {
-    setDraft(command)
-    void search(command)
-  })
-
   async function lookup(filters: DiscoveryFilters) {
     setActivity({ step: "lookup", kind: filters.kind })
     setFailure(null)
@@ -96,8 +90,8 @@ export function DiscoveryComposer() {
     }
   }
 
-  async function search(value = prompt) {
-    const input = value.trim()
+  async function search() {
+    const input = prompt.trim()
     if (!input || activity) return
     if (input.length > discoveryPromptLimit) {
       setFailure({ message: `Shorten your command to ${discoveryPromptLimit} characters and try again.`, rephrase: true })
@@ -152,35 +146,29 @@ export function DiscoveryComposer() {
     <div className="discovery-page">
       <header className="discovery-heading">
         <h1>Discover startups</h1>
-        <p>Speak or type a command. Say “Open hackathons” to browse, or sign in and ask “Which startups raised a seed round last month?”</p>
+        <p>Type “Open hackathons” to browse, or sign in and ask “Which startups raised a seed round last month?”</p>
       </header>
 
-      <form className="discovery-composer" onSubmit={(event) => { event.preventDefault(); if (!voice.listening) void search() }}>
+      <form className="discovery-composer" onSubmit={(event) => { event.preventDefault(); void search() }}>
         <Textarea ref={promptField} label="Search prompt" className="discovery-input" name="prompt" rows={3}
           placeholder="What kind of role or startup are you looking for?" maxLength={discoveryPromptLimit}
-          readOnly={voice.listening || activity !== null} required value={prompt} onChange={(event) => setDraft(event.currentTarget.value)} onKeyDown={(event) => {
+          readOnly={activity !== null} required value={prompt} onChange={(event) => setDraft(event.currentTarget.value)} onKeyDown={(event) => {
             if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.nativeEvent.isComposing) {
               event.preventDefault()
               event.currentTarget.form?.requestSubmit()
             }
           }} />
         <div className="discovery-actions">
-          <Button type="button" size="sm" variant="secondary" onClick={voice.toggle} disabled={activity !== null}>
-            {voice.listening ? <Square size={15} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
-            {voice.listening ? "Cancel listening" : "Speak a command"}
-          </Button>
           <kbd aria-hidden="true">⌘ / Ctrl + Enter</kbd>
-          <Button type="submit" size="sm" disabled={voice.listening || activity !== null || !prompt.trim()}>
+          <Button type="submit" size="sm" disabled={activity !== null || !prompt.trim()}>
             Search <ArrowUp size={16} aria-hidden="true" />
           </Button>
         </div>
       </form>
 
-      <div className="discovery-status" role="status">{voice.notice}</div>
-
       <div className="discovery-examples" role="group" aria-label="Example searches">
         {discoveryExamples.map((example) => (
-          <button key={example} type="button" disabled={voice.listening || activity !== null}
+          <button key={example} type="button" disabled={activity !== null}
             onClick={() => { setDraft(example); promptField.current?.focus() }}>
             <ArrowRight size={14} aria-hidden="true" />{example}
           </button>
@@ -217,7 +205,7 @@ export function DiscoveryComposer() {
             {failure.signIn ? <Link className="text-link" href="/sign-in?next=/discover" onClick={() => {
               try { sessionStorage.setItem(discoveryDraftKey, prompt) } catch {}
             }}>Sign in</Link> : (
-              <Button size="xs" disabled={voice.listening || activity !== null} variant="secondary" onClick={() => {
+              <Button size="xs" disabled={activity !== null} variant="secondary" onClick={() => {
                 if (failure.rephrase) promptField.current?.focus()
                 else if (failure.filters) void lookup(failure.filters)
                 else void search()
@@ -233,7 +221,7 @@ export function DiscoveryComposer() {
         <section className="results-panel" aria-labelledby="discovery-results-title" aria-busy={activity !== null}>
           <div className="results-toolbar">
             <h2 id="discovery-results-title" tabIndex={-1}>{results.filters.kind === "jobs" ? "Matching jobs" : "Matching funding rounds"}</h2>
-            <DiscoveryFilterControls filters={results.filters} disabled={voice.listening || activity !== null} onChange={(filters) => void lookup(filters)} />
+            <DiscoveryFilterControls filters={results.filters} disabled={activity !== null} onChange={(filters) => void lookup(filters)} />
             {results.notice && <Alert title="Some job listings are unavailable" tone="warning">{results.notice}</Alert>}
           </div>
           {results.items.length === 0 ? (
