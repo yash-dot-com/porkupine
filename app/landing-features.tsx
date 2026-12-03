@@ -1,9 +1,6 @@
 import Link from "next/link"
-import { ButtonLink } from "@teamofsilicons/silicon-ui/button-link"
-import { Card } from "@teamofsilicons/silicon-ui/card"
-import { BriefcaseBusiness, CodeXml, Layers3, Search, Target, UserRound } from "lucide-react"
+import { ArrowRight, BriefcaseBusiness, CodeXml, Layers3, Search, Target, UserRound } from "lucide-react"
 
-import { FundingDiagram, HackathonsDiagram, JobsDiagram, MatchesDiagram, ProfileDiagram, SearchDiagram } from "./landing-diagrams"
 import styles from "./landing.module.css"
 
 const features = [
@@ -13,7 +10,6 @@ const features = [
     href: "/funding",
     action: "Explore funding",
     icon: Layers3,
-    diagram: FundingDiagram,
   },
   {
     title: "Find roles you can do from India",
@@ -21,7 +17,6 @@ const features = [
     href: "/yc-jobs",
     action: "Browse jobs",
     icon: BriefcaseBusiness,
-    diagram: JobsDiagram,
   },
   {
     title: "Search in plain language",
@@ -29,7 +24,6 @@ const features = [
     href: "/discover",
     action: "Open search",
     icon: Search,
-    diagram: SearchDiagram,
   },
   {
     title: "Build your skills profile",
@@ -37,7 +31,6 @@ const features = [
     href: "/profile",
     action: "Set up your profile",
     icon: UserRound,
-    diagram: ProfileDiagram,
   },
   {
     title: "Know where to apply first",
@@ -45,7 +38,6 @@ const features = [
     href: "/matches",
     action: "Explore matches",
     icon: Target,
-    diagram: MatchesDiagram,
   },
   {
     title: "Find hackathons that can lead to a job",
@@ -53,7 +45,6 @@ const features = [
     href: "/hackathons",
     action: "Explore hackathons",
     icon: CodeXml,
-    diagram: HackathonsDiagram,
   },
 ]
 
@@ -65,13 +56,12 @@ export function LandingFeatures() {
         <p>Explore funding rounds, search startup jobs, and find matches for your skills in one place.</p>
       </header>
       <div className={styles.featuresGrid}>
-        {features.map(({ title, description, href, action, icon: Icon, diagram: Diagram }) => (
-          <Card key={href} className={styles.featureCard} title={title} description={description} media={<Diagram />}>
-            <ButtonLink as={Link} href={href} variant="secondary" size="sm" className={styles.featureAction}>
-              <Icon size={16} absoluteStrokeWidth aria-hidden="true" />
-              {action}
-            </ButtonLink>
-          </Card>
+        {features.map(({ title, description, href, action, icon: Icon }) => (
+          <article key={href} className={styles.featureCard}>
+            <h3><Icon size={18} strokeWidth={1.5} aria-hidden="true" />{title}</h3>
+            <p>{description}</p>
+            <Link href={href} className={styles.featureAction}>{action}<ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></Link>
+          </article>
         ))}
       </div>
     </section>
