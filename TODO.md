@@ -36,6 +36,8 @@
 
 ## Done
 
+- [x] Aligned the selected sidebar highlight with the Funding feed, Jobs, Hackathons, and Job tracker rows. Verified the desktop sidebar and mobile menu.
+
 - [x] Matched Clerk sign-in and sign-up to the Socratica theme. Verified the light and dark styles, narrow layout, password visibility control, and navigation between forms.
 
 - [x] Switched from WorkOS to Clerk's free development instance. Verified local sign-in, the new-device email check, Neon account creation, tracker saves and isolation across two users, and sign-out.
