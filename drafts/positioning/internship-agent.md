@@ -48,6 +48,21 @@ Keep incidental mentions of Claude Code and Codex out of suggested résumé skil
 
 For the first five student sessions, measure from opening Discover to finding one live internship the student would consider saving. Use 60 seconds as an initial target and record time to complete sign-in separately. Check both prompt-only and PDF-assisted searches, a failed upload, and a search with no confirmed matches. Confirm that a first search takes one submission and works without a résumé or Gmail.
 
+## Applications and documents in one workspace
+
+In the Simplify walkthrough, the board made application stages easy to recognize. Opening Documents brought up an announcement that had to be dismissed, and the profile showed résumé controls alongside completion prompts and promotions. In Brick by Brick, the tracker should open directly to applications, and the document vault should open directly to files. Use the application record to connect the two.
+
+1. **Save a role from Discover.** Create or reopen its record in the existing tracker. Show the company, role, current stage, and next action on the board. Open the posting, notes, updates, and linked documents from the record. Keep **Add application** available for roles found elsewhere.
+2. **Tailor a résumé from the role.** Start with the résumé already in the vault and show suggested changes based on the posting and the student’s actual work. Save approved edits as a role-specific copy and keep the original available. For LaTeX uploads, preserve the original layout. Let the student download the copy and apply on the employer’s site.
+3. **Keep application files in the vault.** Start with a compact list of original résumés, tailored copies, and any cover letters the student chooses to save. Show the name, date, and linked role where there is one. Make upload, preview, and download available from Documents, and let users open a linked document directly from an application.
+4. **Pick up where you left off.** When marking a role as applied, let the student record which version they sent. Make that version easy to retrieve after making further edits or changing the default résumé. Show the result of a manual stage change inline. Surface optional Gmail updates in the same record with a link to the source message.
+
+### Keep the common path quick
+
+Show saved applications and document names as soon as their own data is ready. Fetch previews on demand. Let résumé processing and Gmail refresh report progress or retry where they started while the student keeps working. Reserve upgrade information for pricing or the paid action the student chose. Use one primary action per view and keep help beside the control it explains.
+
+During the pilot, have a student save a role, review and save a tailored résumé, mark the role as applied, and then reopen the exact version they used from the tracker. Repeat with a delayed preview and Gmail disconnected. Record the time and clicks for saving a role and retrieving a document, plus any point where the student has to re-enter information or upload a file again.
+
 ## Go-to-market
 
 ### Who to start with

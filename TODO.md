@@ -20,12 +20,15 @@
 - [ ] Add an opt-in Gmail connection and a LinkedIn export import for positions and applications.
 - [ ] Build personalized outreach, ATS keyword guidance, and a natural-language assistant for follow-ups.
 - [ ] Build LaTeX résumé tailoring that preserves the user's layout.
+- [ ] Scope the [private application document vault and résumé links](drafts/positioning/internship-agent.md#applications-and-documents-in-one-workspace) alongside résumé tailoring. Check that a student can return to the exact version used for an application.
 - [ ] Build a shareable proof-of-work page with selected projects and demos.
 - [ ] Index selected official company career pages and add more job sources, with refresh schedules suited to each source.
 - [ ] Evaluate commercial access to ChatGPT plan sharing alongside BYOK.
 - [ ] Prepare the first paid adoption pilot once the core workflow and checkout are ready.
 
 ## Done
+
+- [x] Documented how the existing tracker, tailored résumés, and document vault should work together.
 
 - [x] Documented the one-submission Discover flow, the first shortlist, and résumé evidence rules after the Simplify walkthrough.
 
