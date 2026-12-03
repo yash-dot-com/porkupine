@@ -4,7 +4,7 @@ import { AppShell, useAppShell } from "@teamofsilicons/silicon-ui/app-shell"
 import { Button } from "@teamofsilicons/silicon-ui/button"
 import { NavItem, NavList } from "@teamofsilicons/silicon-ui/nav-list"
 import { SiliconProvider } from "@teamofsilicons/silicon-ui/provider"
-import { BriefcaseBusiness, CodeXml, Layers3, Moon, Search, Sun, Target, UserRound } from "lucide-react"
+import { BriefcaseBusiness, CodeXml, ListChecks, Layers3, Moon, Search, Sun, Target, UserRound } from "lucide-react"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -16,6 +16,7 @@ const links = [
   { href: "/discover", label: "Discover", icon: Search },
   { href: "/funding", label: "Funding feed", icon: Layers3 },
   { href: "/yc-jobs", label: "Jobs", icon: BriefcaseBusiness },
+  { href: "/tracker", label: "Job tracker", icon: ListChecks },
   { href: "/hackathons", label: "Hackathons", icon: CodeXml },
   { href: "/matches", label: "My matches", icon: Target },
   { href: "/profile", label: "My profile", icon: UserRound },

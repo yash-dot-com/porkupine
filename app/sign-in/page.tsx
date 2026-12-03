@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic"
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string | string[] }> }) {
   const { next } = await searchParams
-  const returnTo = next === "/" || next === "/discover" ? next : "/profile"
+  const returnTo = next === "/" || next === "/discover" || next === "/tracker" ? next : "/profile"
   return (
     <div className="sign-in-page">
       <ScreenHeader title="Sign in">Access your profile, résumé, and startup matches.</ScreenHeader>

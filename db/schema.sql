@@ -47,3 +47,16 @@ CREATE TABLE IF NOT EXISTS brickbybrick.job_match_scores (
   run_id uuid,
   started_at timestamptz
 );
+
+CREATE TABLE IF NOT EXISTS brickbybrick.applications (
+  user_id text NOT NULL,
+  id uuid NOT NULL,
+  company text NOT NULL,
+  role text NOT NULL,
+  stage text NOT NULL CHECK (stage IN ('Saved', 'Applied', 'Interviewing', 'Offer', 'Rejected', 'Withdrawn')),
+  url text NOT NULL DEFAULT '',
+  notes text NOT NULL DEFAULT '',
+  revision integer NOT NULL DEFAULT 1,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, id)
+);

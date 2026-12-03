@@ -10,7 +10,7 @@ import { useState, type FormEvent } from "react"
 
 import { authClient } from "@/lib/auth-client"
 
-export function SignInForm({ returnTo = "/profile" }: { returnTo?: "/" | "/discover" | "/profile" }) {
+export function SignInForm({ returnTo = "/profile" }: { returnTo?: "/" | "/discover" | "/profile" | "/tracker" }) {
   const router = useRouter()
   const [create, setCreate] = useState(false)
   const [busy, setBusy] = useState(false)
